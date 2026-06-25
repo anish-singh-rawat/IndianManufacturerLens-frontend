@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
 import { Icon } from '@iconify/react';
-import logo from '../assets/logo.png';
+import Logo from '../components/ui/Logo';
 import loginImage from '../assets/login-image.png';
 import loginMascot from '../assets/login-mascot.png';
 import { Link, useNavigate } from 'react-router-dom';
@@ -79,7 +79,7 @@ const CustomerLogin = () => {
                 {/* Right Side - Form */}
                 <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center" style={{ background: 'oklch(0.18 0.038 240 / 80%)' }}>
                     <div className="flex justify-center mb-8">
-                        <img src={logo} alt="Indian Lens Wholesale" className="h-10 object-contain " />
+                        <Logo iconSize={52} />
                     </div>
                     <div className="text-center mb-8">
                         <h1 className="text-2xl font-display font-bold tracking-tight" style={{ color: 'var(--foreground)' }}>Customer Portal</h1>

@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { logOut, selectCurrentUser, setCredentials } from '../../store/slices/authSlice';
 import { Icon } from '@iconify/react';
 import { LogOut } from 'lucide-react';
-import logo from '../../assets/logo.png';
+import Logo from '../ui/Logo';
 import { acceptTermsConditions } from '../../services/customerService';
 import { toast } from 'react-toastify';
 import GoBackButton from '../navigation/GoBackButton';
@@ -44,9 +44,7 @@ const CustomerLayout = () => {
             <header className="sticky top-0 z-20" style={{ background: 'oklch(0.18 0.038 240 / 90%)', borderBottom: '1px solid var(--border)', backdropFilter: 'blur(16px)' }}>
                 <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 px-4 py-3 md:px-6">
                     <div className="flex min-w-0 items-center gap-3">
-                        <div className="rounded-xl p-2" style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%)' }}>
-                            <img src={logo} alt="Indian Lens Wholesale" className="h-5 object-contain " />
-                        </div>
+                        <Logo iconSize={32} />
                         <div className="min-w-0">
                             <div className="text-[10px] font-semibold uppercase tracking-[0.24em]" style={{ color: 'var(--primary-glow)' }}>Customer Portal</div>
                             <div className="truncate text-sm font-semibold md:text-base" style={{ color: 'var(--foreground)' }}>

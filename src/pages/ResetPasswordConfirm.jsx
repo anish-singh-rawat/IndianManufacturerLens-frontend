@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
-import logo from '../assets/logo.png';
+import Logo from '../components/ui/Logo';
 import loginImage from '../assets/login-image.png';
 import { Icon } from '@iconify/react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -125,7 +125,7 @@ const ResetPasswordConfirm = () => {
                 </div>
                 <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center" style={{ background: 'oklch(0.18 0.038 240 / 80%)' }}>
                     <div className="flex justify-center mb-8">
-                        <img src={logo} alt="Indian Lens Wholesale" className="h-12 object-contain " />
+                        <Logo iconSize={52} />
                     </div>
                     <div className="text-center mb-8">
                         <h1 className="text-2xl font-display font-bold tracking-tight" style={{ color: 'var(--foreground)' }}>Reset Password</h1>

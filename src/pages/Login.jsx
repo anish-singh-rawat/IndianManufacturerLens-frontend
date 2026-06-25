@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
 import { Eye, EyeOff } from 'lucide-react';
-import logo from '../assets/logo.png';
+import Logo from '../components/ui/Logo';
 import loginImage from '../assets/login-image.png';
 import loginMascot from '../assets/login-mascot.png';
 import { Link, useNavigate } from 'react-router-dom';
@@ -95,7 +95,7 @@ const Login = () => {
                 {/* Right form */}
                 <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
                     <div className="flex justify-center mb-8">
-                        <img src={logo} alt="Indian Lens Wholesale" className="h-10 object-contain " />
+                        <Logo iconSize={52} />
                     </div>
 
                     <form onSubmit={formik.handleSubmit} className="space-y-5">

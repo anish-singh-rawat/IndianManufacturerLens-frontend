@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle, ChevronRight } from 'lucide-react';
-import logo from '../assets/logo.png';
+import Logo from '../components/ui/Logo';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { PATHS } from '../routes/paths';
 
@@ -40,7 +40,7 @@ const Welcome = () => {
                 <div className="absolute inset-x-0 top-0 h-1 bg-gradient-primary rounded-t-3xl" />
 
                 <div className="flex items-center gap-3 justify-center mb-6">
-                    <img src={logo} alt="Indian Lens Wholesale" className="h-10 object-contain " />
+                    <Logo iconSize={48} />
                 </div>
 
                 <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-glow"

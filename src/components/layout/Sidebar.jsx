@@ -9,7 +9,7 @@ import { logOut } from '../../store/slices/authSlice';
 import { selectCurrentUser } from '../../store/slices/authSlice';
 import { hasAccess } from '../../routes/permissions';
 import { resetRegistration } from '../../store/slices/customerRegistrationSlice';
-import logo from '../../assets/logo.png';
+import Logo from '../ui/Logo';
 
 const navItems = [
     { label: 'Dashboard', icon: 'lucide:layout-dashboard', path: PATHS.ROOT },
@@ -92,8 +92,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 style={{ background: 'oklch(0.18 0.038 240)', borderRight: '1px solid var(--border)' }}>
 
                 {/* Logo */}
-                <div className="py-5 px-4 flex justify-center border-b" style={{ borderColor: 'var(--border)' }}>
-                    <img src={logo} alt="Indian Lens Wholesale" className="px-4 object-contain h-10 " />
+                <div className="py-5 px-5 flex justify-start border-b" style={{ borderColor: 'var(--border)' }}>
+                    <Logo iconSize={40} />
                 </div>
 
                 {/* Nav */}

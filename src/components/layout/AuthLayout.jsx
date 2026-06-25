@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import logo from '../../assets/logo.png';
+import Logo from '../ui/Logo';
 import futuristicBg from '../../assets/futuristic-bg.png';
 
 const AuthLayout = () => {
@@ -20,13 +20,7 @@ const AuthLayout = () => {
             <header className="relative z-20 w-full px-6 py-4 flex items-center justify-between border-b"
                 style={{ borderColor: 'var(--border)', backdropFilter: 'blur(12px)' }}>
                 <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl flex items-center justify-center shadow-glow"
-                        style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%)' }}>
-                        <img src={logo} alt="Logo" className="h-6 " />
-                    </div>
-                    <span className="font-display font-bold text-xl tracking-tight" style={{ color: 'var(--foreground)' }}>
-                        Digi<span style={{ color: 'var(--primary-glow)' }}>Optics</span>
-                    </span>
+                    <Logo iconSize={38} />
                 </div>
                 <div className="hidden md:flex items-center gap-4">
                     <div className="h-px w-16 rounded-full" style={{ background: 'linear-gradient(to right, var(--primary-glow), transparent)' }} />
