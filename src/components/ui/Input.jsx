@@ -74,7 +74,7 @@ const Input = forwardRef(({ label, type = 'text', placeholder, value, onChange, 
                         borderColor: isRejected ? 'oklch(0.65 0.22 25)' : 'oklch(1 0 0 / 20%)',
                     }}
                 >
-                    {isRejected && <div className="w-2 h-2 bg-white rounded-full" />}
+                    {isRejected && <div className="w-2 h-2 bg-[oklch(0.21_0.04_240)] rounded-full" />}
                 </div>
             )}
             <TextField

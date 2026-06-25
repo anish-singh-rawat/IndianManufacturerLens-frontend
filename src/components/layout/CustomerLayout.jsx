@@ -45,7 +45,7 @@ const CustomerLayout = () => {
                 <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 px-4 py-3 md:px-6">
                     <div className="flex min-w-0 items-center gap-3">
                         <div className="rounded-xl p-2" style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%)' }}>
-                            <img src={logo} alt="Indian Lens Wholesale" className="h-5 object-contain brightness-0 invert" />
+                            <img src={logo} alt="Indian Lens Wholesale" className="h-5 object-contain " />
                         </div>
                         <div className="min-w-0">
                             <div className="text-[10px] font-semibold uppercase tracking-[0.24em]" style={{ color: 'var(--primary-glow)' }}>Customer Portal</div>

@@ -179,7 +179,7 @@ const ShipTo = () => {
     return (
         <div className="p-6 max-w-7xl mx-auto space-y-8">
             {/* Header / Selection Card */}
-            <div className="bg-white rounded-3xl shadow-sm border border-white/10 p-8">
+            <div className="bg-[oklch(0.21_0.04_240)] rounded-3xl shadow-sm border border-white/10 p-8">
                 <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
                     <div className="flex-1 w-full">
                         <SearchableSelect
@@ -223,9 +223,9 @@ const ShipTo = () => {
                             {({ push, remove }) => (
                                 <div className="space-y-8">
                                     {formik.values.shipToDetails.map((addr, index) => (
-                                        <div key={index} className="bg-white rounded-[2rem] shadow-sm border border-white/10 p-10 relative overflow-hidden">
+                                        <div key={index} className="bg-[oklch(0.21_0.04_240)] rounded-[2rem] shadow-sm border border-white/10 p-10 relative overflow-hidden">
                                             {/* Zebra Stripe/Accent */}
-                                            <div className="absolute top-0 left-0 w-2 h-full bg-[#fef3c6]" />
+                                            <div className="absolute top-0 left-0 w-2 h-full bg-[oklch(0.68_0.13_205/20%)]" />
 
                                             <div className="flex justify-between items-center mb-8">
                                                 <h3 className="text-[oklch(0.68_0.13_205)] font-bold text-xl flex items-center gap-2">
@@ -394,7 +394,7 @@ const ShipTo = () => {
                     </form>
                 </FormikProvider>
             ) : (
-                <div className="bg-white rounded-[3rem] border-2 border-dashed border-white/10 p-20 flex flex-col items-center justify-center text-muted-foreground">
+                <div className="bg-[oklch(0.21_0.04_240)] rounded-[3rem] border-2 border-dashed border-white/10 p-20 flex flex-col items-center justify-center text-muted-foreground">
                     <Icon icon="mdi:account-search-outline" className="text-6xl mb-4" />
                     <p className="text-xl font-medium">Please select a customer to manage their ship-to details</p>
                 </div>

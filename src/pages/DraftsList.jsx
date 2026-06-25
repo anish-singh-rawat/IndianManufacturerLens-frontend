@@ -96,7 +96,7 @@ const DraftsList = () => {
                     <button
                         onClick={() => setActiveTab('customers')}
                         className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'customers'
-                            ? 'bg-white text-[oklch(0.68_0.13_205)]/80 shadow-sm'
+                            ? 'bg-[oklch(0.21_0.04_240)] text-[oklch(0.68_0.13_205)]/80 shadow-sm'
                             : 'text-muted-foreground hover:text-foreground'
                             }`}
                     >
@@ -105,7 +105,7 @@ const DraftsList = () => {
                     <button
                         onClick={() => setActiveTab('employees')}
                         className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'employees'
-                            ? 'bg-white text-[oklch(0.68_0.13_205)]/80 shadow-sm'
+                            ? 'bg-[oklch(0.21_0.04_240)] text-[oklch(0.68_0.13_205)]/80 shadow-sm'
                             : 'text-muted-foreground hover:text-foreground'
                             }`}
                     >

@@ -1010,7 +1010,7 @@ export default function RegisterCustomer() {
                     {(isFinanceUser || isSalesHead) && (activeStep === 0 || activeStep === 1 || activeStep === steps.length - 1) && (
                         <Button
                             variant="outlined"
-                            className="bg-white border-[oklch(0.68_0.13_205/20%)] text-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.68_0.13_205/12%)] flex gap-2 align-center justify-center"
+                            className="bg-[oklch(0.21_0.04_240)] border-[oklch(0.68_0.13_205/20%)] text-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.68_0.13_205/12%)] flex gap-2 align-center justify-center"
                             onClick={() => {
                                 dispatch(toggleVerificationMode());
                                 // We don't necessarily need to open the modal immediately, 
@@ -1044,7 +1044,7 @@ export default function RegisterCustomer() {
             <div className="max-w-6xl mx-auto">
                 <div className="space-y-6">
                     {!configsLoaded || loadingDraftData ? (
-                        <div className="flex flex-col items-center justify-center p-20 bg-white rounded-3xl border border-white/10 shadow-sm animate-in fade-in zoom-in duration-500">
+                        <div className="flex flex-col items-center justify-center p-20 bg-[oklch(0.21_0.04_240)] rounded-3xl border border-white/10 shadow-sm animate-in fade-in zoom-in duration-500">
                             <div className="relative">
                                 <div className="w-16 h-16 rounded-full border-4 border-[oklch(0.68_0.13_205/20%)] border-t-[oklch(0.68_0.13_205)] animate-spin" />
                                 <Icon icon="mdi:account-details" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl text-[oklch(0.68_0.13_205)]" />
@@ -1062,7 +1062,7 @@ export default function RegisterCustomer() {
                                 return (
                                     <div
                                         key={idx}
-                                        className={`bg-white rounded-2xl border transition-all duration-300 ${hasError
+                                        className={`bg-[oklch(0.21_0.04_240)] rounded-2xl border transition-all duration-300 ${hasError
                                             ? 'border-red-200 bg-red-50/10 shadow-lg ring-1 ring-red-100'
                                             : isActive
                                                 ? 'shadow-2xl ring-1 ring-[oklch(0.68_0.13_205/20%)] border-[oklch(0.68_0.13_205/20%)]'
@@ -1126,7 +1126,7 @@ export default function RegisterCustomer() {
                                                                     type="button"
                                                                     onClick={handleSaveDraft}
                                                                     disabled={savingDraft || loadingDraftData}
-                                                                    className="flex items-center px-6 py-3 bg-white border border-white/10 text-muted-foreground text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-transparent hover:border-gray-300 transition-all active:scale-95 disabled:opacity-50 shadow-sm"
+                                                                    className="flex items-center px-6 py-3 bg-[oklch(0.21_0.04_240)] border border-white/10 text-muted-foreground text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-transparent hover:border-gray-300 transition-all active:scale-95 disabled:opacity-50 shadow-sm"
                                                                 >
                                                                     <Icon icon={draftCustomerId ? "mdi:cloud-check" : "mdi:content-save"} className="mr-2 text-base text-muted-foreground" />
                                                                     {draftCustomerId ? 'Update Draft' : 'Save Draft'}

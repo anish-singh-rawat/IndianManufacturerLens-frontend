@@ -44,7 +44,7 @@ const Select = ({ label, options = [], value, onChange, placeholder = 'Select op
                     className="w-5 h-5 min-w-[20px] rounded border-2 transition-colors cursor-pointer flex items-center justify-center"
                     style={{ background: isRejected ? 'oklch(0.65 0.22 25)' : 'transparent', borderColor: isRejected ? 'oklch(0.65 0.22 25)' : 'oklch(1 0 0 / 20%)' }}
                 >
-                    {isRejected && <div className="w-2 h-2 bg-white rounded-full" />}
+                    {isRejected && <div className="w-2 h-2 bg-[oklch(0.21_0.04_240)] rounded-full" />}
                 </div>
             )}
             <TextField

@@ -93,7 +93,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 
                 {/* Logo */}
                 <div className="py-5 px-4 flex justify-center border-b" style={{ borderColor: 'var(--border)' }}>
-                    <img src={logo} alt="Indian Lens Wholesale" className="px-4 object-contain h-10 brightness-0 invert opacity-90" />
+                    <img src={logo} alt="Indian Lens Wholesale" className="px-4 object-contain h-10 " />
                 </div>
 
                 {/* Nav */}

@@ -516,7 +516,7 @@ const Registration = () => {
 
     return (
         <div className="flex justify-center p-2 min-h-screen">
-            <div className="bg-white rounded-[3rem] shadow-2xl p-8 md:p-12 w-full max-w-5xl border border-white/10">
+            <div className="bg-[oklch(0.21_0.04_240)] rounded-[3rem] shadow-2xl p-8 md:p-12 w-full max-w-5xl border border-white/10">
                 <form onSubmit={formik.handleSubmit} className="space-y-8">
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">

@@ -432,13 +432,13 @@ const EmployeeList = () => {
                                                             <div className="md:col-span-4 mt-6">
                                                                 <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2 mb-6">Staff Documents</h4>
                                                                 <div className="flex flex-wrap gap-8">
-                                                                    <a href={emp.aadharCard} target="_blank" rel="noreferrer" className={`flex items-center gap-3 p-4 bg-white border border-[oklch(0.68_0.13_205/20%)] rounded-2xl hover:shadow-md transition-shadow ${!emp.aadharCard && 'opacity-30 grayscale pointer-events-none'}`}>
+                                                                    <a href={emp.aadharCard} target="_blank" rel="noreferrer" className={`flex items-center gap-3 p-4 bg-[oklch(0.21_0.04_240)] border border-[oklch(0.68_0.13_205/20%)] rounded-2xl hover:shadow-md transition-shadow ${!emp.aadharCard && 'opacity-30 grayscale pointer-events-none'}`}>
                                                                         <div className="w-10 h-10 rounded-full bg-[oklch(0.68_0.13_205/12%)] flex items-center justify-center text-[oklch(0.68_0.13_205)]">
                                                                             <Icon icon="mdi:card-account-details-outline" className="text-xl" />
                                                                         </div>
                                                                         <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Aadhar Card</span>
                                                                     </a>
-                                                                    <a href={emp.panCard} target="_blank" rel="noreferrer" className={`flex items-center gap-3 p-4 bg-white border border-[oklch(0.68_0.13_205/20%)] rounded-2xl hover:shadow-md transition-shadow ${!emp.panCard && 'opacity-30 grayscale pointer-events-none'}`}>
+                                                                    <a href={emp.panCard} target="_blank" rel="noreferrer" className={`flex items-center gap-3 p-4 bg-[oklch(0.21_0.04_240)] border border-[oklch(0.68_0.13_205/20%)] rounded-2xl hover:shadow-md transition-shadow ${!emp.panCard && 'opacity-30 grayscale pointer-events-none'}`}>
                                                                         <div className="w-10 h-10 rounded-full bg-[oklch(0.68_0.13_205/12%)] flex items-center justify-center text-[oklch(0.68_0.13_205)]">
                                                                             <Icon icon="mdi:card-text-outline" className="text-xl" />
                                                                         </div>

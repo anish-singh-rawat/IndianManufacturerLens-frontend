@@ -184,7 +184,7 @@ const CorrectionsList = () => {
                             <button
                                 onClick={(e) => { e.stopPropagation(); fetchCorrections(pagination.currentPage - 1); }}
                                 disabled={pagination.currentPage === 1}
-                                className="p-2 rounded-xl bg-white border border-white/10 text-muted-foreground disabled:opacity-50 hover:bg-transparent transition-all font-black text-[10px] uppercase tracking-widest px-4"
+                                className="p-2 rounded-xl bg-[oklch(0.21_0.04_240)] border border-white/10 text-muted-foreground disabled:opacity-50 hover:bg-transparent transition-all font-black text-[10px] uppercase tracking-widest px-4"
                             >
                                 Prev
                             </button>

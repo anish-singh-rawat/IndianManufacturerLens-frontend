@@ -22,7 +22,7 @@ const AuthLayout = () => {
                 <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-xl flex items-center justify-center shadow-glow"
                         style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%)' }}>
-                        <img src={logo} alt="Logo" className="h-6 brightness-0 invert" />
+                        <img src={logo} alt="Logo" className="h-6 " />
                     </div>
                     <span className="font-display font-bold text-xl tracking-tight" style={{ color: 'var(--foreground)' }}>
                         Digi<span style={{ color: 'var(--primary-glow)' }}>Optics</span>

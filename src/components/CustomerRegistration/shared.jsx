@@ -18,7 +18,7 @@ export const FileUploadField = ({ label, name, placeholder, fileRef: externalFil
             {(!hideInput || label) && (
                 <div className="flex flex-col gap-2">
                     <span className="text-muted-foreground text-[10px] uppercase font-bold tracking-wider ml-1">{label}</span>
-                    {!hideInput && wrapInput(Input, { label: '', name, placeholder, className: "bg-white" })}
+                    {!hideInput && wrapInput(Input, { label: '', name, placeholder, className: "bg-[oklch(0.21_0.04_240)]" })}
                 </div>
             )}
 
@@ -62,7 +62,7 @@ export const FileUploadField = ({ label, name, placeholder, fileRef: externalFil
                 )}
 
                 {currentValue && (
-                    <div className="relative group rounded-2xl overflow-hidden border border-white/10 aspect-video bg-white flex items-center justify-center shadow-inner">
+                    <div className="relative group rounded-2xl overflow-hidden border border-white/10 aspect-video bg-[oklch(0.21_0.04_240)] flex items-center justify-center shadow-inner">
                         {isPDF(currentValue) ? (
                             <div className="flex flex-col items-center gap-2">
                                 <Icon icon="mdi:file-pdf-box" className="text-5xl text-red-500" />
@@ -102,7 +102,7 @@ export const DetailItem = ({ label, value }) => (
 );
 
 export const SummaryCard = ({ title, icon, color = "var(--color-erp-accent)", children }) => (
-    <div className="bg-white rounded-2xl p-4 md:p-8 shadow-sm border border-white/10/50 hover:shadow-md transition-all">
+    <div className="bg-[oklch(0.21_0.04_240)] rounded-2xl p-4 md:p-8 shadow-sm border border-white/10/50 hover:shadow-md transition-all">
         <div className="flex items-center gap-3 mb-4 md:mb-8">
             <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center text-white" style={{ backgroundColor: color }}>
                 <Icon icon={icon} className="text-lg md:text-xl" />

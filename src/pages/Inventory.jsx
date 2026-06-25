@@ -24,7 +24,7 @@ import { FiUpload, FiDownload, FiCheckCircle, FiAlertCircle } from "react-icons/
 // ─── shared primitives ────────────────────────────────────────────────────────
 const Modal = ({ children, onClose, maxWidth = "max-w-5xl" }) => (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-        <div className={`bg-white w-full ${maxWidth} max-h-[92vh] rounded-2xl shadow-2xl flex flex-col animate-fadeIn`}>
+        <div className={`bg-[oklch(0.21_0.04_240)] w-full ${maxWidth} max-h-[92vh] rounded-2xl shadow-2xl flex flex-col animate-fadeIn`}>
             {children}
         </div>
     </div>
@@ -162,7 +162,7 @@ function ProductKeywordInput({ value, onChange }) {
                 )}
             </div>
             {showSuggestions && suggestions.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1 z-50 bg-white border border-white/10 rounded-xl shadow-xl overflow-hidden">
+                <div className="absolute top-full left-0 right-0 mt-1 z-50 bg-[oklch(0.21_0.04_240)] border border-white/10 rounded-xl shadow-xl overflow-hidden">
                     <div className="px-3 py-2 bg-[oklch(0.68_0.13_205/10%)] border-b border-white/10">
                         <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Suggestions</p>
                     </div>
@@ -281,7 +281,7 @@ export default function Inventory() {
         <div className="p-6 bg-transparent min-h-screen">
 
             {/* ── Filter bar ── */}
-            <div className="bg-white rounded-2xl border border-white/10 shadow-sm p-5 mb-5">
+            <div className="bg-[oklch(0.21_0.04_240)] rounded-2xl border border-white/10 shadow-sm p-5 mb-5">
                 <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <button onClick={() => setShowAddProductModal(true)}
@@ -289,7 +289,7 @@ export default function Inventory() {
                             <FiPlus size={13} /> Add Product
                         </button>
                         <button onClick={() => setShowBulkUploadModal(true)}
-                            className="flex items-center gap-1.5 px-4 py-2 bg-white border border-[oklch(0.68_0.13_205/30%)] hover:bg-[oklch(0.68_0.13_205/8%)] text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-xl transition shadow-sm">
+                            className="flex items-center gap-1.5 px-4 py-2 bg-[oklch(0.21_0.04_240)] border border-[oklch(0.68_0.13_205/30%)] hover:bg-[oklch(0.68_0.13_205/8%)] text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-xl transition shadow-sm">
                             <FiUpload size={13} /> Bulk Upload
                         </button>
                         <button onClick={handleRefresh}
@@ -436,7 +436,7 @@ export default function Inventory() {
                         </div>
                         <ModalFooter>
                             <button type="button" onClick={() => setShowAddProductModal(false)}
-                                className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">
+                                className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-[oklch(0.21_0.04_240)] border border-white/10 rounded-xl hover:bg-transparent transition">
                                 Cancel
                             </button>
                             <button type="submit"
@@ -796,7 +796,7 @@ function InventoryTable({ fromDate, setFromDate, toDate, setToDate, keyword, set
 
     if (loading) {
         return (
-            <div className="bg-white rounded-2xl border border-white/10 shadow-sm flex items-center justify-center py-20">
+            <div className="bg-[oklch(0.21_0.04_240)] rounded-2xl border border-white/10 shadow-sm flex items-center justify-center py-20">
                 <div className="flex flex-col items-center gap-3">
                     <div className="w-8 h-8 border-2 border-[oklch(0.68_0.13_205/30%)] border-t-transparent rounded-full animate-spin" />
                     <span className="text-sm text-muted-foreground">Loading inventory...</span>
@@ -806,7 +806,7 @@ function InventoryTable({ fromDate, setFromDate, toDate, setToDate, keyword, set
     }
 
     return (
-        <div className="bg-white rounded-2xl border border-white/10 shadow-sm overflow-hidden">
+        <div className="bg-[oklch(0.21_0.04_240)] rounded-2xl border border-white/10 shadow-sm overflow-hidden">
 
             {/* Table top bar */}
             <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10 flex-wrap">
@@ -1080,7 +1080,7 @@ function EditProductModal({ product, settings, onClose }) {
                 </div>
                 <ModalFooter>
                     <button type="button" onClick={onClose}
-                        className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
+                        className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-[oklch(0.21_0.04_240)] border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
                     <button type="submit" disabled={saving}
                         className="flex items-center gap-2 px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm disabled:opacity-60">
                         {saving && <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
@@ -1182,7 +1182,7 @@ const InventoryModal = ({ open, onClose, inventoryRows, updateRow, addRow, remov
 
                 <ModalFooter>
                     <button type="button" onClick={onClose}
-                        className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
+                        className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-[oklch(0.21_0.04_240)] border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
                     <button type="submit"
                         className="px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm">Submit</button>
                 </ModalFooter>
@@ -1265,7 +1265,7 @@ const InventoryHistoryModal = ({ product, onClose }) => {
             </div>
             <ModalFooter>
                 <button onClick={onClose}
-                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">Close</button>
+                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-[oklch(0.21_0.04_240)] border border-white/10 rounded-xl hover:bg-transparent transition">Close</button>
             </ModalFooter>
         </Modal>
     );
@@ -1285,7 +1285,7 @@ function PreviewLabel({ value, productCode, printType = "barcode" }) {
                 JsBarcode(svgRef.current, value, {
                     format: "CODE128", width: 1.8, height: 36,
                     displayValue: false, margin: 0,
-                    background: "#ffffff", lineColor: "#000000",
+                    background: "oklch(0.21 0.04 240)", lineColor: "#000000",
                 });
             } catch (e) { console.error(e); }
         }
@@ -1299,7 +1299,7 @@ function PreviewLabel({ value, productCode, printType = "barcode" }) {
     if (!value) return null;
 
     return (
-        <div className="flex flex-col items-center justify-center bg-white border border-white/10 rounded-lg p-2 shadow-sm"
+        <div className="flex flex-col items-center justify-center bg-[oklch(0.21_0.04_240)] border border-white/10 rounded-lg p-2 shadow-sm"
             style={{ width: printType === "qr" ? "80px" : "120px", minHeight: "64px" }}>
             {printType === "barcode"
                 ? <svg ref={svgRef} style={{ maxWidth: "100%", height: "36px" }} />
@@ -1472,7 +1472,7 @@ function BarcodePrintModal({ product, bulkProducts = null, inventoryData = [], o
                         height: 28,
                         displayValue: false,
                         margin: 1,
-                        background: "#ffffff",
+                        background: "oklch(0.21 0.04 240)",
                         lineColor: "#000000"
                     });
                     return canvas.toDataURL("image/png");
@@ -1742,7 +1742,7 @@ ${labelsHtml}
                             onClick={() => setPrintType("barcode")}
                             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition
                                 ${printType === "barcode"
-                                    ? "bg-white text-foreground shadow-sm"
+                                    ? "bg-[oklch(0.21_0.04_240)] text-foreground shadow-sm"
                                     : "text-muted-foreground hover:text-muted-foreground"}`}
                         >
                             <BsUpcScan size={14} /> Barcode
@@ -1752,7 +1752,7 @@ ${labelsHtml}
                             onClick={() => setPrintType("qr")}
                             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition
                                 ${printType === "qr"
-                                    ? "bg-white text-foreground shadow-sm"
+                                    ? "bg-[oklch(0.21_0.04_240)] text-foreground shadow-sm"
                                     : "text-muted-foreground hover:text-muted-foreground"}`}
                         >
                             <BsQrCode size={14} /> QR Code
@@ -1880,7 +1880,7 @@ ${labelsHtml}
                     {validRows.length} code{validRows.length !== 1 ? "s" : ""} · {totalLabels} total label{totalLabels !== 1 ? "s" : ""}
                 </div>
                 <button type="button" onClick={onClose}
-                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
+                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-[oklch(0.21_0.04_240)] border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
                 <button type="button" onClick={handlePrint} disabled={validRows.length === 0}
                     className="flex items-center gap-2 px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
                     <FiPrinter size={13} />
@@ -2034,7 +2034,7 @@ function BulkUploadModal({ onClose }) {
                                 <p className="text-xs text-muted-foreground mt-0.5">Leave <span className="font-mono font-semibold text-[oklch(0.68_0.13_205)]">productCode</span> blank to auto-generate.</p>
                             </div>
                             <button onClick={downloadTemplate}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-[oklch(0.68_0.13_205/30%)] text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-xl hover:bg-[oklch(0.68_0.13_205/8%)] transition shadow-sm flex-shrink-0">
+                                className="flex items-center gap-2 px-4 py-2 bg-[oklch(0.21_0.04_240)] border border-[oklch(0.68_0.13_205/30%)] text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-xl hover:bg-[oklch(0.68_0.13_205/8%)] transition shadow-sm flex-shrink-0">
                                 <FiDownload size={13} /> Download Template
                             </button>
                         </div>
@@ -2050,7 +2050,7 @@ function BulkUploadModal({ onClose }) {
                                     <input type="text" value={prefix}
                                         onChange={e => setPrefix(e.target.value.toUpperCase().replace(/\s/g, "").slice(0, 6))}
                                         placeholder="DO" maxLength={6}
-                                        className="w-full pl-9 pr-3 py-2 text-sm border border-white/10 rounded-xl outline-none focus:border-[oklch(0.68_0.13_205/30%)] focus:ring-2 focus:ring-orange-100 bg-white text-foreground transition font-mono uppercase tracking-widest" />
+                                        className="w-full pl-9 pr-3 py-2 text-sm border border-white/10 rounded-xl outline-none focus:border-[oklch(0.68_0.13_205/30%)] focus:ring-2 focus:ring-orange-100 bg-[oklch(0.21_0.04_240)] text-foreground transition font-mono uppercase tracking-widest" />
                                 </div>
                                 <span className="text-xs text-muted-foreground">Leave blank to default to <span className="font-mono font-semibold">DO</span></span>
                             </div>
@@ -2126,7 +2126,7 @@ function BulkUploadModal({ onClose }) {
                                 </thead>
                                 <tbody>
                                     {rows.slice(0, 50).map((row, i) => (
-                                        <tr key={i} className={`border-b border-gray-50 ${i % 2 === 0 ? "bg-white" : "bg-transparent/50"}`}>
+                                        <tr key={i} className={`border-b border-gray-50 ${i % 2 === 0 ? "bg-[oklch(0.21_0.04_240)]" : "bg-transparent/50"}`}>
                                             <td className="px-3 py-2 text-center text-muted-foreground">{i + 1}</td>
                                             <td className="px-3 py-2 font-mono font-semibold whitespace-nowrap">
                                                 {row.productCode ? <span className="text-foreground">{row.productCode}</span> : <span className="text-blue-400 italic text-[10px]">auto-{activePrefix}</span>}
@@ -2165,7 +2165,7 @@ function BulkUploadModal({ onClose }) {
                                         <p className="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2.5">Auto-generated Codes</p>
                                         <div className="flex flex-wrap gap-2">
                                             {result.generatedCodes.map(({ index, productCode }) => (
-                                                <span key={productCode} className="text-xs font-mono bg-white border border-blue-200 text-blue-700 px-2.5 py-1 rounded-lg">
+                                                <span key={productCode} className="text-xs font-mono bg-[oklch(0.21_0.04_240)] border border-blue-200 text-blue-700 px-2.5 py-1 rounded-lg">
                                                     Row {index} → <span className="font-bold">{productCode}</span>
                                                 </span>
                                             ))}
@@ -2200,7 +2200,7 @@ function BulkUploadModal({ onClose }) {
 
             <ModalFooter>
                 <button onClick={onClose}
-                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">
+                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-[oklch(0.21_0.04_240)] border border-white/10 rounded-xl hover:bg-transparent transition">
                     {step === "result" && result?.success ? "Close" : "Cancel"}
                 </button>
                 {step === "preview" && validationErrors.length === 0 && (

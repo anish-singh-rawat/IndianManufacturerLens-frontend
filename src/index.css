@@ -200,21 +200,43 @@ h1, h2, h3, h4, h5, h6 {
   background-color: color-mix(in oklab, var(--primary) 70%, transparent);
 }
 
-/* ─── MUI Global Overrides ────────────────────────────────── */
+/* ─── MUI Global Dark Overrides ───────────────────────────── */
+:root {
+  color-scheme: dark;
+}
+
+/* All MUI Paper surfaces */
+.MuiPaper-root,
 .MuiMenu-paper,
 .MuiAutocomplete-paper,
-.MuiPaper-root {
+.MuiPopover-paper,
+.MuiDialog-paper,
+.MuiDrawer-paper,
+.MuiCard-root,
+.MuiTooltip-tooltip,
+.MuiSnackbarContent-root,
+.MuiTableContainer-root {
   background-color: oklch(0.21 0.04 240) !important;
   color: oklch(0.98 0.008 210) !important;
+  border-color: oklch(1 0 0 / 12%) !important;
+}
+.MuiMenu-paper,
+.MuiAutocomplete-paper,
+.MuiPopover-paper {
   border: 1px solid oklch(1 0 0 / 12%) !important;
   backdrop-filter: blur(20px) !important;
 }
 
-.MuiMenuItem-root {
+/* Menu & list items */
+.MuiMenuItem-root,
+.MuiListItem-root,
+.MuiListItemText-primary,
+.MuiListItemText-secondary {
   color: oklch(0.98 0.008 210) !important;
 }
 .MuiMenuItem-root:hover,
-.MuiMenuItem-root.Mui-selected {
+.MuiMenuItem-root.Mui-selected,
+.MuiListItem-root:hover {
   background-color: oklch(0.34 0.08 210) !important;
   color: oklch(0.87 0.12 210) !important;
 }
@@ -223,18 +245,143 @@ h1, h2, h3, h4, h5, h6 {
   background-color: oklch(0.34 0.08 210) !important;
 }
 
-/* DatePicker popup */
+/* Input fields */
+.MuiInputBase-root,
+.MuiOutlinedInput-root,
+.MuiFilledInput-root,
+.MuiInput-root {
+  background-color: oklch(1 0 0 / 6%) !important;
+  color: oklch(0.98 0.008 210) !important;
+}
+.MuiInputBase-input,
+.MuiOutlinedInput-input {
+  color: oklch(0.98 0.008 210) !important;
+}
+.MuiInputLabel-root {
+  color: oklch(0.74 0.025 215) !important;
+}
+.MuiInputLabel-root.Mui-focused {
+  color: oklch(0.87 0.12 210) !important;
+}
+
+/* Table */
+.MuiTable-root,
+.MuiTableHead-root,
+.MuiTableBody-root,
+.MuiTableRow-root,
+.MuiTableCell-root {
+  background-color: transparent !important;
+  border-color: oklch(1 0 0 / 10%) !important;
+  color: oklch(0.98 0.008 210) !important;
+}
+.MuiTableHead-root .MuiTableCell-root {
+  background-color: oklch(0.18 0.038 240) !important;
+  color: oklch(0.74 0.025 215) !important;
+  font-weight: 600 !important;
+}
+.MuiTableBody-root .MuiTableRow-root:hover {
+  background-color: oklch(1 0 0 / 4%) !important;
+}
+
+/* Dividers */
+.MuiDivider-root {
+  border-color: oklch(1 0 0 / 10%) !important;
+}
+
+/* Typography */
+.MuiTypography-root {
+  color: oklch(0.98 0.008 210) !important;
+}
+
+/* Chip */
+.MuiChip-root {
+  background-color: oklch(0.27 0.05 230) !important;
+  color: oklch(0.98 0.008 210) !important;
+}
+
+/* Tabs */
+.MuiTab-root {
+  color: oklch(0.74 0.025 215) !important;
+}
+.MuiTab-root.Mui-selected {
+  color: oklch(0.87 0.12 210) !important;
+}
+.MuiTabs-indicator {
+  background-color: oklch(0.68 0.13 205) !important;
+}
+
+/* Select */
+.MuiSelect-select,
+.MuiNativeSelect-select {
+  color: oklch(0.98 0.008 210) !important;
+}
+.MuiSelect-icon {
+  color: oklch(0.74 0.025 215) !important;
+}
+
+/* Checkbox & Radio */
+.MuiCheckbox-root,
+.MuiRadio-root {
+  color: oklch(0.74 0.025 215) !important;
+}
+.MuiCheckbox-root.Mui-checked,
+.MuiRadio-root.Mui-checked {
+  color: oklch(0.68 0.13 205) !important;
+}
+
+/* Switch */
+.MuiSwitch-track {
+  background-color: oklch(0.4 0.04 230) !important;
+}
+.MuiSwitch-thumb {
+  background-color: oklch(0.7 0.025 215) !important;
+}
+
+/* DatePicker */
 .MuiPickersLayout-root,
-.MuiDateCalendar-root {
+.MuiDateCalendar-root,
+.MuiPickersCalendarHeader-root,
+.MuiDayCalendar-root {
   background-color: oklch(0.21 0.04 240) !important;
   color: oklch(0.98 0.008 210) !important;
 }
 .MuiPickersDay-root {
   color: oklch(0.98 0.008 210) !important;
+  background-color: transparent !important;
 }
 .MuiPickersDay-root:hover {
   background-color: oklch(0.34 0.08 210) !important;
 }
 .MuiPickersDay-root.Mui-selected {
   background-color: oklch(0.68 0.13 205) !important;
+  color: oklch(0.12 0.04 240) !important;
+}
+.MuiPickersCalendarHeader-label,
+.MuiDayCalendar-weekDayLabel {
+  color: oklch(0.74 0.025 215) !important;
+}
+
+/* Scrollbars inside MUI */
+.MuiList-root,
+.MuiMenu-list {
+  background-color: oklch(0.21 0.04 240) !important;
+}
+
+/* Outline borders */
+.MuiOutlinedInput-notchedOutline {
+  border-color: oklch(1 0 0 / 12%) !important;
+}
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: oklch(0.68 0.13 205) !important;
+}
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: oklch(0.68 0.13 205) !important;
+}
+
+/* FormHelperText */
+.MuiFormHelperText-root {
+  color: oklch(0.74 0.025 215) !important;
+}
+.MuiFormHelperText-root.Mui-error {
+  color: oklch(0.65 0.22 25) !important;
 }

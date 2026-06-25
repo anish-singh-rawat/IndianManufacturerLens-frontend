@@ -110,7 +110,7 @@ export const BusinessInformation = ({ formik, wrapInput, configs, isReadOnlyMode
                         label: 'Remark (If Cheques Not Submitted)',
                         name: 'chequeRemark',
                         placeholder: 'Enter reason for not submitting cheques',
-                        className: 'bg-yellow-50 focus:bg-white transition-colors'
+                        className: 'bg-[oklch(0.68_0.13_205/8%)] focus:bg-[oklch(0.21_0.04_240)] transition-colors'
                     })}
                 </div>
             </div>

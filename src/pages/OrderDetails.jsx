@@ -55,7 +55,7 @@ const OrderDetails = () => {
     };
 
     const InfoCard = ({ title, icon, children, className = "" }) => (
-        <div className={`bg-white rounded-3xl p-6 border border-white/10 shadow-sm hover:shadow-md transition-shadow duration-300 ${className}`}>
+        <div className={`bg-[oklch(0.21_0.04_240)] rounded-3xl p-6 border border-white/10 shadow-sm hover:shadow-md transition-shadow duration-300 ${className}`}>
             <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-2xl bg-[oklch(0.68_0.13_205/10%)] flex items-center justify-center text-[oklch(0.68_0.13_205)] shadow-sm">
                     <Icon icon={icon} className="text-xl" />
@@ -74,10 +74,10 @@ const OrderDetails = () => {
     );
 
     const EyeDetailCard = ({ side, data, prism, centration }) => (
-        <div className="bg-white rounded-[2.5rem] border border-white/10 shadow-xl overflow-hidden group hover:border-[oklch(0.68_0.13_205/20%)] transition-colors duration-300">
+        <div className="bg-[oklch(0.21_0.04_240)] rounded-[2.5rem] border border-white/10 shadow-xl overflow-hidden group hover:border-[oklch(0.68_0.13_205/20%)] transition-colors duration-300">
             <div className={`py-4 px-8 border-b border-gray-50 flex items-center justify-between ${side === 'R' ? 'bg-[oklch(0.68_0.13_205/12%)]/30' : 'bg-blue-50/30'}`}>
                 <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-2xl flex items-center justify-center font-black text-xl text-white shadow-lg ${side === 'R' ? 'bg-[#fe9a00] rotate-3' : 'bg-blue-500 -rotate-3'}`}>
+                    <div className={`w-10 h-10 rounded-2xl flex items-center justify-center font-black text-xl text-white shadow-lg ${side === 'R' ? 'bg-[oklch(0.68_0.13_205)] rotate-3' : 'bg-blue-500 -rotate-3'}`}>
                         {side}
                     </div>
                     <div>
@@ -107,7 +107,7 @@ const OrderDetails = () => {
                 {/* Prism & Centration */}
                 <div className="grid grid-cols-2 gap-8">
                     <div className="space-y-4">
-                        <h5 className="text-[9px] font-black text-[#fe9a00] uppercase tracking-[0.2em] mb-3">Prism Matrix</h5>
+                        <h5 className="text-[9px] font-black text-[oklch(0.68 0.13 205)] uppercase tracking-[0.2em] mb-3">Prism Matrix</h5>
                         <div className="grid grid-cols-2 gap-4">
                             <PowerValue label="Prism" value={prism?.prism} />
                             <PowerValue label="Base" value={prism?.base} />
@@ -135,7 +135,7 @@ const OrderDetails = () => {
                         <div className="flex items-center gap-3">
                             <button
                                 onClick={() => navigate(PATHS.CUSTOMER_CARE.ALL_ORDERS)}
-                                className="w-10 h-10 rounded-xl bg-white border border-white/10 flex items-center justify-center text-muted-foreground hover:text-[oklch(0.68_0.13_205)] hover:border-[oklch(0.68_0.13_205/20%)] transition-all active:scale-95 shadow-sm"
+                                className="w-10 h-10 rounded-xl bg-[oklch(0.21_0.04_240)] border border-white/10 flex items-center justify-center text-muted-foreground hover:text-[oklch(0.68_0.13_205)] hover:border-[oklch(0.68_0.13_205/20%)] transition-all active:scale-95 shadow-sm"
                             >
                                 <Icon icon="mdi:arrow-left" className="text-xl" />
                             </button>
@@ -156,7 +156,7 @@ const OrderDetails = () => {
                     <div className="flex items-center gap-4">
                         {/* <Button 
                             variant="outlined"
-                            className="rounded-2xl border-white/10 bg-white"
+                            className="rounded-2xl border-white/10 bg-[oklch(0.21_0.04_240)]"
                             onClick={() => window.print()}
                         >
                             <Icon icon="mdi:printer" className="mr-2 text-xl" />
@@ -243,7 +243,7 @@ const OrderDetails = () => {
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-3 p-5 bg-gradient-to-r from-[#fe9a00] to-[#ffb74d] rounded-2xl shadow-lg shadow-erp-accent/20 transition-transform hover:scale-[1.02]">
+                            <div className="flex items-center gap-3 p-5 bg-gradient-to-r from-[oklch(0.68 0.13 205)] to-[#ffb74d] rounded-2xl shadow-lg shadow-erp-accent/20 transition-transform hover:scale-[1.02]">
                                 <Icon icon="mdi:currency-inr" className="text-white text-2xl" />
                                 <div className="flex flex-col">
                                     <span className="text-[9px] font-black text-white/70 uppercase tracking-widest">Product Value</span>
@@ -262,7 +262,7 @@ const OrderDetails = () => {
                 {/* Prescription Matrix */}
                 <div className="space-y-6">
                     <div className="flex items-center gap-3">
-                        <div className="w-2 h-8 bg-[#fe9a00] rounded-full" />
+                        <div className="w-2 h-8 bg-[oklch(0.68_0.13_205)] rounded-full" />
                         <h2 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em]">Ocular Prescription Matrix</h2>
                     </div>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -288,7 +288,7 @@ const OrderDetails = () => {
                             <div className="w-2 h-8 bg-blue-500 rounded-full" />
                             <h2 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em]">Anatomical Fitting Data</h2>
                         </div>
-                        <div className="bg-white rounded-[2.5rem] border border-white/10 p-8 grid grid-cols-2 md:grid-cols-4 gap-10 shadow-sm">
+                        <div className="bg-[oklch(0.21_0.04_240)] rounded-[2.5rem] border border-white/10 p-8 grid grid-cols-2 md:grid-cols-4 gap-10 shadow-sm">
                             <PowerValue label="Frame Type" value={order.fittingData?.frameType} />
                             <PowerValue label="DBL" value={order.frameData?.dbl} unit="mm" />
                             <PowerValue label="Frame Length" value={order.frameData?.frameLength} unit="mm" />
@@ -311,9 +311,9 @@ const OrderDetails = () => {
                             <div className="w-2 h-8 bg-[oklch(0.68_0.13_205/12%)] rounded-full" />
                             <h2 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em]">Final Directives</h2>
                         </div>
-                        <div className="bg-white rounded-[2.5rem] border border-white/10 p-8 h-[220px] shadow-sm relative overflow-hidden group">
+                        <div className="bg-[oklch(0.21_0.04_240)] rounded-[2.5rem] border border-white/10 p-8 h-[220px] shadow-sm relative overflow-hidden group">
                             <div className="relative z-10">
-                                <h5 className="text-[9px] font-black text-[#fe9a00] uppercase tracking-[0.2em] mb-4">Internal Remarks</h5>
+                                <h5 className="text-[9px] font-black text-[oklch(0.68 0.13 205)] uppercase tracking-[0.2em] mb-4">Internal Remarks</h5>
                                 <p className="text-sm font-bold text-muted-foreground leading-relaxed max-h-[140px] overflow-y-auto">
                                     {order.remarks || 'No additional directives provided for this order sequence.'}
                                 </p>
