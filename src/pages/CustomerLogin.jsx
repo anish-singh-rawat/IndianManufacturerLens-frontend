@@ -4,7 +4,7 @@ import Button from '../components/ui/Button';
 import { Icon } from '@iconify/react';
 import logo from '../assets/logo.png';
 import loginImage from '../assets/login-image.png';
-import loginMascot from '../assets/login-mascot.gif';
+import loginMascot from '../assets/login-mascot.png';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { useFormik } from 'formik';

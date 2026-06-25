@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "cWIC1zTZFpExvT3HL078I"
+uri = "file://src/assets/logo.png"
+type = "image"
+title = "indian lens wholesale logo"
+
+[[generated]]
+id = "sKTs0v6oYlFQo-q3ZGGcA"
+uri = "file://src/assets/login-image.png"
+type = "image"
+title = "optical lens showroom hero"
+
+[[generated]]
+id = "BCYjhUF5OFcwa4uhZrZ8l"
+uri = "file://src/assets/login-mascot.png"
+type = "image"
+title = "optical owl mascot character"
+
+[[generated]]
+id = "7xakvJfhkJpjBHFvVisbK"
+uri = "file://src/assets/futuristic-bg.png"
+type = "image"
+title = "optical futuristic dark background"
