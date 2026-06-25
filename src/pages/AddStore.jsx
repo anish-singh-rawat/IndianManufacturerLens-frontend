@@ -18,7 +18,7 @@ const AddStore = () => {
     };
 
     // Shared Styles 
-    const headerStyle = "bg-erp-accent text-white py-4 px-8 rounded-full mb-8 shadow-lg text-center text-lg font-medium shadow-erp-accent/20";
+    const headerStyle = "bg-gradient-primary text-white py-4 px-8 rounded-full mb-8 shadow-lg text-center text-lg font-medium shadow-erp-accent/20";
 
     // Step 1: Shop Details (Customer Details 1)
     const renderStep1 = () => (
@@ -168,10 +168,10 @@ const AddStore = () => {
             </div>
 
             {/* <div className="flex justify-center gap-6 mt-12">
-                <button onClick={() => console.log('Draft')} className="px-8 py-3 rounded-full border-2 border-erp-accent text-erp-accent font-semibold hover:bg-amber-50 transition-colors min-w-[160px]">
+                <button onClick={() => console.log('Draft')} className="px-8 py-3 rounded-full border-2 border-[oklch(0.68_0.13_205)] text-[oklch(0.68_0.13_205)] font-semibold hover:bg-[oklch(0.68_0.13_205/10%)] transition-colors min-w-[160px]">
                     Create Draft
                 </button>
-                <button onClick={() => console.log('Submit')} className="px-8 py-3 rounded-full bg-erp-accent text-white font-semibold hover:bg-erp-accent/80 shadow-lg shadow-erp-accent/30 transition-all min-w-[160px]">
+                <button onClick={() => console.log('Submit')} className="px-8 py-3 rounded-full bg-gradient-primary text-white font-semibold hover:bg-gradient-primary/80 shadow-lg shadow-erp-accent/30 transition-all min-w-[160px]">
                     Submit
                 </button>
             </div> */}
@@ -217,7 +217,7 @@ const AddStore = () => {
                         {[1, 2, 3, 4].map(step => (
                             <div
                                 key={step}
-                                className={`h-3 w-3 rounded-full transition-all duration-300 ${step === currentStep ? 'bg-erp-accent w-8' : 'bg-gray-300'}`}
+                                className={`h-3 w-3 rounded-full transition-all duration-300 ${step === currentStep ? 'bg-gradient-primary w-8' : 'bg-gray-300'}`}
                             ></div>
                         ))}
                     </div>

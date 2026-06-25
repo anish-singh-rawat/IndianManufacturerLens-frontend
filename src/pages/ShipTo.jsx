@@ -179,7 +179,7 @@ const ShipTo = () => {
     return (
         <div className="p-6 max-w-7xl mx-auto space-y-8">
             {/* Header / Selection Card */}
-            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8">
+            <div className="bg-white rounded-3xl shadow-sm border border-white/10 p-8">
                 <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
                     <div className="flex-1 w-full">
                         <SearchableSelect
@@ -194,18 +194,18 @@ const ShipTo = () => {
                     </div>
 
                     {selectedCustomer && (
-                        <div className="flex flex-wrap gap-6 bg-amber-50 rounded-2xl p-4 border border-amber-100 flex-1 w-full">
+                        <div className="flex flex-wrap gap-6 bg-[oklch(0.68_0.13_205/10%)] rounded-2xl p-4 border border-[oklch(0.68_0.13_205/20%)] flex-1 w-full">
                             <div>
-                                <p className="text-xs text-erp-accent/80 font-bold uppercase tracking-wider">Customer ID</p>
-                                <p className="text-gray-900 font-semibold">{selectedCustomer.customerCode || 'N/A'}</p>
+                                <p className="text-xs text-[oklch(0.68_0.13_205)]/80 font-bold uppercase tracking-wider">Customer ID</p>
+                                <p className="text-foreground font-semibold">{selectedCustomer.customerCode || 'N/A'}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-erp-accent/80 font-bold uppercase tracking-wider">Shop Name</p>
-                                <p className="text-gray-900 font-semibold">{selectedCustomer.shopName}</p>
+                                <p className="text-xs text-[oklch(0.68_0.13_205)]/80 font-bold uppercase tracking-wider">Shop Name</p>
+                                <p className="text-foreground font-semibold">{selectedCustomer.shopName}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-erp-accent/80 font-bold uppercase tracking-wider">Contact</p>
-                                <p className="text-gray-900 font-semibold">{selectedCustomer.mobileNo1 || selectedCustomer.businessEmail}</p>
+                                <p className="text-xs text-[oklch(0.68_0.13_205)]/80 font-bold uppercase tracking-wider">Contact</p>
+                                <p className="text-foreground font-semibold">{selectedCustomer.mobileNo1 || selectedCustomer.businessEmail}</p>
                             </div>
                         </div>
                     )}
@@ -214,7 +214,7 @@ const ShipTo = () => {
 
             {fetchingCustomer ? (
                 <div className="flex justify-center py-20">
-                    <Icon icon="mdi:loading" className="animate-spin text-4xl text-erp-accent" />
+                    <Icon icon="mdi:loading" className="animate-spin text-4xl text-[oklch(0.68_0.13_205)]" />
                 </div>
             ) : selectedCustomer ? (
                 <FormikProvider value={formik}>
@@ -223,12 +223,12 @@ const ShipTo = () => {
                             {({ push, remove }) => (
                                 <div className="space-y-8">
                                     {formik.values.shipToDetails.map((addr, index) => (
-                                        <div key={index} className="bg-white rounded-[2rem] shadow-sm border border-gray-100 p-10 relative overflow-hidden">
+                                        <div key={index} className="bg-white rounded-[2rem] shadow-sm border border-white/10 p-10 relative overflow-hidden">
                                             {/* Zebra Stripe/Accent */}
                                             <div className="absolute top-0 left-0 w-2 h-full bg-[#fef3c6]" />
 
                                             <div className="flex justify-between items-center mb-8">
-                                                <h3 className="text-erp-accent font-bold text-xl flex items-center gap-2">
+                                                <h3 className="text-[oklch(0.68_0.13_205)] font-bold text-xl flex items-center gap-2">
                                                     Ship To Address {index + 1}
                                                     {addr._id && <span className="text-[10px] bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded-full uppercase">Existing</span>}
                                                 </h3>
@@ -360,7 +360,7 @@ const ShipTo = () => {
                                                 billingMode: 'Credit',
                                                 zipCode: '',
                                             })}
-                                            className="bg-erp-accent cursor-pointer text-white rounded-full px-12 py-4 font-bold flex items-center gap-2  transition-all shadow-lg hover:shadow-yellow-200"
+                                            className="bg-gradient-primary cursor-pointer text-white rounded-full px-12 py-4 font-bold flex items-center gap-2  transition-all shadow-lg hover:shadow-yellow-200"
                                         >
                                             <Icon icon="mdi:plus-circle-outline" className="text-2xl" />
                                             Add Another Ship To
@@ -370,7 +370,7 @@ const ShipTo = () => {
                             )}
                         </FieldArray>
 
-                        <div className="flex justify-center gap-6 pt-12 border-t border-gray-100">
+                        <div className="flex justify-center gap-6 pt-12 border-t border-white/10">
                             <Button
                                 type="submit"
                                 className="rounded-full px-20 py-4 font-bold text-lg shadow-xl min-w-[250px] cursor-pointer"
@@ -386,7 +386,7 @@ const ShipTo = () => {
                             <button
                                 type="button"
                                 onClick={() => handleCustomerChange(formik.values.customerId)}
-                                className="px-12 py-4 rounded-full border-2  cursor-pointer border-gray-200 text-gray-500 font-bold hover:bg-gray-50 transition-colors"
+                                className="px-12 py-4 rounded-full border-2  cursor-pointer border-white/10 text-muted-foreground font-bold hover:bg-transparent transition-colors"
                             >
                                 Reset Form
                             </button>
@@ -394,7 +394,7 @@ const ShipTo = () => {
                     </form>
                 </FormikProvider>
             ) : (
-                <div className="bg-white rounded-[3rem] border-2 border-dashed border-gray-200 p-20 flex flex-col items-center justify-center text-gray-400">
+                <div className="bg-white rounded-[3rem] border-2 border-dashed border-white/10 p-20 flex flex-col items-center justify-center text-muted-foreground">
                     <Icon icon="mdi:account-search-outline" className="text-6xl mb-4" />
                     <p className="text-xl font-medium">Please select a customer to manage their ship-to details</p>
                 </div>

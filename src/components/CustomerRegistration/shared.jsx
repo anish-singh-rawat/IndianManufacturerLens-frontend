@@ -14,10 +14,10 @@ export const FileUploadField = ({ label, name, placeholder, fileRef: externalFil
     const ref = externalFileRef || internalRef;
 
     return (
-        <div className="flex flex-col gap-4 p-6 bg-gray-50/50 rounded-2xl border border-dashed border-gray-100 animate-in fade-in slide-in-from-top-2 duration-300">
+        <div className="flex flex-col gap-4 p-6 bg-transparent/50 rounded-2xl border border-dashed border-white/10 animate-in fade-in slide-in-from-top-2 duration-300">
             {(!hideInput || label) && (
                 <div className="flex flex-col gap-2">
-                    <span className="text-gray-400 text-[10px] uppercase font-bold tracking-wider ml-1">{label}</span>
+                    <span className="text-muted-foreground text-[10px] uppercase font-bold tracking-wider ml-1">{label}</span>
                     {!hideInput && wrapInput(Input, { label: '', name, placeholder, className: "bg-white" })}
                 </div>
             )}
@@ -33,7 +33,7 @@ export const FileUploadField = ({ label, name, placeholder, fileRef: externalFil
                                 onClick={() => ref.current?.click()}
                                 disabled={uploading || isReadOnlyMode}
                                 type="button"
-                                className={(uploading || isReadOnlyMode) ? "bg-gray-400 text-white rounded-xl h-[52px] px-2 flex items-center justify-center gap-2 cursor-not-allowed opacity-50 text-center" : "bg-erp-accent text-white rounded-xl h-[52px] px-2 flex items-center justify-center gap-2 transition-all hover:bg-erp-accent/80 shadow-sm font-bold uppercase tracking-tighter text-[10px] text-center"}
+                                className={(uploading || isReadOnlyMode) ? "bg-gray-400 text-white rounded-xl h-[52px] px-2 flex items-center justify-center gap-2 cursor-not-allowed opacity-50 text-center" : "bg-[oklch(0.68_0.13_205)] text-white rounded-xl h-[52px] px-2 flex items-center justify-center gap-2 transition-all hover:bg-[oklch(0.68_0.13_205)]/80 shadow-sm font-bold uppercase tracking-tighter text-[10px] text-center"}
                             >
                                 <Icon icon={uploading ? "mdi:loading" : "mdi:folder-upload"} className={uploading ? "animate-spin text-lg" : "text-lg"} />
                                 {uploading ? '...' : 'Files/Gallery'}
@@ -54,7 +54,7 @@ export const FileUploadField = ({ label, name, placeholder, fileRef: externalFil
                         onClick={() => ref.current?.click()}
                         disabled={uploading || isReadOnlyMode}
                         type="button"
-                        className={(uploading || isReadOnlyMode) ? "bg-gray-400 text-white rounded-xl h-[52px] px-6 flex items-center justify-center gap-2 cursor-not-allowed opacity-50" : "bg-erp-accent text-white rounded-xl h-[52px] px-6 flex items-center justify-center gap-2 transition-all hover:bg-erp-accent/80 shadow-sm font-bold uppercase tracking-tighter text-xs"}
+                        className={(uploading || isReadOnlyMode) ? "bg-gray-400 text-white rounded-xl h-[52px] px-6 flex items-center justify-center gap-2 cursor-not-allowed opacity-50" : "bg-[oklch(0.68_0.13_205)] text-white rounded-xl h-[52px] px-6 flex items-center justify-center gap-2 transition-all hover:bg-[oklch(0.68_0.13_205)]/80 shadow-sm font-bold uppercase tracking-tighter text-xs"}
                     >
                         <Icon icon={uploading ? "mdi:loading" : "mdi:cloud-upload"} className={uploading ? "animate-spin text-xl" : "text-xl"} />
                         {uploading ? 'Uploading...' : 'Upload Document'}
@@ -62,11 +62,11 @@ export const FileUploadField = ({ label, name, placeholder, fileRef: externalFil
                 )}
 
                 {currentValue && (
-                    <div className="relative group rounded-2xl overflow-hidden border border-gray-100 aspect-video bg-white flex items-center justify-center shadow-inner">
+                    <div className="relative group rounded-2xl overflow-hidden border border-white/10 aspect-video bg-white flex items-center justify-center shadow-inner">
                         {isPDF(currentValue) ? (
                             <div className="flex flex-col items-center gap-2">
                                 <Icon icon="mdi:file-pdf-box" className="text-5xl text-red-500" />
-                                <span className="text-[10px] font-black uppercase text-gray-400">PDF Document</span>
+                                <span className="text-[10px] font-black uppercase text-muted-foreground">PDF Document</span>
                             </div>
                         ) : (
                             <img src={currentValue} alt={label} className="w-full h-full object-contain" />
@@ -96,18 +96,18 @@ export const FileUploadField = ({ label, name, placeholder, fileRef: externalFil
 
 export const DetailItem = ({ label, value }) => (
     <div className="flex flex-col gap-1">
-        <span className="text-gray-400 text-[10px] uppercase font-bold tracking-wider">{label}</span>
-        <span className="text-gray-700 font-semibold">{value || '---'}</span>
+        <span className="text-muted-foreground text-[10px] uppercase font-bold tracking-wider">{label}</span>
+        <span className="text-foreground font-semibold">{value || '---'}</span>
     </div>
 );
 
 export const SummaryCard = ({ title, icon, color = "var(--color-erp-accent)", children }) => (
-    <div className="bg-white rounded-2xl p-4 md:p-8 shadow-sm border border-gray-100/50 hover:shadow-md transition-all">
+    <div className="bg-white rounded-2xl p-4 md:p-8 shadow-sm border border-white/10/50 hover:shadow-md transition-all">
         <div className="flex items-center gap-3 mb-4 md:mb-8">
             <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center text-white" style={{ backgroundColor: color }}>
                 <Icon icon={icon} className="text-lg md:text-xl" />
             </div>
-            <h3 className="font-bold text-gray-800 text-sm md:text-base lg:text-lg uppercase tracking-tight">{title}</h3>
+            <h3 className="font-bold text-foreground text-sm md:text-base lg:text-lg uppercase tracking-tight">{title}</h3>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-8 gap-y-4 md:gap-y-6">
             {children}
@@ -117,13 +117,13 @@ export const SummaryCard = ({ title, icon, color = "var(--color-erp-accent)", ch
 
 export const DocPreview = ({ label, src }) => (
     <div className="flex flex-col gap-2">
-        <span className="text-gray-400 text-[10px] uppercase font-bold tracking-wider">{label}</span>
+        <span className="text-muted-foreground text-[10px] uppercase font-bold tracking-wider">{label}</span>
         {src ? (
-            <div className="relative group overflow-hidden rounded-2xl border border-gray-100 aspect-video bg-gray-50 flex items-center justify-center">
+            <div className="relative group overflow-hidden rounded-2xl border border-white/10 aspect-video bg-transparent flex items-center justify-center">
                 {isPDF(src) ? (
                     <div className="flex flex-col items-center gap-2">
                         <Icon icon="mdi:file-pdf-box" className="text-5xl text-red-500" />
-                        <span className="text-[10px] font-black uppercase text-gray-400">View PDF</span>
+                        <span className="text-[10px] font-black uppercase text-muted-foreground">View PDF</span>
                     </div>
                 ) : (
                     <img
@@ -139,7 +139,7 @@ export const DocPreview = ({ label, src }) => (
                 </div>
             </div>
         ) : (
-            <div className="rounded-2xl border border-dashed border-gray-200 aspect-video bg-gray-50/50 flex flex-col items-center justify-center text-gray-300">
+            <div className="rounded-2xl border border-dashed border-white/10 aspect-video bg-transparent/50 flex flex-col items-center justify-center text-muted-foreground">
                 <Icon icon="mdi:image-off" className="text-2xl mb-1" />
                 <span className="text-[10px] font-bold uppercase tracking-tighter">No Document</span>
             </div>

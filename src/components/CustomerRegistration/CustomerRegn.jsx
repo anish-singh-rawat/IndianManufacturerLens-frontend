@@ -17,7 +17,7 @@ export const CustomerRegn = ({ wrapInput, configs, formValues, formik, dispatch,
                     name="emailId"
                     value={formik.values.emailId}
                     disabled
-                    className="bg-gray-50"
+                    className="bg-transparent"
                 />
                 {noVerifyWrap(Input, { label: 'Password*', name: 'customerpassword', type: 'password', placeholder: 'Enter Password' })}
                 {noVerifyWrap(Input, { label: 'Final Discount (%)', name: 'finalDiscount', placeholder: 'Enter Final Discount', type: 'number' })}
@@ -25,8 +25,8 @@ export const CustomerRegn = ({ wrapInput, configs, formValues, formik, dispatch,
 
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-bold text-gray-800 uppercase tracking-tight flex items-center gap-2">
-                        <Icon icon="mdi:tag-multiple" className="text-[#F59E0B]" /> Brand & Category Selection*
+                    <h3 className="text-lg font-bold text-foreground uppercase tracking-tight flex items-center gap-2">
+                        <Icon icon="mdi:tag-multiple" className="text-[oklch(0.68_0.13_205)]" /> Brand & Category Selection*
                     </h3>
                 </div>
 
@@ -49,7 +49,7 @@ export const CustomerRegn = ({ wrapInput, configs, formValues, formik, dispatch,
                                 <Button
                                     variant="outlined"
                                     onClick={() => push({ brandId: '', brandName: '', categories: [] })}
-                                    className="bg-gray-50 border-dashed border-2 border-gray-200 text-gray-500 hover:border-[#F59E0B] hover:text-[#F59E0B] w-full py-4 rounded-2xl flex items-center justify-center gap-2"
+                                    className="bg-transparent border-dashed border-2 border-white/10 text-muted-foreground hover:border-[oklch(0.68_0.13_205)] hover:text-[oklch(0.68_0.13_205)] w-full py-4 rounded-2xl flex items-center justify-center gap-2"
                                 >
                                     <Icon icon="mdi:plus-circle" /> Add Another Brand
                                 </Button>

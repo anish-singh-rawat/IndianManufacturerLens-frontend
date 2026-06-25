@@ -255,31 +255,31 @@ const CustomerList = () => {
             {/* <div className="bg-gradient-to-r from-indigo-50 to-blue-50 px-5 py-3 rounded-2xl border border-indigo-100/60 flex flex-wrap items-center gap-4 text-[11px]">
                 <div className="flex items-center gap-1.5">
                     <Icon icon="mdi:account-circle" className="text-indigo-400 text-base" />
-                    <span className="font-black text-gray-400 uppercase tracking-wider">Logged in as:</span>
+                    <span className="font-black text-muted-foreground uppercase tracking-wider">Logged in as:</span>
                     <span className="font-extrabold text-indigo-700">{currentUser?.name || currentUser?.Name || '---'}</span>
                 </div>
                 <span className="text-gray-200">|</span>
                 <div className="flex items-center gap-1.5">
-                    <span className="font-black text-gray-400 uppercase tracking-wider">SubRole:</span>
+                    <span className="font-black text-muted-foreground uppercase tracking-wider">SubRole:</span>
                     <span className="font-extrabold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">{currentUser?.SubRole?.name || currentUser?.SubRole || '---'}</span>
                 </div>
                 <span className="text-gray-200">|</span>
                 <div className="flex items-center gap-1.5">
-                    <span className="font-black text-gray-400 uppercase tracking-wider">Type:</span>
+                    <span className="font-black text-muted-foreground uppercase tracking-wider">Type:</span>
                     <span className="font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">{currentUser?.EmployeeType?.name || currentUser?.EmployeeType || '---'}</span>
                 </div>
                 <span className="text-gray-200">|</span>
                 <div className="flex items-center gap-1.5">
-                    <span className="font-black text-gray-400 uppercase tracking-wider">Dept:</span>
+                    <span className="font-black text-muted-foreground uppercase tracking-wider">Dept:</span>
                     <span className="font-extrabold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">{currentUser?.Department?.name || currentUser?.Department || '---'}</span>
                 </div>
             </div> */}
             {/* Filter Bar */}
-            <div className="bg-white p-4 md:p-8 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm border border-gray-100/80 flex flex-col gap-4 md:gap-6 ">
+            <div >
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-wrap items-end gap-3 md:gap-6">
                     {/* Search - Full width on mobile/tablet, flexible on desktop */}
                     <div className="flex flex-col gap-1.5 col-span-1 md:col-span-2 lg:min-w-[300px] lg:flex-1">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Search By Name, Shop, Email, Phone</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Search By Name, Shop, Email, Phone</span>
                         <FilterInput
                             placeholder="Start typing..."
                             value={searchTerm}
@@ -290,7 +290,7 @@ const CustomerList = () => {
 
                     {/* Business Category */}
                     <div className="flex flex-col gap-1.5 w-full lg:w-auto lg:min-w-[160px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Business Category</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Business Category</span>
                         <FilterSelect
                             placeholder="All Categories"
                             value={filters.businessType}
@@ -302,7 +302,7 @@ const CustomerList = () => {
 
                     {/* Zone */}
                     <div className="flex flex-col gap-1.5 w-full lg:w-auto lg:min-w-[160px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Zone / Region</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Zone / Region</span>
                         <FilterSelect
                             placeholder="All Zones"
                             value={filters.zone}
@@ -314,7 +314,7 @@ const CustomerList = () => {
 
                     {/* Status */}
                     <div className="flex flex-col gap-1.5 w-full lg:w-auto lg:min-w-[160px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Status</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Status</span>
                         <FilterSelect
                             placeholder="All Status"
                             value={filters.status}
@@ -329,7 +329,7 @@ const CustomerList = () => {
 
                     {/* Created By Dept */}
                     <div className="flex flex-col gap-1.5 w-full lg:w-auto lg:min-w-[160px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Created By Dept.</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Created By Dept.</span>
                         <FilterSelect
                             placeholder="By Department"
                             value={filters.createdByDepartment}
@@ -345,7 +345,7 @@ const CustomerList = () => {
 
                     {/* Quick Date */}
                     <div className="flex flex-col gap-1.5 w-full lg:w-auto lg:min-w-[160px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Quick Date</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Quick Date</span>
                         <FilterSelect
                             placeholder="Select Range"
                             value=""
@@ -363,7 +363,7 @@ const CustomerList = () => {
 
                     {/* Registration Period */}
                     <div className="flex flex-col gap-1.5 col-span-1 md:col-span-2 lg:min-w-[380px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Registration Period</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Registration Period</span>
                         <div className="flex flex-col sm:flex-row items-center gap-3">
                             <DatePicker
                                 value={filters.fromDate ? dayjs(filters.fromDate) : null}
@@ -394,7 +394,7 @@ const CustomerList = () => {
                 <div className="flex items-end self-end w-full md:w-auto mb-1">
                     <button
                         onClick={handleResetFilters}
-                        className="flex items-center justify-center gap-2 text-gray-400 hover:text-erp-accent/80 px-5 py-2.5 rounded-full hover:bg-amber-50 transition-all duration-300 font-black text-[10px] uppercase tracking-widest group border border-transparent hover:border-amber-100 shadow-sm hover:shadow-md w-full md:w-auto"
+                        className="flex items-center justify-center gap-2 text-muted-foreground hover:text-[oklch(0.68_0.13_205)]/80 px-5 py-2.5 rounded-full hover:bg-[oklch(0.68_0.13_205/10%)] transition-all duration-300 font-black text-[10px] uppercase tracking-widest group border border-transparent hover:border-[oklch(0.68_0.13_205/20%)] shadow-sm hover:shadow-md w-full md:w-auto"
                     >
                         <Icon icon="mdi:refresh" className="text-lg group-hover:rotate-180 transition-transform duration-700" />
                         Clear Filters
@@ -403,60 +403,60 @@ const CustomerList = () => {
             </div>
 
             {/* Table Container */}
-            <div className="w-full bg-white rounded-[2rem] shadow-xl overflow-hidden border border-gray-100 min-h-[500px]">
+            <div >
                 {loading ? (
                     <div className="flex justify-center items-center h-[500px]">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-erp-accent"></div>
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[oklch(0.68_0.13_205)]"></div>
                     </div>
                 ) : (
                     <div className="overflow-x-auto overflow-y-auto max-h-[1000px] custom-scrollbar">
                         <table className="w-full border-collapse min-w-[1240px]">
                             <thead>
-                                <tr className="bg-erp-accent text-white">
-                                    <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Customer Code</th>
-                                    <th className="py-4 px-6 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Name / Shop</th>
-                                    <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Account Type</th>
-                                    <th className="py-4 px-6 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Email / Phone</th>
-                                    <th className="py-4 px-6 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">City / Country</th>
-                                    <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Status</th>
-                                    <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Sales Person / Zone</th>
-                                    {/* <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Done By</th> */}
+                                <tr className="bg-gradient-primary text-white">
+                                    <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Customer Code</th>
+                                    <th className="py-4 px-6 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Name / Shop</th>
+                                    <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Account Type</th>
+                                    <th className="py-4 px-6 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Email / Phone</th>
+                                    <th className="py-4 px-6 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">City / Country</th>
+                                    <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Status</th>
+                                    <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Sales Person / Zone</th>
+                                    {/* <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Done By</th> */}
                                     <th className="py-4 px-4 font-semibold text-xs text-center uppercase tracking-wider">Action</th>
                                 </tr>
                             </thead>
-                            <tbody className="text-gray-600">
+                            <tbody className="text-muted-foreground">
                                 {customers.map((cust) => (
                                     <React.Fragment key={cust._id}>
                                         <tr
-                                            className={`border-b border-gray-100 last:border-b-0 hover:bg-amber-50/20 transition-all h-16 cursor-pointer ${expandedRows.has(cust._id) ? 'bg-amber-50/10' : ''}`}
+                                            className={`border-b border-white/10 last:border-b-0 hover:bg-[oklch(0.68_0.13_205/10%)]/20 transition-all h-16 cursor-pointer ${expandedRows.has(cust._id) ? 'bg-[oklch(0.68_0.13_205/10%)]/10' : ''}`}
                                             onClick={() => toggleRow(cust._id)}
                                         >
                                             <td className="px-4 py-2 text-center border-r border-gray-50">
-                                                <span className="text-xs font-black text-erp-accent/80 font-mono tracking-tighter">
+                                                <span className="text-xs font-black text-[oklch(0.68_0.13_205)]/80 font-mono tracking-tighter">
                                                     {cust?.customerCode || cust.serialNumber || '---'}
                                                 </span>
                                             </td>
                                             <td className="px-6 py-2 text-center border-r border-gray-50">
                                                 <div className="flex flex-col">
-                                                    <span className="text-sm font-black text-gray-800 tracking-tight">{cust?.shopName || '---'}</span>
-                                                    <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{cust?.ownerName || '---'}</span>
+                                                    <span className="text-sm font-black text-foreground tracking-tight">{cust?.shopName || '---'}</span>
+                                                    <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">{cust?.ownerName || '---'}</span>
                                                 </div>
                                             </td>
                                             <td className="px-4 py-2 text-center border-r border-gray-50">
-                                                <span className="px-2.5 py-1 bg-gray-100 text-gray-600 whitespace-nowrap rounded-md text-[9px] font-black uppercase tracking-widest border border-gray-200">
+                                                <span className="px-2.5 py-1 bg-transparent text-muted-foreground whitespace-nowrap rounded-md text-[9px] font-black uppercase tracking-widest border border-white/10">
                                                     {cust?.businessType?.name || cust?.businessType || cust?.CustomerType?.name || cust?.CustomerType || '---'}
                                                 </span>
                                             </td>
                                             <td className="px-6 py-2 text-center border-r border-gray-50">
                                                 <div className="flex flex-col">
-                                                    <span className="text-xs font-semibold text-gray-600">{cust?.businessEmail || cust?.emailId || '---'}</span>
-                                                    <span className="text-[10px] font-bold text-erp-accent/80 mt-0.5">{cust?.mobileNo1 || '---'}</span>
+                                                    <span className="text-xs font-semibold text-muted-foreground">{cust?.businessEmail || cust?.emailId || '---'}</span>
+                                                    <span className="text-[10px] font-bold text-[oklch(0.68_0.13_205)]/80 mt-0.5">{cust?.mobileNo1 || '---'}</span>
                                                 </div>
                                             </td>
                                             <td className="px-6 py-2 text-center border-r border-gray-50">
                                                 <div className="flex flex-col">
-                                                    <span className="text-xs font-bold text-gray-700">{cust?.billToAddress?.city || cust?.address?.[0]?.city || '---'}</span>
-                                                    <span className="text-[9px] font-black text-gray-400 uppercase tracking-tighter">{cust?.billToAddress?.country || cust?.address?.[0]?.country || 'India'}</span>
+                                                    <span className="text-xs font-bold text-foreground">{cust?.billToAddress?.city || cust?.address?.[0]?.city || '---'}</span>
+                                                    <span className="text-[9px] font-black text-muted-foreground uppercase tracking-tighter">{cust?.billToAddress?.country || cust?.address?.[0]?.country || 'India'}</span>
                                                 </div>
                                             </td>
                                             <td className="px-4 py-2 text-center border-r border-gray-50">
@@ -469,18 +469,18 @@ const CustomerList = () => {
                                                     {cust.salesPerson?.name || '---'}
                                                 </span>
                                                 <br />
-                                                <span className="text-[10px] font-bold text-erp-accent/80 mt-0.5">{cust.zone?.name || '---'}</span>
+                                                <span className="text-[10px] font-bold text-[oklch(0.68_0.13_205)]/80 mt-0.5">{cust.zone?.name || '---'}</span>
                                             </td>
                                             {/* <td className="px-4 py-2 text-center border-r border-gray-50">
                                                 <div className="flex flex-col items-center gap-1">
-                                                    <span className="text-xs font-black text-gray-600">{cust?.createdByDepartment || 'SUPERADMIN'}</span>
+                                                    <span className="text-xs font-black text-muted-foreground">{cust?.createdByDepartment || 'SUPERADMIN'}</span>
                                                     <Icon icon="mdi:account-circle" className="text-gray-300 text-lg" />
                                                 </div>
                                             </td> */}
                                             <td className="px-4 py-2 text-center relative" onClick={(e) => e.stopPropagation()}>
                                                 <button
                                                     onClick={() => setActiveActionMenu(activeActionMenu === cust._id ? null : cust._id)}
-                                                    className={`p-2 rounded-xl transition-all ${activeActionMenu === cust._id ? 'bg-erp-accent text-white shadow-lg' : 'text-gray-400 hover:text-erp-accent hover:bg-amber-50'}`}
+                                                    className={`p-2 rounded-xl transition-all ${activeActionMenu === cust._id ? 'bg-gradient-primary text-white shadow-lg' : 'text-muted-foreground hover:text-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.68_0.13_205/10%)]'}`}
                                                 >
                                                     <Icon icon="mdi:dots-vertical" className="w-6 h-6" />
                                                 </button>
@@ -492,10 +492,10 @@ const CustomerList = () => {
                                                             className="fixed inset-0 z-[60]"
                                                             onClick={() => setActiveActionMenu(null)}
                                                         />
-                                                        <div className="absolute right-full top-1/2 -translate-y-1/2 mr-2 z-[70] bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden min-w-[140px] animate-in fade-in slide-in-from-right-4 duration-200">
+                                                        <div >
                                                             <button
                                                                 onClick={() => { handleViewDetails(cust._id); setActiveActionMenu(null); }}
-                                                                className="w-full flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-600 hover:bg-amber-50 hover:text-erp-accent/80 transition-colors"
+                                                                className="w-full flex items-center gap-3 px-4 py-3 text-xs font-bold text-muted-foreground hover:bg-[oklch(0.68_0.13_205/10%)] hover:text-[oklch(0.68_0.13_205)]/80 transition-colors"
                                                             >
                                                                 <Icon icon="mdi:eye" className="text-lg" />
                                                                 View
@@ -521,7 +521,7 @@ const CustomerList = () => {
                                                             {isFinance && (cust.approvalStatus === 'PENDING_FINANCE' || !cust.approvalStatus) && (
                                                                 <button
                                                                     onClick={() => handleCorrectionClick(cust)}
-                                                                    className="w-full flex items-center gap-3 px-4 py-3 text-xs font-bold text-erp-accent/80 hover:bg-amber-50 transition-colors border-t border-gray-50"
+                                                                    className="w-full flex items-center gap-3 px-4 py-3 text-xs font-bold text-[oklch(0.68_0.13_205)]/80 hover:bg-[oklch(0.68_0.13_205/10%)] transition-colors border-t border-gray-50"
                                                                 >
                                                                     <Icon icon="mdi:comment-alert" className="text-lg" />
                                                                     Correction
@@ -535,25 +535,25 @@ const CustomerList = () => {
 
                                         {/* Collapsible Details Row */}
                                         {expandedRows.has(cust._id) && (
-                                            <tr className="bg-gray-50/50">
+                                            <tr className="bg-transparent/50">
                                                 <td colSpan="8" className="p-0 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-300">
-                                                    <div className="p-10 border-x-4 border-erp-accent/20 bg-gradient-to-br from-white to-amber-50/30">
+                                                    <div className="p-10 border-x-4 border-[oklch(0.68_0.13_205/20%)] bg-gradient-to-br from-white to-[oklch(0.62_0.13_205)]/30">
                                                         <div className="grid grid-cols-4 gap-12">
                                                             {/* Detailed Columns */}
                                                             <div className="space-y-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-amber-100 pb-2">Business Info</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2">Business Info</h4>
                                                                 <DetailItem label="Full Shop Name" value={cust.shopName} />
                                                                 <DetailItem label="Owner Full Name" value={cust.ownerName} />
                                                                 {/* <div className="flex items-center gap-2 group/id cursor-pointer" onClick={(e) => { e.stopPropagation(); copyToClipboard(cust.username || cust._id); }}>
                                                                     <DetailItem label="User ID (Click to Copy)" value={cust.username || cust._id} />
-                                                                    <Icon icon="mdi:content-copy" className="text-amber-400 opacity-0 group-hover/id:opacity-100 transition-opacity mt-4" />
+                                                                    <Icon icon="mdi:content-copy" className="text-[oklch(0.68_0.13_205)] opacity-0 group-hover/id:opacity-100 transition-opacity mt-4" />
                                                                 </div> */}
                                                                 <DetailItem label="Business Type" value={cust.businessType?.name || cust.businessType || cust.CustomerType?.name || cust.CustomerType} />
                                                                 <DetailItem label="Order Mode" value={cust.orderMode} />
                                                             </div>
 
                                                             <div className="space-y-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-amber-100 pb-2">Contact Details</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2">Contact Details</h4>
                                                                 <DetailItem label="Business Email" value={cust.businessEmail || cust.emailId} />
                                                                 <DetailItem label="Primary Phone" value={cust.mobileNo1} />
                                                                 <DetailItem label="Secondary Phone" value={cust.mobileNo2} />
@@ -561,7 +561,7 @@ const CustomerList = () => {
                                                             </div>
 
                                                             <div className="space-y-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-amber-100 pb-2">Logistics & Sales</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2">Logistics & Sales</h4>
                                                                 <DetailItem label="Zone / Region" value={cust.zone?.name || cust.zone} />
                                                                 <DetailItem label="Sales Person" value={cust.salesPerson?.name || cust.salesPerson} />
                                                                 <DetailItem label="Courier" value={cust.courierName?.name || cust.courierName} />
@@ -569,7 +569,7 @@ const CustomerList = () => {
                                                             </div>
 
                                                             <div className="space-y-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-amber-100 pb-2">Account Status</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2">Account Status</h4>
                                                                 <DetailItem label="Credit Limit" value={cust?.creditLimit ? `₹${cust.creditLimit.toLocaleString()}` : '---'} />
                                                                 <DetailItem label="Credit Days" value={cust?.creditDays?.name || cust?.creditDays} />
                                                                 <DetailItem label="GST Registered" value={cust?.isGSTRegistered || cust?.IsGSTRegistered ? 'YES' : 'NO'} />
@@ -595,16 +595,16 @@ const CustomerList = () => {
                                                                                 </div>
                                                                                 <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest">Bill To</span>
                                                                             </div>
-                                                                            <p className="text-[10px] font-bold text-gray-500 mb-1">{cust?.billToAddress?.branchName || '---'}</p>
-                                                                            <p className="text-xs font-semibold text-gray-700 leading-relaxed mb-4">{cust?.billToAddress?.address || '---'}</p>
+                                                                            <p className="text-[10px] font-bold text-muted-foreground mb-1">{cust?.billToAddress?.branchName || '---'}</p>
+                                                                            <p className="text-xs font-semibold text-foreground leading-relaxed mb-4">{cust?.billToAddress?.address || '---'}</p>
                                                                             <div className="grid grid-cols-2 gap-4 pt-4 border-t border-blue-50">
                                                                                 <div>
                                                                                     <p className="text-[9px] font-black text-gray-300 uppercase">Contact</p>
-                                                                                    <p className="text-xs font-semibold text-gray-700">{cust?.billToAddress?.customerContactName || '---'}</p>
+                                                                                    <p className="text-xs font-semibold text-foreground">{cust?.billToAddress?.customerContactName || '---'}</p>
                                                                                 </div>
                                                                                 <div>
                                                                                     <p className="text-[9px] font-black text-gray-300 uppercase">Phone</p>
-                                                                                    <p className="text-xs font-semibold text-gray-700">{cust?.billToAddress?.customerContactNumber || '---'}</p>
+                                                                                    <p className="text-xs font-semibold text-foreground">{cust?.billToAddress?.customerContactNumber || '---'}</p>
                                                                                 </div>
                                                                                 <div>
                                                                                     <p className="text-[9px] font-black text-gray-300 uppercase">Currency</p>
@@ -633,16 +633,16 @@ const CustomerList = () => {
                                                                                     </div>
                                                                                     <span className="text-[10px] font-black text-emerald-400 uppercase tracking-widest">Ship To</span>
                                                                                 </div>
-                                                                                <p className="text-[10px] font-bold text-gray-500 mb-1">{addr?.branchName || '---'}</p>
-                                                                                <p className="text-xs font-semibold text-gray-700 leading-relaxed mb-4">{addr?.address || addr?.branchAddress || '---'}</p>
+                                                                                <p className="text-[10px] font-bold text-muted-foreground mb-1">{addr?.branchName || '---'}</p>
+                                                                                <p className="text-xs font-semibold text-foreground leading-relaxed mb-4">{addr?.address || addr?.branchAddress || '---'}</p>
                                                                                 <div className="grid grid-cols-2 gap-4 pt-4 border-t border-emerald-50">
                                                                                     <div>
                                                                                         <p className="text-[9px] font-black text-gray-300 uppercase">Contact</p>
-                                                                                        <p className="text-xs font-semibold text-gray-700">{addr?.contactPerson || '---'}</p>
+                                                                                        <p className="text-xs font-semibold text-foreground">{addr?.contactPerson || '---'}</p>
                                                                                     </div>
                                                                                     <div>
                                                                                         <p className="text-[9px] font-black text-gray-300 uppercase">Phone</p>
-                                                                                        <p className="text-xs font-semibold text-gray-700">{addr?.mobileNo || '---'}</p>
+                                                                                        <p className="text-xs font-semibold text-foreground">{addr?.mobileNo || '---'}</p>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -653,7 +653,7 @@ const CustomerList = () => {
 
                                                             {/* Documents */}
                                                             <div className="md:col-span-4 mt-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-amber-100 pb-2 mb-6">Verification Documents</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2 mb-6">Verification Documents</h4>
                                                                 <div className="flex flex-wrap gap-8">
                                                                     <DocumentChip label="GST Certificate" url={cust?.gstCertificateImg || cust?.GSTCertificateImg} />
                                                                     <DocumentChip label="Aadhar Card" url={cust?.aadharCardImg || cust?.AadharCardImg || cust?.aadharImage} />
@@ -668,14 +668,14 @@ const CustomerList = () => {
                                     </React.Fragment>
                                 ))}
                                 {Array(emptyRowsCount).fill(0).map((_, i) => (
-                                    <tr key={`empty-${i}`} className="border-b border-gray-100 last:border-b-0 h-14">
-                                        <td className="border-r border-gray-100"></td>
-                                        <td className="border-r border-gray-100"></td>
-                                        <td className="border-r border-gray-100"></td>
-                                        <td className="border-r border-gray-100"></td>
-                                        <td className="border-r border-gray-100"></td>
-                                        <td className="border-r border-gray-100"></td>
-                                        <td className="border-r border-gray-100"></td>
+                                    <tr key={`empty-${i}`} className="border-b border-white/10 last:border-b-0 h-14">
+                                        <td className="border-r border-white/10"></td>
+                                        <td className="border-r border-white/10"></td>
+                                        <td className="border-r border-white/10"></td>
+                                        <td className="border-r border-white/10"></td>
+                                        <td className="border-r border-white/10"></td>
+                                        <td className="border-r border-white/10"></td>
+                                        <td className="border-r border-white/10"></td>
                                         <td></td>
                                     </tr>
                                 ))}
@@ -685,11 +685,11 @@ const CustomerList = () => {
                 )}
 
                 {!loading && pagination.totalPages > 1 && (
-                    <div className="flex justify-center items-center gap-4 py-4 border-t border-gray-100">
+                    <div className="flex justify-center items-center gap-4 py-4 border-t border-white/10">
                         <button
                             disabled={pagination.currentPage === 1}
                             onClick={() => fetchCustomers(pagination.currentPage - 1)}
-                            className="p-2 rounded-full border border-gray-200 disabled:opacity-30 hover:bg-amber-50 transition-colors"
+                            className="p-2 rounded-full border border-white/10 disabled:opacity-30 hover:bg-[oklch(0.68_0.13_205/10%)] transition-colors"
                         >
                             <Icon icon="mdi:chevron-left" className="text-xl" />
                         </button>
@@ -697,7 +697,7 @@ const CustomerList = () => {
                         <button
                             disabled={pagination.currentPage === pagination.totalPages}
                             onClick={() => fetchCustomers(pagination.currentPage + 1)}
-                            className="p-2 rounded-full border border-gray-200 disabled:opacity-30 hover:bg-amber-50 transition-colors"
+                            className="p-2 rounded-full border border-white/10 disabled:opacity-30 hover:bg-[oklch(0.68_0.13_205/10%)] transition-colors"
                         >
                             <Icon icon="mdi:chevron-right" className="text-xl" />
                         </button>
@@ -708,13 +708,13 @@ const CustomerList = () => {
             {/* Customer Detail Modal */}
             {selectedCustomer && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-                    <div className="bg-white rounded-[2rem] shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col scale-in-center">
-                        <div className="bg-erp-accent p-6 text-white flex justify-between items-center">
+                    <div >
+                        <div className="bg-gradient-primary p-6 text-white flex justify-between items-center">
                             <div className="flex items-center gap-3">
                                 <Icon icon="mdi:account-details" className="text-2xl" />
                                 <h2 className="text-xl font-bold">Customer Details: {selectedCustomer.shopName}</h2>
                             </div>
-                            <button onClick={() => setSelectedCustomer(null)} className="hover:bg-white/20 p-2 rounded-full transition-colors">
+                            <button onClick={() => setSelectedCustomer(null)} >
                                 <Icon icon="mdi:close" className="text-2xl" />
                             </button>
                         </div>
@@ -723,7 +723,7 @@ const CustomerList = () => {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                                 {/* Section: Basic Info */}
                                 <div className="space-y-4 md:col-span-3">
-                                    <h3 className="text-erp-accent font-bold uppercase text-xs tracking-widest border-b pb-2">Basic Information</h3>
+                                    <h3 className="text-[oklch(0.68_0.13_205)] font-bold uppercase text-xs tracking-widest border-b pb-2">Basic Information</h3>
                                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                                         <DetailItem label="Shop Name" value={selectedCustomer?.shopName} />
                                         <DetailItem label="Owner Name" value={selectedCustomer?.ownerName || selectedCustomer?.proprietorName} />
@@ -738,7 +738,7 @@ const CustomerList = () => {
 
                                 {/* Section: Configuration */}
                                 <div className="space-y-4 md:col-span-3">
-                                    <h3 className="text-erp-accent font-bold uppercase text-xs tracking-widest border-b pb-2">Configuration & Logistics</h3>
+                                    <h3 className="text-[oklch(0.68_0.13_205)] font-bold uppercase text-xs tracking-widest border-b pb-2">Configuration & Logistics</h3>
                                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                                         <DetailItem label="Username" value={selectedCustomer?.username} />
                                         <DetailItem label="Zone" value={selectedCustomer?.zone?.name || selectedCustomer?.zone} />
@@ -756,14 +756,14 @@ const CustomerList = () => {
 
                                 {/* Section: Addresses */}
                                 <div className="space-y-4 md:col-span-3">
-                                    <h3 className="text-erp-accent font-bold uppercase text-xs tracking-widest border-b pb-2">Registered Addresses</h3>
+                                    <h3 className="text-[oklch(0.68_0.13_205)] font-bold uppercase text-xs tracking-widest border-b pb-2">Registered Addresses</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         {([selectedCustomer?.billToAddress, ...(selectedCustomer?.customerShipToDetails || selectedCustomer?.address || [])].filter(Boolean)).map((addr, idx) => (
-                                            <div key={idx} className="bg-amber-50/50 p-4 rounded-2xl border border-amber-100">
-                                                <p className="font-bold text-gray-800 text-sm mb-2 italic">Address {idx + 1}</p>
-                                                <p className="text-xs text-gray-600 mb-1">{addr?.address || addr?.address1 || addr?.branchAddress}</p>
-                                                <p className="text-xs text-gray-600 mb-2">{addr?.city}, {addr?.state}, {addr?.country} - {addr?.zipCode}</p>
-                                                <div className="flex justify-between text-[10px] font-bold text-erp-accent/80">
+                                            <div key={idx} className="bg-[oklch(0.68_0.13_205/10%)]/50 p-4 rounded-2xl border border-[oklch(0.68_0.13_205/20%)]">
+                                                <p className="font-bold text-foreground text-sm mb-2 italic">Address {idx + 1}</p>
+                                                <p className="text-xs text-muted-foreground mb-1">{addr?.address || addr?.address1 || addr?.branchAddress}</p>
+                                                <p className="text-xs text-muted-foreground mb-2">{addr?.city}, {addr?.state}, {addr?.country} - {addr?.zipCode}</p>
+                                                <div className="flex justify-between text-[10px] font-bold text-[oklch(0.68_0.13_205)]/80">
                                                     <span>Contact: {addr?.customerContactName || addr?.contactPerson}</span>
                                                     <span>{addr?.billingCurrency}</span>
                                                 </div>
@@ -775,7 +775,7 @@ const CustomerList = () => {
                                 {/* Section: Identity Details (Aadhar/PAN) - Only if not GST registered */}
                                 {!(selectedCustomer?.isGSTRegistered || selectedCustomer?.IsGSTRegistered) && (
                                     <div className="space-y-4 md:col-span-3">
-                                        <h3 className="text-erp-accent font-bold uppercase text-xs tracking-widest border-b pb-2">Identity Details (Non-GST)</h3>
+                                        <h3 className="text-[oklch(0.68_0.13_205)] font-bold uppercase text-xs tracking-widest border-b pb-2">Identity Details (Non-GST)</h3>
                                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                                             <DetailItem label="Aadhar Card No." value={selectedCustomer?.aadharCard || selectedCustomer?.AadharCard} />
                                             <DetailItem label="PAN Card No." value={selectedCustomer?.panCard || selectedCustomer?.PANCard} />
@@ -785,7 +785,7 @@ const CustomerList = () => {
 
                                 {/* Section: Documents */}
                                 <div className="space-y-4 md:col-span-3">
-                                    <h3 className="text-erp-accent font-bold uppercase text-xs tracking-widest border-b pb-2">Verification Documents</h3>
+                                    <h3 className="text-[oklch(0.68_0.13_205)] font-bold uppercase text-xs tracking-widest border-b pb-2">Verification Documents</h3>
                                     <div className="flex flex-wrap gap-8">
                                         <DocumentChip label="GST Certificate" url={selectedCustomer?.gstCertificateImg || selectedCustomer?.GSTCertificateImg} />
                                         <DocumentChip label="Aadhar Card" url={selectedCustomer?.aadharCardImg || selectedCustomer?.AadharCardImg || selectedCustomer?.aadharImage} />
@@ -801,7 +801,7 @@ const CustomerList = () => {
             {/* View Loading Overlay */}
             {viewLoading && (
                 <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/10 backdrop-blur-[2px]">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-erp-accent"></div>
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[oklch(0.68_0.13_205)]"></div>
                 </div>
             )}
             <ConfirmationModal
@@ -828,21 +828,21 @@ const CustomerList = () => {
 
 const DetailItem = ({ label, value }) => (
     <div className="space-y-1">
-        <p className="text-[10px] uppercase tracking-wider text-gray-400 font-bold">{label}</p>
-        <p className="text-sm font-semibold text-gray-700">{value || '---'}</p>
+        <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">{label}</p>
+        <p className="text-sm font-semibold text-foreground">{value || '---'}</p>
     </div>
 );
 
 const DocumentChip = ({ label, url }) => (
     <div className="flex flex-col gap-2">
-        <span className="text-[10px] uppercase font-bold text-gray-400">{label}</span>
+        <span className="text-[10px] uppercase font-bold text-muted-foreground">{label}</span>
         {url ? (
-            <a href={url} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-amber-50 text-erp-accent/80 px-4 py-2 rounded-xl border border-amber-100 hover:bg-amber-100 transition-colors">
+            <a href={url} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-[oklch(0.68_0.13_205/10%)] text-[oklch(0.68_0.13_205)]/80 px-4 py-2 rounded-xl border border-[oklch(0.68_0.13_205/20%)] hover:bg-[oklch(0.68_0.13_205/15%)] transition-colors">
                 <Icon icon="mdi:file-document-outline" className="text-xl" />
                 <span className="text-xs font-bold uppercase">View Document</span>
             </a>
         ) : (
-            <div className="flex items-center gap-2 bg-gray-50 text-gray-400 px-4 py-2 rounded-xl border border-dashed border-gray-200">
+            <div className="flex items-center gap-2 bg-transparent text-muted-foreground px-4 py-2 rounded-xl border border-dashed border-white/10">
                 <Icon icon="mdi:file-document-outline" className="text-xl" />
                 <span className="text-xs font-bold uppercase italic">Not Uploaded</span>
             </div>
@@ -851,33 +851,33 @@ const DocumentChip = ({ label, url }) => (
 );
 
 const FilterSelect = ({ placeholder, value, onChange, options = [], icon }) => (
-    <div className="relative flex items-center bg-gray-50/80 rounded-full border border-gray-100 px-5 py-2.5 focus-within:border-erp-accent/50 focus-within:bg-white focus-within:shadow-md transition-all duration-300 w-full group shadow-inner">
-        {icon && <Icon icon={icon} className="text-gray-400 text-lg mr-3 group-focus-within:text-erp-accent transition-colors" />}
+    <div >
+        {icon && <Icon icon={icon} className="text-muted-foreground text-lg mr-3 group-focus-within:text-[oklch(0.68_0.13_205)] transition-colors" />}
         <select
             value={value}
             onChange={onChange}
-            className="text-xs text-gray-600 outline-none w-full bg-transparent appearance-none cursor-pointer pr-6 font-bold"
+            className="text-xs text-muted-foreground outline-none w-full bg-transparent appearance-none cursor-pointer pr-6 font-bold"
         >
             <option value="">{placeholder}</option>
             {options.map(opt => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
             ))}
         </select>
-        <div className="absolute right-5 pointer-events-none text-gray-300 group-hover:text-erp-accent transition-colors">
+        <div className="absolute right-5 pointer-events-none text-gray-300 group-hover:text-[oklch(0.68_0.13_205)] transition-colors">
             <Icon icon="mdi:chevron-down" className="text-base" />
         </div>
     </div>
 );
 
 const FilterInput = ({ placeholder, value, onChange, icon }) => (
-    <div className="relative flex items-center bg-gray-50/80 rounded-full border border-gray-100 px-5 py-2.5 focus-within:border-erp-accent/50 focus-within:bg-white focus-within:shadow-md transition-all duration-300 w-full group shadow-inner">
-        {icon && <Icon icon={icon} className="text-gray-400 text-lg mr-3 group-focus-within:text-erp-accent transition-colors" />}
+    <div >
+        {icon && <Icon icon={icon} className="text-muted-foreground text-lg mr-3 group-focus-within:text-[oklch(0.68_0.13_205)] transition-colors" />}
         <input
             type="text"
             placeholder={placeholder}
             value={value}
             onChange={onChange}
-            className="text-xs text-gray-600 outline-none w-full bg-transparent font-bold placeholder:text-gray-300 placeholder:font-medium"
+            className="text-xs text-muted-foreground outline-none w-full bg-transparent font-bold placeholder:text-gray-300 placeholder:font-medium"
         />
     </div>
 );

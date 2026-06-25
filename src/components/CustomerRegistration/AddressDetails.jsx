@@ -81,7 +81,7 @@ export const AddressDetails = ({ formik, wrapInput, configs, isReadOnlyMode }) =
             {/* Bill To Section */}
             <div className="space-y-6">
                 <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-erp-accent font-bold text-lg">Bill To Address*</h3>
+                    <h3 className="text-[oklch(0.68_0.13_205)] font-bold text-lg">Bill To Address*</h3>
                 </div>
                 {renderAddressFields('billToAddress')}
             </div>
@@ -98,7 +98,7 @@ export const AddressDetails = ({ formik, wrapInput, configs, isReadOnlyMode }) =
                                     <h3 className="text-erp-dark font-bold text-lg">Ship To Address {index + 1}*</h3>
                                     <div className="flex gap-4 items-center">
                                         {index === 0 && !isReadOnlyMode && (
-                                            <button type="button" onClick={handleCopyToShipTo} className="text-erp-accent text-sm font-bold flex items-center gap-1 hover:underline">
+                                            <button type="button" onClick={handleCopyToShipTo} className="text-[oklch(0.68_0.13_205)] text-sm font-bold flex items-center gap-1 hover:underline">
                                                 <Icon icon="mdi:content-copy" /> Copy from Bill To
                                             </button>
                                         )}
@@ -123,7 +123,7 @@ export const AddressDetails = ({ formik, wrapInput, configs, isReadOnlyMode }) =
                                         city: '', state: '', country: 'India', zipCode: '',
                                         billingCurrency: 'INR', billingMode: 'Credit'
                                     })}
-                                    className="text-erp-accent border border-erp-accent rounded-full px-10 py-3 flex items-center gap-2 w-fit hover:text-white hover:bg-erp-accent/80"
+                                    className="text-[oklch(0.68_0.13_205)] border border-[oklch(0.68_0.13_205)] rounded-full px-10 py-3 flex items-center gap-2 w-fit hover:text-white hover:bg-[oklch(0.68_0.13_205)]/80"
                                 >
                                     <Icon icon="mdi:plus" /> Add Ship To Address
                                 </Button>

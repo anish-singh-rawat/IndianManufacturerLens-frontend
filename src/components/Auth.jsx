@@ -38,26 +38,26 @@ const Auth = () => {
         <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-erp-primary to-erp-secondary p-4">
             <div className="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-md text-center transform transition-all hover:scale-[1.01]">
                 <h2 className="text-3xl font-extrabold text-erp-primary mb-2">DigiOptics Lens ERP</h2>
-                <h3 className="text-lg text-erp-accent mb-8 font-medium">{isLogin ? 'Welcome Back' : 'Create Industry Account'}</h3>
+                <h3 className="text-lg text-[oklch(0.68_0.13_205)] mb-8 font-medium">{isLogin ? 'Welcome Back' : 'Create Industry Account'}</h3>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="text-left">
-                        <label className="block text-sm  font-bold text-gray-700 mb-2 ml-1">Username</label>
+                        <label className="block text-sm  font-bold text-foreground mb-2 ml-1">Username</label>
                         <input
                             type="text"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            className="w-full text-dark px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-erp-accent focus:border-transparent outline-none transition-all "
+                            className="w-full text-dark px-4 py-3 bg-transparent border border-white/10 rounded-xl focus:ring-2 focus:ring-[oklch(0.68_0.13_205)] focus:border-transparent outline-none transition-all "
                             placeholder="admin"
                         />
                     </div>
                     <div className="text-left">
-                        <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">Password</label>
+                        <label className="block text-sm font-bold text-foreground mb-2 ml-1">Password</label>
                         <input
                             type="password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full text-dark px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-erp-accent focus:border-transparent outline-none transition-all "
+                            className="w-full text-dark px-4 py-3 bg-transparent border border-white/10 rounded-xl focus:ring-2 focus:ring-[oklch(0.68_0.13_205)] focus:border-transparent outline-none transition-all "
                             placeholder="••••••••"
                         />
                     </div>

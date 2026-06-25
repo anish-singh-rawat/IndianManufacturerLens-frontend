@@ -5,7 +5,7 @@ import Select from '../ui/Select';
 export const BrandRow = ({ index, bc, remove, configs, formik, wrapInput, isReadOnlyMode }) => {
 
     return (
-        <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm relative group">
+        <div className="bg-white p-6 rounded-3xl border border-white/10 shadow-sm relative group">
             {!isReadOnlyMode && (
                 <button
                     type="button"

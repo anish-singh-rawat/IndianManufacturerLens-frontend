@@ -1,17 +1,78 @@
 import React, { forwardRef } from 'react';
 import { TextField, InputAdornment } from '@mui/material';
 
-const Input = forwardRef(({ label, type = 'text', placeholder, value, onChange, icon, error, containerClassName = "", variant = "default", isVerificationMode = false, isRejected = false, onToggleRejection, name, ...props }, ref) => {
-    const isOrange = variant === "orange";
+const darkInputSx = {
+    '& .MuiOutlinedInput-root': {
+        borderRadius: '12px',
+        backgroundColor: 'oklch(1 0 0 / 6%)',
+        color: 'oklch(0.98 0.008 210)',
+        '& fieldset': {
+            borderColor: 'oklch(1 0 0 / 12%)',
+        },
+        '&:hover fieldset': {
+            borderColor: 'oklch(0.68 0.13 205)',
+            borderWidth: '1.5px',
+        },
+        '&.Mui-focused fieldset': {
+            borderColor: 'oklch(0.68 0.13 205)',
+            borderWidth: '2px',
+            boxShadow: '0 0 0 3px oklch(0.68 0.13 205 / 20%)',
+        },
+        '& input': {
+            paddingLeft: '1rem',
+            color: 'oklch(0.98 0.008 210)',
+            '&::placeholder': {
+                color: 'oklch(0.74 0.025 215)',
+                opacity: 1,
+            },
+        },
+        '& .MuiInputAdornment-root': {
+            color: 'oklch(0.74 0.025 215)',
+        },
+    },
+    '& .MuiInputLabel-root': {
+        color: 'oklch(0.74 0.025 215)',
+        '&.Mui-focused': {
+            color: 'oklch(0.87 0.12 210)',
+        },
+    },
+    '& .MuiFormHelperText-root': {
+        marginLeft: '1rem',
+        color: 'oklch(0.65 0.22 25)',
+    },
+    '& .MuiInputBase-inputMultiline': {
+        color: 'oklch(0.98 0.008 210)',
+        paddingLeft: '0.5rem',
+    },
+};
+
+const rejectedSx = {
+    '& .MuiOutlinedInput-root': {
+        ...darkInputSx['& .MuiOutlinedInput-root'],
+        '& fieldset': { borderColor: 'oklch(0.65 0.22 25)', borderWidth: '2px' },
+        '&:hover fieldset': { borderColor: 'oklch(0.65 0.22 25)', borderWidth: '2px' },
+        '&.Mui-focused fieldset': { borderColor: 'oklch(0.65 0.22 25)', borderWidth: '2px' },
+    },
+    '& .MuiInputLabel-root': {
+        color: 'oklch(0.65 0.22 25)',
+        '&.Mui-focused': { color: 'oklch(0.65 0.22 25)' },
+    },
+    '& .MuiFormHelperText-root': { marginLeft: '1rem', color: 'oklch(0.65 0.22 25)' },
+};
+
+const Input = forwardRef(({ label, type = 'text', placeholder, value, onChange, icon, error, containerClassName = '', isVerificationMode = false, isRejected = false, onToggleRejection, name, ...props }, ref) => {
+    const sx = isRejected ? rejectedSx : darkInputSx;
 
     return (
         <div className={`w-full flex items-center gap-2 ${containerClassName}`}>
             {isVerificationMode && (
                 <div
                     onClick={() => onToggleRejection?.(name)}
-                    className={`w-5 h-5 min-w-[20px] rounded border-2 transition-colors cursor-pointer flex items-center justify-center
-                        ${isRejected ? 'bg-red-500 border-red-500' : 'bg-white border-gray-300'}
-                    `}
+                    className="w-5 h-5 min-w-[20px] rounded border-2 transition-colors cursor-pointer flex items-center justify-center"
+                    style={{
+                        background: isRejected ? 'oklch(0.65 0.22 25)' : 'transparent',
+                        borderColor: isRejected ? 'oklch(0.65 0.22 25)' : 'oklch(1 0 0 / 20%)',
+                    }}
                 >
                     {isRejected && <div className="w-2 h-2 bg-white rounded-full" />}
                 </div>
@@ -27,52 +88,15 @@ const Input = forwardRef(({ label, type = 'text', placeholder, value, onChange, 
                 placeholder={placeholder}
                 error={!!error || isRejected}
                 helperText={error ? error.message : null}
-                InputLabelProps={{
-                    shrink: true,
-                }}
+                InputLabelProps={{ shrink: true }}
                 InputProps={{
                     endAdornment: icon ? (
-                        <InputAdornment position="end" className="cursor-pointer" sx={{ color: isOrange ? '#000' : 'inherit' }}>
+                        <InputAdornment position="end" className="cursor-pointer">
                             {icon}
                         </InputAdornment>
                     ) : null,
                 }}
-                sx={{
-                    '& .MuiOutlinedInput-root': {
-                        borderRadius: '12px',
-                        backgroundColor: isOrange ? 'var(--color-erp-accent)' : 'rgba(229, 231, 235, 0.5)',
-                        color: isOrange ? '#000' : 'inherit',
-                        '& fieldset': {
-                            borderColor: isRejected ? '#EF4444' : 'var(--color-erp-accent)',
-                            borderWidth: isRejected ? '2px' : '1px',
-                        },
-                        '&:hover fieldset': {
-                            borderColor: isRejected ? '#EF4444' : 'var(--color-erp-accent)',
-                            borderWidth: '2px',
-                        },
-                        '&.Mui-focused fieldset': {
-                            borderColor: isRejected ? '#EF4444' : 'var(--color-erp-accent)',
-                            borderWidth: '2px',
-                        },
-                        '& input': {
-                            paddingLeft: '1rem',
-                            '&::placeholder': {
-                                color: isOrange ? 'rgba(0,0,0,0.6)' : 'inherit',
-                                opacity: 1,
-                            }
-                        }
-                    },
-                    '& .MuiInputLabel-root': {
-                        color: isRejected ? '#EF4444' : (isOrange ? '#000' : '#4B5563'),
-                        '&.Mui-focused': {
-                            color: isRejected ? '#EF4444' : (isOrange ? '#000' : 'var(--color-erp-accent)'),
-                        },
-                    },
-                    '& .MuiFormHelperText-root': {
-                        marginLeft: '1rem',
-                        color: '#EF4444',
-                    }
-                }}
+                sx={sx}
                 {...props}
             />
         </div>
@@ -80,5 +104,4 @@ const Input = forwardRef(({ label, type = 'text', placeholder, value, onChange, 
 });
 
 Input.displayName = 'Input';
-
 export default Input;

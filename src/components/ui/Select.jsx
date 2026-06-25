@@ -1,33 +1,48 @@
 import React from 'react';
 import { TextField, MenuItem, InputAdornment } from '@mui/material';
 
-const Select = ({
-    label,
-    options = [],
-    value,
-    onChange,
-    placeholder = 'Select option',
-    error,
-    containerClassName = "",
-    variant = "default", // default, orange
-    multiple = false,
-    icon,
-    isVerificationMode = false,
-    isRejected = false,
-    onToggleRejection,
-    name,
-    ...props
-}) => {
-    const isOrange = variant === "orange";
+const darkSelectSx = {
+    '& .MuiOutlinedInput-root': {
+        borderRadius: '12px',
+        backgroundColor: 'oklch(1 0 0 / 6%)',
+        color: 'oklch(0.98 0.008 210)',
+        '& fieldset': { borderColor: 'oklch(1 0 0 / 12%)' },
+        '&:hover fieldset': { borderColor: 'oklch(0.68 0.13 205)', borderWidth: '1.5px' },
+        '&.Mui-focused fieldset': { borderColor: 'oklch(0.68 0.13 205)', borderWidth: '2px', boxShadow: '0 0 0 3px oklch(0.68 0.13 205 / 20%)' },
+        '& .MuiSelect-select': { paddingLeft: '1rem', color: 'oklch(0.98 0.008 210)' },
+        '& .MuiSvgIcon-root': { color: 'oklch(0.74 0.025 215)' },
+    },
+    '& .MuiInputLabel-root': {
+        color: 'oklch(0.74 0.025 215)',
+        '&.Mui-focused': { color: 'oklch(0.87 0.12 210)' },
+    },
+    '& .MuiFormHelperText-root': { marginLeft: '1rem', color: 'oklch(0.65 0.22 25)' },
+};
 
+const rejectedSelectSx = {
+    '& .MuiOutlinedInput-root': {
+        borderRadius: '12px',
+        backgroundColor: 'oklch(1 0 0 / 6%)',
+        color: 'oklch(0.98 0.008 210)',
+        '& fieldset': { borderColor: 'oklch(0.65 0.22 25)', borderWidth: '2px' },
+        '&:hover fieldset': { borderColor: 'oklch(0.65 0.22 25)', borderWidth: '2px' },
+        '&.Mui-focused fieldset': { borderColor: 'oklch(0.65 0.22 25)', borderWidth: '2px' },
+        '& .MuiSelect-select': { paddingLeft: '1rem', color: 'oklch(0.98 0.008 210)' },
+        '& .MuiSvgIcon-root': { color: 'oklch(0.74 0.025 215)' },
+    },
+    '& .MuiInputLabel-root': { color: 'oklch(0.65 0.22 25)', '&.Mui-focused': { color: 'oklch(0.65 0.22 25)' } },
+    '& .MuiFormHelperText-root': { marginLeft: '1rem', color: 'oklch(0.65 0.22 25)' },
+};
+
+const Select = ({ label, options = [], value, onChange, placeholder = 'Select option', error, containerClassName = '', multiple = false, icon, isVerificationMode = false, isRejected = false, onToggleRejection, name, variant, ...props }) => {
+    const sx = isRejected ? rejectedSelectSx : darkSelectSx;
     return (
         <div className={`w-full flex items-center gap-2 ${containerClassName}`}>
             {isVerificationMode && (
                 <div
                     onClick={() => onToggleRejection?.(name)}
-                    className={`w-5 h-5 min-w-[20px] rounded border-2 transition-colors cursor-pointer flex items-center justify-center
-                        ${isRejected ? 'bg-red-500 border-red-500' : 'bg-white border-gray-300'}
-                    `}
+                    className="w-5 h-5 min-w-[20px] rounded border-2 transition-colors cursor-pointer flex items-center justify-center"
+                    style={{ background: isRejected ? 'oklch(0.65 0.22 25)' : 'transparent', borderColor: isRejected ? 'oklch(0.65 0.22 25)' : 'oklch(1 0 0 / 20%)' }}
                 >
                     {isRejected && <div className="w-2 h-2 bg-white rounded-full" />}
                 </div>
@@ -42,74 +57,24 @@ const Select = ({
                 error={!!error || isRejected}
                 helperText={error ? error.message : null}
                 SelectProps={{
-                    multiple: multiple,
+                    multiple,
                     displayEmpty: true,
                     renderValue: (selected) => {
                         if (multiple) {
-                            if (!selected || selected.length === 0) return <span className={isOrange ? 'text-white' : 'text-gray-400'}>{placeholder}</span>;
-                            // Map selected values to labels
-                            const selectedLabels = (Array.isArray(selected) ? selected : [selected]).map(val => {
-                                const option = options.find(opt => opt.value === val);
-                                return option ? option.label : val;
-                            });
-                            return selectedLabels.join(', ');
+                            if (!selected || selected.length === 0) return <span style={{ color: 'oklch(0.74 0.025 215)' }}>{placeholder}</span>;
+                            return (Array.isArray(selected) ? selected : [selected]).map(val => options.find(o => o.value === val)?.label || val).join(', ');
                         }
-                        return options.find(opt => opt.value === selected)?.label || <span className={isOrange ? 'text-white' : 'text-gray-400'}>{placeholder}</span>;
-                    }
+                        return options.find(o => o.value === selected)?.label || <span style={{ color: 'oklch(0.74 0.025 215)' }}>{placeholder}</span>;
+                    },
                 }}
-                InputLabelProps={{
-                    shrink: true,
-                }}
+                InputLabelProps={{ shrink: true }}
                 InputProps={{
-                    endAdornment: icon ? (
-                        <InputAdornment position="end" sx={{ mr: 2, color: isOrange ? 'white' : 'inherit' }}>
-                            {icon}
-                        </InputAdornment>
-                    ) : null,
+                    endAdornment: icon ? <InputAdornment position="end" sx={{ mr: 2, color: 'oklch(0.74 0.025 215)' }}>{icon}</InputAdornment> : null,
                 }}
-                sx={{
-                    '& .MuiOutlinedInput-root': {
-                        borderRadius: '12px',
-                        backgroundColor: isOrange ? 'var(--color-erp-accent)' : 'rgba(229, 231, 235, 0.5)',
-                        color: isOrange ? '#000' : '#000000ff',
-                        '& fieldset': {
-                            borderColor: isRejected ? '#EF4444' : 'var(--color-erp-accent)',
-                            borderWidth: isRejected ? '2px' : '1px',
-                        },
-                        '&:hover fieldset': {
-                            borderColor: isRejected ? '#EF4444' : 'var(--color-erp-accent)',
-                            borderWidth: '2px',
-                        },
-                        '&.Mui-focused fieldset': {
-                            borderColor: isRejected ? '#EF4444' : 'var(--color-erp-accent)',
-                            borderWidth: '2px',
-                        },
-                        '& .MuiSelect-select': {
-                            paddingLeft: '1rem',
-                        },
-                        '& .MuiSvgIcon-root': {
-                            color: isOrange ? '#000' : 'inherit',
-                            display: icon ? 'none' : 'block' // Hide default arrow if custom icon is provided
-                        }
-                    },
-                    '& .MuiInputLabel-root': {
-                        color: isRejected ? '#EF4444' : (isOrange ? '#000' : '#1b1c1dff'),
-                        '&.Mui-focused': {
-                            color: isRejected ? '#EF4444' : (isOrange ? '#000' : 'var(--color-erp-accent)'),
-                        },
-                    },
-                    '& .MuiFormHelperText-root': {
-                        marginLeft: '1rem',
-                        color: '#EF4444',
-                    }
-                }}
+                sx={sx}
                 {...props}
             >
-                {options.map((opt) => (
-                    <MenuItem key={opt.value} value={opt.value}>
-                        {opt.label}
-                    </MenuItem>
-                ))}
+                {options.map((opt) => <MenuItem key={opt.value} value={opt.value}>{opt.label}</MenuItem>)}
             </TextField>
         </div>
     );

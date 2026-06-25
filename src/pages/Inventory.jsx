@@ -31,45 +31,45 @@ const Modal = ({ children, onClose, maxWidth = "max-w-5xl" }) => (
 );
 
 const ModalHeader = ({ title, subtitle, onClose, icon: Icon }) => (
-    <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 flex-shrink-0">
+    <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 flex-shrink-0">
         <div className="flex items-center gap-3">
             {Icon && (
-                <div className="w-8 h-8 rounded-xl bg-orange-50 flex items-center justify-center">
-                    <Icon size={15} className="text-orange-500" />
+                <div className="w-8 h-8 rounded-xl bg-[oklch(0.68_0.13_205/10%)] flex items-center justify-center">
+                    <Icon size={15} className="text-[oklch(0.68_0.13_205)]" />
                 </div>
             )}
             <div>
-                <h2 className="text-sm font-bold text-gray-800">{title}</h2>
-                {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
+                <h2 className="text-sm font-bold text-foreground">{title}</h2>
+                {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
             </div>
         </div>
-        <button onClick={onClose} className="p-2 rounded-full text-gray-400 hover:bg-gray-100 transition">
+        <button onClick={onClose} className="p-2 rounded-full text-muted-foreground hover:bg-transparent transition">
             <FiX size={15} />
         </button>
     </div>
 );
 
 const ModalFooter = ({ children }) => (
-    <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-100 bg-gray-50/60 rounded-b-2xl flex-shrink-0">
+    <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-white/10 bg-transparent/60 rounded-b-2xl flex-shrink-0">
         {children}
     </div>
 );
 
 const SectionTitle = ({ children }) => (
     <div className="flex items-center gap-2 mb-4">
-        <div className="w-0.5 h-4 bg-orange-400 rounded-full" />
-        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{children}</span>
+        <div className="w-0.5 h-4 bg-[oklch(0.68_0.13_205)] rounded-full" />
+        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{children}</span>
     </div>
 );
 
 const FieldInput = ({ label, children }) => (
     <div>
-        <label className="text-[10px] font-semibold text-gray-700 uppercase tracking-wider block mb-1">{label}</label>
+        <label className="text-[10px] font-semibold text-foreground uppercase tracking-wider block mb-1">{label}</label>
         {children}
     </div>
 );
 
-const inputCls = "w-full px-3 py-2 text-sm border border-gray-300 rounded-xl outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-100 hover:border-gray-400 bg-gray-50 text-gray-700 transition placeholder:text-gray-300";
+const inputCls = "w-full px-3 py-2 text-sm border border-gray-300 rounded-xl outline-none focus:border-[oklch(0.68_0.13_205/30%)] focus:ring-2 focus:ring-orange-100 hover:border-gray-400 bg-transparent text-foreground transition placeholder:text-gray-300";
 const selectCls = inputCls;
 
 const FETCH_LIMIT = 100;
@@ -140,11 +140,11 @@ function ProductKeywordInput({ value, onChange }) {
 
     return (
         <div ref={containerRef} className="relative flex flex-col flex-1 sm:w-48">
-            <label className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Keyword</label>
+            <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">Keyword</label>
             <div className="relative">
                 <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none" size={12} />
                 {searching && (
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 border-2 border-orange-300 border-t-transparent rounded-full animate-spin pointer-events-none" />
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 border-2 border-[oklch(0.68_0.13_205/30%)] border-t-transparent rounded-full animate-spin pointer-events-none" />
                 )}
                 <input
                     type="text"
@@ -152,34 +152,34 @@ function ProductKeywordInput({ value, onChange }) {
                     onChange={handleChange}
                     onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
                     placeholder="Code, brand, category..."
-                    className="w-full pl-8 pr-8 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-100 bg-gray-50 text-gray-700 transition placeholder:text-gray-300"
+                    className="w-full pl-8 pr-8 py-2 text-sm border border-white/10 rounded-xl outline-none focus:border-[oklch(0.68_0.13_205/30%)] focus:ring-2 focus:ring-orange-100 bg-transparent text-foreground transition placeholder:text-gray-300"
                 />
                 {value && !searching && (
                     <button onClick={() => { onChange(""); setSuggestions([]); setShowSuggestions(false); }}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-300 hover:text-gray-500 transition">
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-300 hover:text-muted-foreground transition">
                         <FiX size={12} />
                     </button>
                 )}
             </div>
             {showSuggestions && suggestions.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1 z-50 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-orange-50 border-b border-gray-100">
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Suggestions</p>
+                <div className="absolute top-full left-0 right-0 mt-1 z-50 bg-white border border-white/10 rounded-xl shadow-xl overflow-hidden">
+                    <div className="px-3 py-2 bg-[oklch(0.68_0.13_205/10%)] border-b border-white/10">
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Suggestions</p>
                     </div>
                     <ul className="max-h-52 overflow-y-auto">
                         {suggestions.map((s, i) => (
                             <li key={i}>
                                 <button onMouseDown={() => handleSelect(s)}
-                                    className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-orange-50 transition text-left">
-                                    <div className="w-7 h-7 rounded-full bg-orange-50 border border-orange-100 flex items-center justify-center flex-shrink-0">
-                                        <FiPackage size={11} className="text-orange-400" />
+                                    className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-[oklch(0.68_0.13_205/8%)] transition text-left">
+                                    <div className="w-7 h-7 rounded-full bg-[oklch(0.68_0.13_205/10%)] border border-[oklch(0.68_0.13_205/20%)] flex items-center justify-center flex-shrink-0">
+                                        <FiPackage size={11} className="text-[oklch(0.68_0.13_205)]" />
                                     </div>
                                     <div className="min-w-0">
-                                        <p className="text-sm font-semibold text-gray-800 truncate">
+                                        <p className="text-sm font-semibold text-foreground truncate">
                                             {s.productCode || "—"}
-                                            {s.brand ? <span className="text-gray-400 font-normal"> · {s.brand}</span> : ""}
+                                            {s.brand ? <span className="text-muted-foreground font-normal"> · {s.brand}</span> : ""}
                                         </p>
-                                        <p className="text-xs text-gray-400 truncate">
+                                        <p className="text-xs text-muted-foreground truncate">
                                             {[s.category, s.type].filter(Boolean).join(" · ")}
                                         </p>
                                     </div>
@@ -278,22 +278,22 @@ export default function Inventory() {
     };
 
     return (
-        <div className="p-6 bg-gray-50 min-h-screen">
+        <div className="p-6 bg-transparent min-h-screen">
 
             {/* ── Filter bar ── */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-5">
+            <div className="bg-white rounded-2xl border border-white/10 shadow-sm p-5 mb-5">
                 <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <button onClick={() => setShowAddProductModal(true)}
-                            className="flex items-center gap-1.5 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition shadow-sm">
+                            className="flex items-center gap-1.5 px-4 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm">
                             <FiPlus size={13} /> Add Product
                         </button>
                         <button onClick={() => setShowBulkUploadModal(true)}
-                            className="flex items-center gap-1.5 px-4 py-2 bg-white border border-orange-300 hover:bg-orange-50 text-orange-600 text-xs font-semibold rounded-xl transition shadow-sm">
+                            className="flex items-center gap-1.5 px-4 py-2 bg-white border border-[oklch(0.68_0.13_205/30%)] hover:bg-[oklch(0.68_0.13_205/8%)] text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-xl transition shadow-sm">
                             <FiUpload size={13} /> Bulk Upload
                         </button>
                         <button onClick={handleRefresh}
-                            className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 text-xs font-semibold rounded-lg transition shadow-sm w-fit">
+                            className="flex items-center gap-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white px-4 py-2 text-xs font-semibold rounded-lg transition shadow-sm w-fit">
                             <FiRefreshCw size={13} /> Refresh
                         </button>
                     </div>
@@ -301,26 +301,26 @@ export default function Inventory() {
                     <div className="flex flex-col sm:flex-row items-end gap-3 w-full lg:w-auto">
                         <div className="flex gap-3 w-full sm:w-auto">
                             <div className="flex flex-col flex-1 sm:w-40">
-                                <label className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">From Date</label>
+                                <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">From Date</label>
                                 <div className="relative">
                                     <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300" size={12} />
                                     <input type="date" value={fromDate} onChange={e => setFromDate(e.target.value)}
-                                        className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-100 bg-gray-50 text-gray-700 transition" />
+                                        className="w-full pl-8 pr-3 py-2 text-sm border border-white/10 rounded-xl outline-none focus:border-[oklch(0.68_0.13_205/30%)] focus:ring-2 focus:ring-orange-100 bg-transparent text-foreground transition" />
                                 </div>
                             </div>
                             <div className="flex flex-col flex-1 sm:w-40">
-                                <label className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-1">To Date</label>
+                                <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">To Date</label>
                                 <div className="relative">
                                     <FiCalendar className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300" size={12} />
                                     <input type="date" value={toDate} onChange={e => setToDate(e.target.value)}
-                                        className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-100 bg-gray-50 text-gray-700 transition" />
+                                        className="w-full pl-8 pr-3 py-2 text-sm border border-white/10 rounded-xl outline-none focus:border-[oklch(0.68_0.13_205/30%)] focus:ring-2 focus:ring-orange-100 bg-transparent text-foreground transition" />
                                 </div>
                             </div>
                         </div>
                         <ProductKeywordInput value={keyword} onChange={setKeyword} />
                         <div className="flex gap-2 flex-shrink-0">
                             <button onClick={() => setTriggerSearch(prev => prev + 1)}
-                                className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition shadow-sm">
+                                className="px-4 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm">
                                 Search
                             </button>
                         </div>
@@ -343,9 +343,9 @@ export default function Inventory() {
                     <form onSubmit={submitAddProductForm} className="flex-1 min-h-0 flex flex-col">
                         <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-4">
                             {rows.map((row, i) => (
-                                <div key={row.id} className="bg-gray-50 rounded-2xl border border-gray-100 p-4">
+                                <div key={row.id} className="bg-transparent rounded-2xl border border-white/10 p-4">
                                     <div className="flex items-center justify-between mb-3">
-                                        <span className="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Product #{i + 1}</span>
+                                        <span className="text-[10px] font-bold text-[oklch(0.68_0.13_205)] uppercase tracking-widest">Product #{i + 1}</span>
                                         {rows.length > 1 && (
                                             <button type="button" onClick={() => removeRow(row.id)}
                                                 className="p-1.5 rounded-lg hover:bg-red-50 text-red-400 transition">
@@ -430,17 +430,17 @@ export default function Inventory() {
                                 </div>
                             ))}
                             <button type="button" onClick={addRow}
-                                className="w-full py-3 border-2 border-dashed border-orange-200 hover:border-orange-400 text-orange-400 hover:text-orange-600 text-xs font-semibold rounded-2xl transition flex items-center justify-center gap-2">
+                                className="w-full py-3 border-2 border-dashed border-[oklch(0.68_0.13_205/25%)] hover:border-[oklch(0.68_0.13_205/25%)] text-[oklch(0.68_0.13_205)] hover:text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-2xl transition flex items-center justify-center gap-2">
                                 <FiPlus size={14} /> Add Another Product
                             </button>
                         </div>
                         <ModalFooter>
                             <button type="button" onClick={() => setShowAddProductModal(false)}
-                                className="px-4 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition">
+                                className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">
                                 Cancel
                             </button>
                             <button type="submit"
-                                className="px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition shadow-sm">
+                                className="px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm">
                                 Submit Products
                             </button>
                         </ModalFooter>
@@ -711,11 +711,11 @@ function InventoryTable({ fromDate, setFromDate, toDate, setToDate, keyword, set
                             setBarcodeProduct(product);
                             setOpenBarcodeModal(true);
                         }}
-                            className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500 transition" title="Print Barcode">
+                            className="p-1.5 rounded-lg hover:bg-transparent text-muted-foreground transition" title="Print Barcode">
                             <BsUpcScan size={14} />
                         </button>
                         <button onClick={e => { e.stopPropagation(); setOpenInventoryHistoryTableModal(true); setSelectedProduct(product); }}
-                            className="p-1.5 rounded-lg hover:bg-orange-50 text-orange-400 transition" title="Inventory History">
+                            className="p-1.5 rounded-lg hover:bg-[oklch(0.68_0.13_205/8%)] text-[oklch(0.68_0.13_205)] transition" title="Inventory History">
                             <FiInfo size={14} />
                         </button>
                     </div>
@@ -796,28 +796,28 @@ function InventoryTable({ fromDate, setFromDate, toDate, setToDate, keyword, set
 
     if (loading) {
         return (
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm flex items-center justify-center py-20">
+            <div className="bg-white rounded-2xl border border-white/10 shadow-sm flex items-center justify-center py-20">
                 <div className="flex flex-col items-center gap-3">
-                    <div className="w-8 h-8 border-2 border-orange-300 border-t-transparent rounded-full animate-spin" />
-                    <span className="text-sm text-gray-400">Loading inventory...</span>
+                    <div className="w-8 h-8 border-2 border-[oklch(0.68_0.13_205/30%)] border-t-transparent rounded-full animate-spin" />
+                    <span className="text-sm text-muted-foreground">Loading inventory...</span>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl border border-white/10 shadow-sm overflow-hidden">
 
             {/* Table top bar */}
-            <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-gray-100 flex-wrap">
+            <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10 flex-wrap">
 
                 {/* ── Selection action bar (visible when rows are checked) ── */}
                 {selectedCount > 0 ? (
                     <div className="flex items-center gap-3 flex-wrap">
                         {/* Selection summary badge */}
-                        <div className="flex items-center gap-2 bg-orange-50 border border-orange-200 rounded-xl px-3 py-1.5">
-                            <FiCheckSquare size={13} className="text-orange-500" />
-                            <span className="text-xs font-bold text-orange-700">
+                        <div className="flex items-center gap-2 bg-[oklch(0.68_0.13_205/10%)] border border-[oklch(0.68_0.13_205/25%)] rounded-xl px-3 py-1.5">
+                            <FiCheckSquare size={13} className="text-[oklch(0.68_0.13_205)]" />
+                            <span className="text-xs font-bold text-[oklch(0.68_0.13_205)]">
                                 {selectedCount} row{selectedCount > 1 ? "s" : ""} selected
                             </span>
                         </div>
@@ -848,7 +848,7 @@ function InventoryTable({ fromDate, setFromDate, toDate, setToDate, keyword, set
                     <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300" size={13} />
                     <input type="text" value={globalFilter ?? ""} onChange={e => setGlobalFilter(e.target.value)}
                         placeholder="Quick search..."
-                        className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-100 transition text-gray-600 placeholder:text-gray-300" />
+                        className="w-full pl-8 pr-3 py-2 text-sm border border-white/10 rounded-xl outline-none focus:border-[oklch(0.68_0.13_205/30%)] focus:ring-2 focus:ring-orange-100 transition text-muted-foreground placeholder:text-gray-300" />
                 </div>
             </div>
 
@@ -857,9 +857,9 @@ function InventoryTable({ fromDate, setFromDate, toDate, setToDate, keyword, set
                 <table className="w-full text-sm border-collapse">
                     <thead className="sticky top-0 z-10 bg-gray-200">
                         {table.getHeaderGroups().map(hg => (
-                            <tr key={hg.id} className="bg-gray-200 border-b border-gray-100">
+                            <tr key={hg.id} className="bg-gray-200 border-b border-white/10">
                                 {hg.headers.map(h => (
-                                    <th key={h.id} className="px-4 py-3 text-center text-xs font-semibold text-gray-800 whitespace-nowrap uppercase tracking-wider">
+                                    <th key={h.id} className="px-4 py-3 text-center text-xs font-semibold text-foreground whitespace-nowrap uppercase tracking-wider">
                                         {flexRender(h.column.columnDef.header, h.getContext())}
                                     </th>
                                 ))}
@@ -868,19 +868,19 @@ function InventoryTable({ fromDate, setFromDate, toDate, setToDate, keyword, set
                     </thead>
                     <tbody>
                         {table.getRowModel().rows.length === 0 && (
-                            <tr><td colSpan={columns.length} className="py-14 text-center text-gray-400 text-sm">No products found</td></tr>
+                            <tr><td colSpan={columns.length} className="py-14 text-center text-muted-foreground text-sm">No products found</td></tr>
                         )}
                         {table.getRowModel().rows.map(row => {
                             const isChecked = !!selectedRows[row.original._id];
                             return (
                                 <tr key={row.id}
                                     className={`border-b border-gray-50 text-center transition-colors cursor-pointer
-                                        ${isChecked ? "bg-orange-50/70 hover:bg-orange-50" : "hover:bg-orange-50"}`}
+                                        ${isChecked ? "bg-[oklch(0.68_0.13_205/10%)]/70 hover:bg-[oklch(0.68_0.13_205/8%)]" : "hover:bg-[oklch(0.68_0.13_205/8%)]"}`}
                                     onClick={() => toggleRow(row.original)}
                                 >
                                     {row.getVisibleCells().map(cell => (
                                         <td key={cell.id}
-                                            className="px-4 py-2.5 text-gray-700 whitespace-nowrap text-sm"
+                                            className="px-4 py-2.5 text-foreground whitespace-nowrap text-sm"
                                             onClick={e => {
                                                 // Don't toggle row when clicking action buttons
                                                 if (cell.column.id === "actions" || cell.column.id === "delete") e.stopPropagation();
@@ -897,32 +897,32 @@ function InventoryTable({ fromDate, setFromDate, toDate, setToDate, keyword, set
             </div>
 
             {/* Pagination */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-4 border-t border-gray-100">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-4 border-t border-white/10">
                 <button
                     onClick={isSearching ? handleResetSearch : handleLoadMore}
                     disabled={loadingMore || (!isSearching && !hasMore)}
                     className={`px-4 py-2 rounded-xl text-xs font-semibold transition
                         ${loadingMore || (!isSearching && !hasMore)
-                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                            : isSearching ? "bg-gray-200 hover:bg-gray-300 text-gray-700"
-                                : "bg-orange-500 hover:bg-orange-600 text-white"}`}>
+                            ? "bg-transparent text-muted-foreground cursor-not-allowed"
+                            : isSearching ? "bg-gray-200 hover:bg-gray-300 text-foreground"
+                                : "bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white"}`}>
                     {loadingMore ? "Loading..." : isSearching ? "Reset Search" : "Load More"}
                 </button>
                 <div className="flex items-center gap-1">
                     <button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}
-                        className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:opacity-30 transition">
+                        className="p-1.5 rounded-lg border border-white/10 text-muted-foreground hover:bg-transparent disabled:opacity-30 transition">
                         <FiChevronLeft size={14} />
                     </button>
-                    {startPage > 0 && (<><button onClick={() => table.setPageIndex(0)} className="w-8 h-8 text-xs rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 font-semibold">1</button><span className="text-gray-300 text-xs">…</span></>)}
+                    {startPage > 0 && (<><button onClick={() => table.setPageIndex(0)} className="w-8 h-8 text-xs rounded-lg border border-white/10 text-muted-foreground hover:bg-transparent font-semibold">1</button><span className="text-gray-300 text-xs">…</span></>)}
                     {pages.map(p => (
                         <button key={p} onClick={() => table.setPageIndex(p)}
-                            className={`w-8 h-8 text-xs rounded-lg font-semibold transition ${p === currentPage ? "bg-orange-500 text-white shadow-sm" : "border border-gray-200 text-gray-600 hover:bg-gray-50"}`}>
+                            className={`w-8 h-8 text-xs rounded-lg font-semibold transition ${p === currentPage ? "bg-[oklch(0.68_0.13_205)] text-white shadow-sm" : "border border-white/10 text-muted-foreground hover:bg-transparent"}`}>
                             {p + 1}
                         </button>
                     ))}
-                    {endPage < totalPages && (<><span className="text-gray-300 text-xs">…</span><button onClick={() => table.setPageIndex(totalPages - 1)} className="w-8 h-8 text-xs rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 font-semibold">{totalPages}</button></>)}
+                    {endPage < totalPages && (<><span className="text-gray-300 text-xs">…</span><button onClick={() => table.setPageIndex(totalPages - 1)} className="w-8 h-8 text-xs rounded-lg border border-white/10 text-muted-foreground hover:bg-transparent font-semibold">{totalPages}</button></>)}
                     <button onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}
-                        className="p-1.5 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 disabled:opacity-30 transition">
+                        className="p-1.5 rounded-lg border border-white/10 text-muted-foreground hover:bg-transparent disabled:opacity-30 transition">
                         <FiChevronRight size={14} />
                     </button>
                 </div>
@@ -1080,9 +1080,9 @@ function EditProductModal({ product, settings, onClose }) {
                 </div>
                 <ModalFooter>
                     <button type="button" onClick={onClose}
-                        className="px-4 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition">Cancel</button>
+                        className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
                     <button type="submit" disabled={saving}
-                        className="flex items-center gap-2 px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition shadow-sm disabled:opacity-60">
+                        className="flex items-center gap-2 px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm disabled:opacity-60">
                         {saving && <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                         {saving ? "Saving..." : "Save Changes"}
                     </button>
@@ -1114,12 +1114,12 @@ const InventoryModal = ({ open, onClose, inventoryRows, updateRow, addRow, remov
             <form onSubmit={handleInventorySubmit} className="flex-1 min-h-0 flex flex-col">
                 <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-3">
                     {inventoryRows.map((row, index) => (
-                        <div key={index} className="bg-gray-50 rounded-2xl border border-gray-100 p-4">
+                        <div key={index} className="bg-transparent rounded-2xl border border-white/10 p-4">
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-[10px] font-bold text-orange-500 uppercase tracking-widest">
+                                <span className="text-[10px] font-bold text-[oklch(0.68_0.13_205)] uppercase tracking-widest">
                                     Row #{index + 1}
                                     {bulkProducts?.[index]?.productCode && (
-                                        <span className="ml-2 font-mono text-gray-400 normal-case font-normal">
+                                        <span className="ml-2 font-mono text-muted-foreground normal-case font-normal">
                                             — {bulkProducts[index].productCode}
                                         </span>
                                     )}
@@ -1153,7 +1153,7 @@ const InventoryModal = ({ open, onClose, inventoryRows, updateRow, addRow, remov
                                     </select>
                                 </FieldInput>
                                 <FieldInput label="Total">
-                                    <input type="number" value={row.total} readOnly className={`${inputCls} bg-orange-50 text-emerald-600 font-semibold`} />
+                                    <input type="number" value={row.total} readOnly className={`${inputCls} bg-[oklch(0.68_0.13_205/10%)] text-emerald-600 font-semibold`} />
                                 </FieldInput>
                                 <FieldInput label="MRP">
                                     <input type="number" value={row.mrp} onChange={e => updateRow(index, "mrp", e.target.value)}
@@ -1175,16 +1175,16 @@ const InventoryModal = ({ open, onClose, inventoryRows, updateRow, addRow, remov
                     ))}
 
                     <button type="button" onClick={addRow}
-                        className="w-full py-3 border-2 border-dashed border-orange-200 hover:border-orange-400 text-orange-400 hover:text-orange-600 text-xs font-semibold rounded-2xl transition flex items-center justify-center gap-2">
+                        className="w-full py-3 border-2 border-dashed border-[oklch(0.68_0.13_205/25%)] hover:border-[oklch(0.68_0.13_205/25%)] text-[oklch(0.68_0.13_205)] hover:text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-2xl transition flex items-center justify-center gap-2">
                         <FiPlus size={14} /> Add Row
                     </button>
                 </div>
 
                 <ModalFooter>
                     <button type="button" onClick={onClose}
-                        className="px-4 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition">Cancel</button>
+                        className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
                     <button type="submit"
-                        className="px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition shadow-sm">Submit</button>
+                        className="px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm">Submit</button>
                 </ModalFooter>
             </form>
         </Modal>
@@ -1229,16 +1229,16 @@ const InventoryHistoryModal = ({ product, onClose }) => {
             <div className="flex-1 min-h-0 overflow-y-auto p-6">
                 {loading ? (
                     <div className="flex items-center justify-center py-12">
-                        <div className="w-6 h-6 border-2 border-orange-300 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-6 h-6 border-2 border-[oklch(0.68_0.13_205/30%)] border-t-transparent rounded-full animate-spin" />
                     </div>
                 ) : (
-                    <div className="overflow-x-auto rounded-xl border border-gray-100">
+                    <div className="overflow-x-auto rounded-xl border border-white/10">
                         <table className="w-full text-sm border-collapse">
                             <thead>
                                 {table.getHeaderGroups().map(hg => (
-                                    <tr key={hg.id} className="border-b border-gray-100">
+                                    <tr key={hg.id} className="border-b border-white/10">
                                         {hg.headers.map(h => (
-                                            <th key={h.id} className="px-4 py-3 text-center text-xs font-semibold text-white bg-orange-500 whitespace-nowrap uppercase tracking-wider">
+                                            <th key={h.id} className="px-4 py-3 text-center text-xs font-semibold text-white bg-[oklch(0.68_0.13_205)] whitespace-nowrap uppercase tracking-wider">
                                                 {h.column.columnDef.header}
                                             </th>
                                         ))}
@@ -1247,12 +1247,12 @@ const InventoryHistoryModal = ({ product, onClose }) => {
                             </thead>
                             <tbody>
                                 {table.getRowModel().rows.length === 0 && (
-                                    <tr><td colSpan={columns.length} className="py-10 text-center text-gray-400">No inventory data found</td></tr>
+                                    <tr><td colSpan={columns.length} className="py-10 text-center text-muted-foreground">No inventory data found</td></tr>
                                 )}
                                 {table.getRowModel().rows.map(row => (
-                                    <tr key={row.id} className="border-b border-gray-50 hover:bg-orange-50 transition-colors">
+                                    <tr key={row.id} className="border-b border-gray-50 hover:bg-[oklch(0.68_0.13_205/8%)] transition-colors">
                                         {row.getVisibleCells().map(cell => (
-                                            <td key={cell.id} className="px-4 py-2.5 text-gray-700 text-center whitespace-nowrap">
+                                            <td key={cell.id} className="px-4 py-2.5 text-foreground text-center whitespace-nowrap">
                                                 {cell.renderValue()}
                                             </td>
                                         ))}
@@ -1265,7 +1265,7 @@ const InventoryHistoryModal = ({ product, onClose }) => {
             </div>
             <ModalFooter>
                 <button onClick={onClose}
-                    className="px-4 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition">Close</button>
+                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">Close</button>
             </ModalFooter>
         </Modal>
     );
@@ -1299,17 +1299,17 @@ function PreviewLabel({ value, productCode, printType = "barcode" }) {
     if (!value) return null;
 
     return (
-        <div className="flex flex-col items-center justify-center bg-white border border-gray-200 rounded-lg p-2 shadow-sm"
+        <div className="flex flex-col items-center justify-center bg-white border border-white/10 rounded-lg p-2 shadow-sm"
             style={{ width: printType === "qr" ? "80px" : "120px", minHeight: "64px" }}>
             {printType === "barcode"
                 ? <svg ref={svgRef} style={{ maxWidth: "100%", height: "36px" }} />
                 : qrDataUrl
                     ? <img src={qrDataUrl} alt="QR" style={{ width: "56px", height: "56px" }} />
-                    : <div className="w-14 h-14 bg-gray-100 animate-pulse rounded" />
+                    : <div className="w-14 h-14 bg-transparent animate-pulse rounded" />
             }
-            <p className="text-[8px] font-mono font-bold text-gray-800 mt-0.5 text-center leading-tight">{value}</p>
+            <p className="text-[8px] font-mono font-bold text-foreground mt-0.5 text-center leading-tight">{value}</p>
             {productCode && productCode !== value && (
-                <p className="text-[7px] text-gray-500 text-center leading-tight">{productCode}</p>
+                <p className="text-[7px] text-muted-foreground text-center leading-tight">{productCode}</p>
             )}
         </div>
     );
@@ -1319,9 +1319,9 @@ function PreviewLabel({ value, productCode, printType = "barcode" }) {
 // ─── QtyStepper ───────────────────────────────────────────────────────────────
 function QtyStepper({ value, onChange }) {
     return (
-        <div className="flex items-center border border-gray-300 rounded-xl overflow-hidden bg-gray-50 focus-within:border-orange-300 focus-within:ring-2 focus-within:ring-orange-100 transition">
+        <div className="flex items-center border border-gray-300 rounded-xl overflow-hidden bg-transparent focus-within:border-[oklch(0.68_0.13_205/30%)] focus-within:ring-2 focus-within:ring-orange-100 transition">
             <button type="button" onClick={() => onChange((parseInt(value) || 0) - 1)}
-                className="px-3 py-2 text-gray-500 hover:bg-gray-100 transition text-base font-semibold flex-shrink-0 select-none">−</button>
+                className="px-3 py-2 text-muted-foreground hover:bg-transparent transition text-base font-semibold flex-shrink-0 select-none">−</button>
             <input
                 type="number"
                 value={value}
@@ -1331,10 +1331,10 @@ function QtyStepper({ value, onChange }) {
                     const n = parseInt(raw);
                     if (!isNaN(n)) onChange(n);
                 }}
-                className="flex-1 py-2 text-sm text-center text-gray-700 bg-transparent outline-none min-w-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="flex-1 py-2 text-sm text-center text-foreground bg-transparent outline-none min-w-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
             <button type="button" onClick={() => onChange((parseInt(value) || 0) + 1)}
-                className="px-3 py-2 text-gray-500 hover:bg-gray-100 transition text-base font-semibold flex-shrink-0 select-none">+</button>
+                className="px-3 py-2 text-muted-foreground hover:bg-transparent transition text-base font-semibold flex-shrink-0 select-none">+</button>
         </div>
     );
 }
@@ -1714,7 +1714,7 @@ ${labelsHtml}
     const StatusBadge = ({ status }) => {
         if (status === "loading") return <span className="flex items-center gap-1 text-[10px] text-blue-400"><span className="w-2.5 h-2.5 border-2 border-blue-300 border-t-transparent rounded-full animate-spin" />Looking up...</span>;
         if (status === "found") return <span className="text-[10px] text-emerald-500 font-semibold">✓ Found</span>;
-        if (status === "notfound") return <span className="text-[10px] text-amber-500">Not in inventory</span>;
+        if (status === "notfound") return <span className="text-[10px] text-[oklch(0.68_0.13_205)]">Not in inventory</span>;
         if (status === "error") return <span className="text-[10px] text-red-400">Lookup failed</span>;
         return null;
     };
@@ -1735,15 +1735,15 @@ ${labelsHtml}
 
                 {/* ── Print type toggle ── */}
                 <div className="flex items-center gap-3">
-                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Print type</span>
-                    <div className="flex items-center bg-gray-100 rounded-xl p-1 gap-1">
+                    <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Print type</span>
+                    <div className="flex items-center bg-transparent rounded-xl p-1 gap-1">
                         <button
                             type="button"
                             onClick={() => setPrintType("barcode")}
                             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition
                                 ${printType === "barcode"
-                                    ? "bg-white text-gray-800 shadow-sm"
-                                    : "text-gray-400 hover:text-gray-600"}`}
+                                    ? "bg-white text-foreground shadow-sm"
+                                    : "text-muted-foreground hover:text-muted-foreground"}`}
                         >
                             <BsUpcScan size={14} /> Barcode
                         </button>
@@ -1752,21 +1752,21 @@ ${labelsHtml}
                             onClick={() => setPrintType("qr")}
                             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition
                                 ${printType === "qr"
-                                    ? "bg-white text-gray-800 shadow-sm"
-                                    : "text-gray-400 hover:text-gray-600"}`}
+                                    ? "bg-white text-foreground shadow-sm"
+                                    : "text-muted-foreground hover:text-muted-foreground"}`}
                         >
                             <BsQrCode size={14} /> QR Code
                         </button>
                     </div>
-                    <span className="text-[10px] text-gray-400">
+                    <span className="text-[10px] text-muted-foreground">
                         100 × 13mm · 1 per cut
                     </span>
                 </div>
 
                 {/* Info bar */}
-                <div className="flex items-center gap-2 bg-orange-50 border border-orange-100 rounded-xl px-4 py-2.5">
-                    <FiTag size={13} className="text-orange-400 flex-shrink-0" />
-                    <p className="text-xs text-orange-700">
+                <div className="flex items-center gap-2 bg-[oklch(0.68_0.13_205/10%)] border border-[oklch(0.68_0.13_205/20%)] rounded-xl px-4 py-2.5">
+                    <FiTag size={13} className="text-[oklch(0.68_0.13_205)] flex-shrink-0" />
+                    <p className="text-xs text-[oklch(0.68_0.13_205)]">
                         <strong>100 × 13mm</strong> — thermal label, one label per cut.
                         {validRows.length > 0 && (
                             <span className="ml-2 font-semibold">
@@ -1783,10 +1783,10 @@ ${labelsHtml}
                         const qtyBelowOne = (parseInt(row.qty) || 0) < 1;
 
                         return (
-                            <div key={row.id} className="bg-gray-50 rounded-2xl border border-gray-100 p-4">
+                            <div key={row.id} className="bg-transparent rounded-2xl border border-white/10 p-4">
                                 <div className="flex items-center justify-between mb-3">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Label #{idx + 1}</span>
+                                        <span className="text-[10px] font-bold text-[oklch(0.68_0.13_205)] uppercase tracking-widest">Label #{idx + 1}</span>
                                         <StatusBadge status={row._status} />
                                     </div>
                                     {rows.length > 1 && (
@@ -1799,7 +1799,7 @@ ${labelsHtml}
 
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
                                     <div className="col-span-2 sm:col-span-1">
-                                        <label className="text-[10px] font-semibold text-gray-700 uppercase tracking-wider block mb-1">
+                                        <label className="text-[10px] font-semibold text-foreground uppercase tracking-wider block mb-1">
                                             {printType === "barcode" ? "Barcode *" : "QR Value *"}
                                         </label>
                                         <div className="relative">
@@ -1819,7 +1819,7 @@ ${labelsHtml}
                                     </div>
 
                                     <div>
-                                        <label className="text-[10px] font-semibold text-gray-700 uppercase tracking-wider block mb-1">Product Code</label>
+                                        <label className="text-[10px] font-semibold text-foreground uppercase tracking-wider block mb-1">Product Code</label>
                                         <input type="text" value={row.productCode}
                                             onChange={e => updateRow(row.id, "productCode", e.target.value)}
                                             placeholder="PRD001" className={inputCls} />
@@ -1827,12 +1827,12 @@ ${labelsHtml}
 
                                     <div>
                                         <div className="flex items-center justify-between mb-1">
-                                            <label className="text-[10px] font-semibold text-gray-700 uppercase tracking-wider">MRP (₹)</label>
+                                            <label className="text-[10px] font-semibold text-foreground uppercase tracking-wider">MRP (₹)</label>
                                             <label className="flex items-center gap-1 cursor-pointer">
                                                 <input type="checkbox" checked={row.showMrp}
                                                     onChange={e => updateRow(row.id, "showMrp", e.target.checked)}
                                                     className="accent-orange-500 w-3 h-3" />
-                                                <span className="text-[9px] text-gray-400 select-none">Show</span>
+                                                <span className="text-[9px] text-muted-foreground select-none">Show</span>
                                             </label>
                                         </div>
                                         <input type="number" value={row.mrp}
@@ -1842,24 +1842,24 @@ ${labelsHtml}
                                     </div>
 
                                     <div>
-                                        <label className="text-[10px] font-semibold text-gray-700 uppercase tracking-wider block mb-1">
-                                            Quantity {qtyBelowOne && <span className="ml-1 text-amber-400 normal-case font-normal">(prints 1)</span>}
+                                        <label className="text-[10px] font-semibold text-foreground uppercase tracking-wider block mb-1">
+                                            Quantity {qtyBelowOne && <span className="ml-1 text-[oklch(0.68_0.13_205)] normal-case font-normal">(prints 1)</span>}
                                         </label>
                                         <QtyStepper value={row.qty} onChange={v => updateRow(row.id, "qty", v)} />
                                     </div>
                                 </div>
 
                                 {row.barcodeValue.trim() && (
-                                    <div className="mt-3 pt-3 border-t border-gray-100 flex items-center gap-3 flex-wrap">
-                                        <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold flex-shrink-0">Preview</span>
+                                    <div className="mt-3 pt-3 border-t border-white/10 flex items-center gap-3 flex-wrap">
+                                        <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold flex-shrink-0">Preview</span>
                                         <PreviewLabel
                                             value={row.barcodeValue.trim()}
                                             productCode={row.productCode.trim()}
                                             mrp={row.showMrp ? row.mrp : ""}
                                             printType={printType}
                                         />
-                                        <div className="text-xs text-gray-400">
-                                            × <strong className="text-gray-700">{printQty}</strong> label{printQty !== 1 ? "s" : ""}
+                                        <div className="text-xs text-muted-foreground">
+                                            × <strong className="text-foreground">{printQty}</strong> label{printQty !== 1 ? "s" : ""}
                                         </div>
                                     </div>
                                 )}
@@ -1869,20 +1869,20 @@ ${labelsHtml}
                 </div>
 
                 <button type="button" onClick={addRow}
-                    className="w-full py-3 border-2 border-dashed border-orange-200 hover:border-orange-400 text-orange-400 hover:text-orange-600 text-xs font-semibold rounded-2xl transition flex items-center justify-center gap-2">
+                    className="w-full py-3 border-2 border-dashed border-[oklch(0.68_0.13_205/25%)] hover:border-[oklch(0.68_0.13_205/25%)] text-[oklch(0.68_0.13_205)] hover:text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-2xl transition flex items-center justify-center gap-2">
                     <FiPlus size={14} /> Add Another Code
                 </button>
             </div>
 
             <ModalFooter>
-                <div className="flex items-center gap-2 text-xs text-gray-400 mr-auto">
-                    <span className="w-2 h-2 rounded-full bg-orange-400 inline-block flex-shrink-0" />
+                <div className="flex items-center gap-2 text-xs text-muted-foreground mr-auto">
+                    <span className="w-2 h-2 rounded-full bg-[oklch(0.68_0.13_205)] inline-block flex-shrink-0" />
                     {validRows.length} code{validRows.length !== 1 ? "s" : ""} · {totalLabels} total label{totalLabels !== 1 ? "s" : ""}
                 </div>
                 <button type="button" onClick={onClose}
-                    className="px-4 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition">Cancel</button>
+                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">Cancel</button>
                 <button type="button" onClick={handlePrint} disabled={validRows.length === 0}
-                    className="flex items-center gap-2 px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="flex items-center gap-2 px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
                     <FiPrinter size={13} />
                     Print {printType === "qr" ? "QR" : "Barcode"} Labels
                 </button>
@@ -2028,21 +2028,21 @@ function BulkUploadModal({ onClose }) {
 
                 {step === "upload" && (
                     <div className="space-y-5">
-                        <div className="flex items-center justify-between bg-orange-50 border border-orange-100 rounded-2xl px-5 py-4 gap-4">
+                        <div className="flex items-center justify-between bg-[oklch(0.68_0.13_205/10%)] border border-[oklch(0.68_0.13_205/20%)] rounded-2xl px-5 py-4 gap-4">
                             <div>
-                                <p className="text-sm font-semibold text-gray-800">Step 1 — Download the template</p>
-                                <p className="text-xs text-gray-500 mt-0.5">Leave <span className="font-mono font-semibold text-orange-600">productCode</span> blank to auto-generate.</p>
+                                <p className="text-sm font-semibold text-foreground">Step 1 — Download the template</p>
+                                <p className="text-xs text-muted-foreground mt-0.5">Leave <span className="font-mono font-semibold text-[oklch(0.68_0.13_205)]">productCode</span> blank to auto-generate.</p>
                             </div>
                             <button onClick={downloadTemplate}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-orange-300 text-orange-600 text-xs font-semibold rounded-xl hover:bg-orange-50 transition shadow-sm flex-shrink-0">
+                                className="flex items-center gap-2 px-4 py-2 bg-white border border-[oklch(0.68_0.13_205/30%)] text-[oklch(0.68_0.13_205)] text-xs font-semibold rounded-xl hover:bg-[oklch(0.68_0.13_205/8%)] transition shadow-sm flex-shrink-0">
                                 <FiDownload size={13} /> Download Template
                             </button>
                         </div>
 
-                        <div className="bg-gray-50 border border-gray-100 rounded-2xl px-5 py-4">
-                            <p className="text-sm font-semibold text-gray-800 mb-1">Step 2 — Set auto-code prefix</p>
-                            <p className="text-xs text-gray-500 mb-3">
-                                Blank productCode rows get a code like <span className="font-mono font-semibold text-orange-600">1{activePrefix}, 2{activePrefix}…</span>
+                        <div className="bg-transparent border border-white/10 rounded-2xl px-5 py-4">
+                            <p className="text-sm font-semibold text-foreground mb-1">Step 2 — Set auto-code prefix</p>
+                            <p className="text-xs text-muted-foreground mb-3">
+                                Blank productCode rows get a code like <span className="font-mono font-semibold text-[oklch(0.68_0.13_205)]">1{activePrefix}, 2{activePrefix}…</span>
                             </p>
                             <div className="flex items-center gap-3">
                                 <div className="relative w-44">
@@ -2050,27 +2050,27 @@ function BulkUploadModal({ onClose }) {
                                     <input type="text" value={prefix}
                                         onChange={e => setPrefix(e.target.value.toUpperCase().replace(/\s/g, "").slice(0, 6))}
                                         placeholder="DO" maxLength={6}
-                                        className="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-xl outline-none focus:border-orange-300 focus:ring-2 focus:ring-orange-100 bg-white text-gray-800 transition font-mono uppercase tracking-widest" />
+                                        className="w-full pl-9 pr-3 py-2 text-sm border border-white/10 rounded-xl outline-none focus:border-[oklch(0.68_0.13_205/30%)] focus:ring-2 focus:ring-orange-100 bg-white text-foreground transition font-mono uppercase tracking-widest" />
                                 </div>
-                                <span className="text-xs text-gray-400">Leave blank to default to <span className="font-mono font-semibold">DO</span></span>
+                                <span className="text-xs text-muted-foreground">Leave blank to default to <span className="font-mono font-semibold">DO</span></span>
                             </div>
                         </div>
 
                         <div>
-                            <p className="text-sm font-semibold text-gray-800 mb-2">Step 3 — Upload filled Excel file</p>
+                            <p className="text-sm font-semibold text-foreground mb-2">Step 3 — Upload filled Excel file</p>
                             <div ref={dropRef} onDrop={onDrop} onDragOver={e => e.preventDefault()}
                                 onClick={() => document.getElementById("bulk-file-input").click()}
-                                className="border-2 border-dashed border-orange-200 hover:border-orange-400 rounded-2xl p-10 flex flex-col items-center justify-center gap-3 cursor-pointer transition bg-gray-50 hover:bg-orange-50">
-                                <div className="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center">
-                                    <FiUpload size={20} className="text-orange-500" />
+                                className="border-2 border-dashed border-[oklch(0.68_0.13_205/25%)] hover:border-[oklch(0.68_0.13_205/25%)] rounded-2xl p-10 flex flex-col items-center justify-center gap-3 cursor-pointer transition bg-transparent hover:bg-[oklch(0.68_0.13_205/8%)]">
+                                <div className="w-12 h-12 rounded-2xl bg-[oklch(0.68_0.13_205/12%)] flex items-center justify-center">
+                                    <FiUpload size={20} className="text-[oklch(0.68_0.13_205)]" />
                                 </div>
                                 {parsing ? (
                                     <div className="flex flex-col items-center gap-2">
-                                        <div className="w-5 h-5 border-2 border-orange-300 border-t-transparent rounded-full animate-spin" />
-                                        <span className="text-sm text-gray-500">Parsing file...</span>
+                                        <div className="w-5 h-5 border-2 border-[oklch(0.68_0.13_205/30%)] border-t-transparent rounded-full animate-spin" />
+                                        <span className="text-sm text-muted-foreground">Parsing file...</span>
                                     </div>
                                 ) : (
-                                    <p className="text-sm font-semibold text-gray-700">{file ? file.name : "Drop your Excel file here or click to browse"}</p>
+                                    <p className="text-sm font-semibold text-foreground">{file ? file.name : "Drop your Excel file here or click to browse"}</p>
                                 )}
                                 <input id="bulk-file-input" type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={e => handleFile(e.target.files[0])} />
                             </div>
@@ -2105,7 +2105,7 @@ function BulkUploadModal({ onClose }) {
                                     <span className="text-xs font-semibold text-red-700">{validationErrors.length} error{validationErrors.length > 1 ? "s" : ""}</span>
                                 </div>
                             )}
-                            <button onClick={resetToUpload} className="ml-auto flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-700 transition">
+                            <button onClick={resetToUpload} className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition">
                                 <FiX size={12} /> Change file
                             </button>
                         </div>
@@ -2117,34 +2117,34 @@ function BulkUploadModal({ onClose }) {
                             </div>
                         )}
 
-                        <div className="overflow-x-auto rounded-xl border border-gray-100">
+                        <div className="overflow-x-auto rounded-xl border border-white/10">
                             <table className="w-full text-xs border-collapse">
                                 <thead>
                                     <tr>{["#", "Code", "Name", "Category", "Brand", "Price", "MRP", "Qty", "GST%", "Color", "Type"].map(h => (
-                                        <th key={h} className="px-3 py-2.5 bg-gray-100 text-gray-600 font-semibold text-center whitespace-nowrap uppercase tracking-wider border-b border-gray-200">{h}</th>
+                                        <th key={h} className="px-3 py-2.5 bg-transparent text-muted-foreground font-semibold text-center whitespace-nowrap uppercase tracking-wider border-b border-white/10">{h}</th>
                                     ))}</tr>
                                 </thead>
                                 <tbody>
                                     {rows.slice(0, 50).map((row, i) => (
-                                        <tr key={i} className={`border-b border-gray-50 ${i % 2 === 0 ? "bg-white" : "bg-gray-50/50"}`}>
-                                            <td className="px-3 py-2 text-center text-gray-400">{i + 1}</td>
+                                        <tr key={i} className={`border-b border-gray-50 ${i % 2 === 0 ? "bg-white" : "bg-transparent/50"}`}>
+                                            <td className="px-3 py-2 text-center text-muted-foreground">{i + 1}</td>
                                             <td className="px-3 py-2 font-mono font-semibold whitespace-nowrap">
-                                                {row.productCode ? <span className="text-gray-800">{row.productCode}</span> : <span className="text-blue-400 italic text-[10px]">auto-{activePrefix}</span>}
+                                                {row.productCode ? <span className="text-foreground">{row.productCode}</span> : <span className="text-blue-400 italic text-[10px]">auto-{activePrefix}</span>}
                                             </td>
-                                            <td className="px-3 py-2 text-gray-700 max-w-[160px] truncate">{row.productName}</td>
-                                            <td className="px-3 py-2 text-gray-600 whitespace-nowrap">{row.category}</td>
-                                            <td className="px-3 py-2 text-gray-600 whitespace-nowrap">{row.brand}</td>
-                                            <td className="px-3 py-2 text-center text-gray-700">₹{row.price}</td>
-                                            <td className="px-3 py-2 text-center text-gray-700">₹{row.mrp}</td>
-                                            <td className="px-3 py-2 text-center text-gray-700">{row.qty}</td>
-                                            <td className="px-3 py-2 text-center text-gray-500">{row.gst}%</td>
-                                            <td className="px-3 py-2 text-gray-500 whitespace-nowrap">{row.color || "—"}</td>
-                                            <td className="px-3 py-2 text-gray-500 whitespace-nowrap">{row.type || "—"}</td>
+                                            <td className="px-3 py-2 text-foreground max-w-[160px] truncate">{row.productName}</td>
+                                            <td className="px-3 py-2 text-muted-foreground whitespace-nowrap">{row.category}</td>
+                                            <td className="px-3 py-2 text-muted-foreground whitespace-nowrap">{row.brand}</td>
+                                            <td className="px-3 py-2 text-center text-foreground">₹{row.price}</td>
+                                            <td className="px-3 py-2 text-center text-foreground">₹{row.mrp}</td>
+                                            <td className="px-3 py-2 text-center text-foreground">{row.qty}</td>
+                                            <td className="px-3 py-2 text-center text-muted-foreground">{row.gst}%</td>
+                                            <td className="px-3 py-2 text-muted-foreground whitespace-nowrap">{row.color || "—"}</td>
+                                            <td className="px-3 py-2 text-muted-foreground whitespace-nowrap">{row.type || "—"}</td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
-                            {rows.length > 50 && <p className="text-center py-2 text-xs text-gray-400">Showing first 50 of {rows.length} rows</p>}
+                            {rows.length > 50 && <p className="text-center py-2 text-xs text-muted-foreground">Showing first 50 of {rows.length} rows</p>}
                         </div>
                     </div>
                 )}
@@ -2157,8 +2157,8 @@ function BulkUploadModal({ onClose }) {
                                     <FiCheckCircle size={32} className="text-emerald-500" />
                                 </div>
                                 <div className="text-center">
-                                    <p className="text-lg font-bold text-gray-800">Upload Successful!</p>
-                                    <p className="text-sm text-gray-500 mt-1"><span className="font-semibold text-emerald-600">{result.count}</span> products added.</p>
+                                    <p className="text-lg font-bold text-foreground">Upload Successful!</p>
+                                    <p className="text-sm text-muted-foreground mt-1"><span className="font-semibold text-emerald-600">{result.count}</span> products added.</p>
                                 </div>
                                 {result.generatedCodes?.length > 0 && (
                                     <div className="w-full max-w-lg bg-blue-50 border border-blue-100 rounded-xl px-5 py-4">
@@ -2179,19 +2179,19 @@ function BulkUploadModal({ onClose }) {
                                     <FiAlertCircle size={32} className="text-red-500" />
                                 </div>
                                 <div className="text-center max-w-md w-full">
-                                    <p className="text-lg font-bold text-gray-800">Upload Failed</p>
-                                    <p className="text-sm text-gray-500 mt-1">{result.message}</p>
+                                    <p className="text-lg font-bold text-foreground">Upload Failed</p>
+                                    <p className="text-sm text-muted-foreground mt-1">{result.message}</p>
                                     {result.existingCodes?.length > 0 && (
-                                        <div className="mt-3 bg-amber-50 border border-amber-100 rounded-xl px-4 py-3 text-left">
-                                            <p className="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1.5">Already exist in inventory</p>
+                                        <div className="mt-3 bg-[oklch(0.68_0.13_205/10%)] border border-[oklch(0.68_0.13_205/20%)] rounded-xl px-4 py-3 text-left">
+                                            <p className="text-xs font-bold text-[oklch(0.68_0.13_205)] uppercase tracking-wider mb-1.5">Already exist in inventory</p>
                                             <div className="flex flex-wrap gap-1.5">
-                                                {result.existingCodes.map(code => <span key={code} className="text-xs font-mono bg-amber-100 text-amber-800 px-2 py-0.5 rounded-lg">{code}</span>)}
+                                                {result.existingCodes.map(code => <span key={code} className="text-xs font-mono bg-[oklch(0.68_0.13_205/15%)] text-[oklch(0.68_0.13_205)] px-2 py-0.5 rounded-lg">{code}</span>)}
                                             </div>
                                         </div>
                                     )}
                                 </div>
                                 <button onClick={() => { setStep("preview"); setResult(null); }}
-                                    className="px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition">← Back to Preview</button>
+                                    className="px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition">← Back to Preview</button>
                             </>
                         )}
                     </div>
@@ -2200,12 +2200,12 @@ function BulkUploadModal({ onClose }) {
 
             <ModalFooter>
                 <button onClick={onClose}
-                    className="px-4 py-2 text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition">
+                    className="px-4 py-2 text-xs font-semibold text-muted-foreground bg-white border border-white/10 rounded-xl hover:bg-transparent transition">
                     {step === "result" && result?.success ? "Close" : "Cancel"}
                 </button>
                 {step === "preview" && validationErrors.length === 0 && (
                     <button onClick={handleSubmit} disabled={submitting}
-                        className="flex items-center gap-2 px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition shadow-sm disabled:opacity-60">
+                        className="flex items-center gap-2 px-5 py-2 bg-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.62_0.13_205)] text-white text-xs font-semibold rounded-xl transition shadow-sm disabled:opacity-60">
                         {submitting && <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                         {submitting ? "Uploading..." : `Upload ${rows.length} Products`}
                     </button>

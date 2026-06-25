@@ -85,19 +85,19 @@ const DraftsList = () => {
         <div className="p-6 max-w-7xl mx-auto">
             <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-black text-gray-800 flex items-center gap-3 uppercase tracking-tighter">
-                        <Icon icon="mdi:file-edit-outline" className="text-erp-accent" />
+                    <h1 className="text-3xl font-black text-foreground flex items-center gap-3 uppercase tracking-tighter">
+                        <Icon icon="mdi:file-edit-outline" className="text-[oklch(0.68_0.13_205)]" />
                         Saved Drafts
                     </h1>
-                    <p className="text-gray-500 font-medium">Manage and continue your pending registrations</p>
+                    <p className="text-muted-foreground font-medium">Manage and continue your pending registrations</p>
                 </div>
 
-                <div className="flex bg-gray-100 p-1 rounded-2xl w-fit">
+                <div className="flex bg-transparent p-1 rounded-2xl w-fit">
                     <button
                         onClick={() => setActiveTab('customers')}
                         className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'customers'
-                            ? 'bg-white text-erp-accent/80 shadow-sm'
-                            : 'text-gray-500 hover:text-gray-700'
+                            ? 'bg-white text-[oklch(0.68_0.13_205)]/80 shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground'
                             }`}
                     >
                         Customers
@@ -105,8 +105,8 @@ const DraftsList = () => {
                     <button
                         onClick={() => setActiveTab('employees')}
                         className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'employees'
-                            ? 'bg-white text-erp-accent/80 shadow-sm'
-                            : 'text-gray-500 hover:text-gray-700'
+                            ? 'bg-white text-[oklch(0.68_0.13_205)]/80 shadow-sm'
+                            : 'text-muted-foreground hover:text-foreground'
                             }`}
                     >
                         Staff
@@ -116,16 +116,16 @@ const DraftsList = () => {
 
             {loading ? (
                 <div className="flex flex-col items-center justify-center py-20 gap-4">
-                    <Icon icon="mdi:loading" className="text-5xl text-erp-accent animate-spin" />
-                    <span className="text-gray-400 font-bold uppercase tracking-widest text-xs animate-pulse">Loading Drafts...</span>
+                    <Icon icon="mdi:loading" className="text-5xl text-[oklch(0.68_0.13_205)] animate-spin" />
+                    <span className="text-muted-foreground font-bold uppercase tracking-widest text-xs animate-pulse">Loading Drafts...</span>
                 </div>
             ) : drafts.length === 0 ? (
-                <div className="bg-white rounded-[40px] p-20 border-2 border-dashed border-gray-100 flex flex-col items-center justify-center text-center gap-6 shadow-sm">
-                    <div className="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center">
+                <div >
+                    <div className="w-24 h-24 bg-transparent rounded-full flex items-center justify-center">
                         <Icon icon="mdi:file-search-outline" className="text-5xl text-gray-200" />
                     </div>
                     <div>
-                        <h3 className="text-xl font-bold text-gray-400 uppercase tracking-tight">No Drafts Found</h3>
+                        <h3 className="text-xl font-bold text-muted-foreground uppercase tracking-tight">No Drafts Found</h3>
                         <p className="text-gray-450 text-sm">You don't have any saved drafts in this category.</p>
                     </div>
                     <Button
@@ -141,28 +141,28 @@ const DraftsList = () => {
                     {drafts.map((draft) => (
                         <div
                             key={draft._id}
-                            className="bg-white/80 backdrop-blur-sm rounded-[32px] p-6 border border-gray-100 shadow-sm hover:shadow-xl transition-all group relative overflow-hidden"
+                            
                         >
                             <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
                                 <Icon
                                     icon={activeTab === 'customers' ? "mdi:store" : "mdi:account-badge-outline"}
-                                    className="text-6xl text-erp-accent"
+                                    className="text-6xl text-[oklch(0.68_0.13_205)]"
                                 />
                             </div>
 
                             <div className="relative z-10 flex flex-col h-full">
                                 <div className="mb-4">
-                                    <h3 className="text-lg font-black text-gray-800 truncate uppercase tracking-tight">
+                                    <h3 className="text-lg font-black text-foreground truncate uppercase tracking-tight">
                                         {activeTab === 'customers'
                                             ? (draft.shopName || draft.data?.shopName || 'Untitled Shop')
                                             : (draft.employeeName || draft.data?.employeeName || 'Untitled Staff')
                                         }
                                     </h3>
                                     <div className="flex items-center gap-2 mt-1">
-                                        <span className="bg-amber-100 text-amber-700 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
+                                        <span className="bg-[oklch(0.68_0.13_205/15%)] text-[oklch(0.68_0.13_205)] text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
                                             {activeTab === 'customers' ? (draft.data?.businessType?.name || draft.data?.businessType || draft.data?.CustomerType || 'Customer') : 'Staff'}
                                         </span>
-                                        <span className="text-gray-400 text-[10px] font-bold">
+                                        <span className="text-muted-foreground text-[10px] font-bold">
                                             Updated: {new Date(draft.updatedAt || draft.createdAt).toLocaleDateString()}
                                         </span>
                                     </div>
@@ -170,8 +170,8 @@ const DraftsList = () => {
 
                                 <div className="mt-auto flex items-center justify-between pt-6 border-t border-gray-50">
                                     <div className="flex flex-col">
-                                        <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider">Reference</span>
-                                        <span className="text-gray-600 font-mono text-xs">{draft._id.slice(-8).toUpperCase()}</span>
+                                        <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-wider">Reference</span>
+                                        <span className="text-muted-foreground font-mono text-xs">{draft._id.slice(-8).toUpperCase()}</span>
                                     </div>
                                     <div className="flex gap-2">
                                         <button
@@ -183,7 +183,7 @@ const DraftsList = () => {
                                         </button>
                                         <Button
                                             onClick={() => handleEditDraft(draft)}
-                                            className="rounded-2xl max-w-[120px] px-6 py-2 group-hover:bg-erp-accent group-hover:scale-105 transition-all"
+                                            className="rounded-2xl max-w-[120px] px-6 py-2 group-hover:bg-gradient-primary group-hover:scale-105 transition-all"
                                         >
                                             Continue
                                         </Button>

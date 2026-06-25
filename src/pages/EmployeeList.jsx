@@ -204,11 +204,11 @@ const EmployeeList = () => {
     return (
         <div className="flex flex-col gap-6 w-full max-w-[1400px] mx-auto p-4">
             {/* Filter Bar */}
-            <div className="bg-white p-4 md:p-8 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm border border-gray-100/80 flex flex-col gap-4 md:gap-6 ">
+            <div >
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-wrap items-end gap-3 md:gap-6">
                     {/* Search - Full width on mobile/tablet, flexible on desktop */}
                     <div className="flex flex-col gap-1.5 col-span-1 md:col-span-2 lg:min-w-[300px] lg:flex-1">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Search By Name, Username, Employee Code, Email & Phone</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Search By Name, Username, Employee Code, Email & Phone</span>
                         <FilterInput
                             placeholder="Start typing..."
                             value={searchTerm}
@@ -219,7 +219,7 @@ const EmployeeList = () => {
 
                     {/* Department */}
                     <div className="flex flex-col gap-1.5 w-full lg:w-auto lg:min-w-[160px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Department</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Department</span>
                         <FilterSelect
                             placeholder="All Departments"
                             value={filters.department}
@@ -232,7 +232,7 @@ const EmployeeList = () => {
 
                     {/* Employee Type */}
                     <div className="flex flex-col gap-1.5 w-full lg:w-auto lg:min-w-[160px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Employee Type</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Employee Type</span>
                         <FilterSelect
                             placeholder="All Types"
                             value={filters.EmployeeType}
@@ -244,7 +244,7 @@ const EmployeeList = () => {
 
                     {/* Quick Date */}
                     <div className="flex flex-col gap-1.5 w-full lg:w-auto lg:min-w-[160px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Quick Date</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Quick Date</span>
                         <FilterSelect
                             placeholder="Select Range"
                             value=""
@@ -262,7 +262,7 @@ const EmployeeList = () => {
 
                     {/* Access Start Period */}
                     <div className="flex flex-col gap-1.5 col-span-1 md:col-span-2 lg:min-w-[380px]">
-                        <span className="text-[10px] md:text-[11px] font-black text-gray-400 uppercase tracking-[0.15em] ml-2 md:ml-5">Access Start Period</span>
+                        <span className="text-[10px] md:text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] ml-2 md:ml-5">Access Start Period</span>
                         <div className="flex flex-col sm:flex-row items-center gap-3">
                             <DatePicker
                                 value={filters.fromDate ? dayjs(filters.fromDate) : null}
@@ -294,7 +294,7 @@ const EmployeeList = () => {
                 <div className="flex items-end self-end w-full md:w-auto mb-1">
                     <button
                         onClick={handleResetFilters}
-                        className="flex items-center justify-center gap-2 text-gray-400 hover:text-erp-accent/80 px-5 py-2.5 rounded-full hover:bg-erp-accent/10 transition-all duration-300 font-black text-[10px] uppercase tracking-widest group border border-transparent hover:border-erp-accent/20 shadow-sm hover:shadow-md w-full md:w-auto"
+                        className="flex items-center justify-center gap-2 text-muted-foreground hover:text-[oklch(0.68_0.13_205)]/80 px-5 py-2.5 rounded-full hover:bg-[oklch(0.68_0.13_205/12%)] transition-all duration-300 font-black text-[10px] uppercase tracking-widest group border border-transparent hover:border-[oklch(0.68_0.13_205/20%)] shadow-sm hover:shadow-md w-full md:w-auto"
                     >
                         <Icon icon="mdi:refresh" className="text-lg group-hover:rotate-180 transition-transform duration-700" />
                         Clear Filters
@@ -302,52 +302,52 @@ const EmployeeList = () => {
                 </div>
             </div>
 
-            <div className="w-full bg-white rounded-[2rem] shadow-xl overflow-hidden border border-gray-100 min-h-[500px]">
+            <div >
                 {loading ? (
                     <div className="flex justify-center items-center h-[500px]">
-                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-erp-accent"></div>
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[oklch(0.68_0.13_205)]"></div>
                     </div>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full border-collapse min-w-[1000px]">
                             <thead>
-                                <tr className="bg-erp-accent text-white">
-                                    <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Employee Code</th>
-                                    <th className="py-4 px-6 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Name</th>
-                                    <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Department</th>
-                                    <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Type</th>
-                                    <th className="py-4 px-6 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Phone</th>
-                                    <th className="py-4 px-4 font-semibold text-xs border-r border-erp-accent/80/20 last:border-r-0 text-center uppercase tracking-wider">Status</th>
+                                <tr className="bg-gradient-primary text-white">
+                                    <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Employee Code</th>
+                                    <th className="py-4 px-6 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Name</th>
+                                    <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Department</th>
+                                    <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Type</th>
+                                    <th className="py-4 px-6 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Phone</th>
+                                    <th className="py-4 px-4 font-semibold text-xs border-r border-[oklch(0.68_0.13_205/20%)]/20 last:border-r-0 text-center uppercase tracking-wider">Status</th>
                                     <th className="py-4 px-4 font-semibold text-xs text-center uppercase tracking-wider">Action</th>
                                 </tr>
                             </thead>
-                            <tbody className="text-gray-600">
+                            <tbody className="text-muted-foreground">
                                 {employees.map((emp) => (
                                     <React.Fragment key={emp._id}>
                                         <tr
-                                            className={`border-b border-gray-100 last:border-b-0 hover:bg-erp-accent/10/20 transition-all h-16 cursor-pointer ${expandedRows.has(emp._id) ? 'bg-erp-accent/10/10' : ''}`}
+                                            className={`border-b border-white/10 last:border-b-0 hover:bg-[oklch(0.68_0.13_205/12%)]/20 transition-all h-16 cursor-pointer ${expandedRows.has(emp._id) ? 'bg-[oklch(0.68_0.13_205/12%)]/10' : ''}`}
                                             onClick={() => toggleRow(emp._id)}
                                         >
                                             <td className="px-4 py-2 text-center border-r border-gray-50">
-                                                <span className="text-xs font-black text-erp-accent/80 font-mono tracking-tighter">
+                                                <span className="text-xs font-black text-[oklch(0.68_0.13_205)]/80 font-mono tracking-tighter">
                                                     {emp?.employeeCode || emp.serialNumber || '---'}
                                                 </span>
                                             </td>
                                             <td className="px-6 py-2 text-center border-r border-gray-50">
                                                 <div className="flex flex-col">
-                                                    <span className="text-sm font-black text-gray-800 tracking-tight">{emp?.employeeName || '---'}</span>
-                                                    <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{emp?.username || '---'}</span>
+                                                    <span className="text-sm font-black text-foreground tracking-tight">{emp?.employeeName || '---'}</span>
+                                                    <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">{emp?.username || '---'}</span>
                                                 </div>
                                             </td>
                                             <td className="px-4 py-2 text-center border-r border-gray-50">
-                                                <span className="px-2.5 py-1 bg-gray-100 text-gray-600 rounded-md text-[9px] font-black uppercase tracking-widest border border-gray-200">
+                                                <span className="px-2.5 py-1 bg-transparent text-muted-foreground rounded-md text-[9px] font-black uppercase tracking-widest border border-white/10">
                                                     {emp?.Department?.name || emp?.Department || '---'}
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-2 text-center border-r border-gray-50 uppercase text-[10px] font-black tracking-widest text-gray-500">
+                                            <td className="px-4 py-2 text-center border-r border-gray-50 uppercase text-[10px] font-black tracking-widest text-muted-foreground">
                                                 {emp.EmployeeType?.name || emp.EmployeeType || '---'}
                                             </td>
-                                            <td className="px-6 py-2 text-center border-r border-gray-50 text-xs font-semibold text-gray-600">
+                                            <td className="px-6 py-2 text-center border-r border-gray-50 text-xs font-semibold text-muted-foreground">
                                                 {emp.phone || '---'}
                                             </td>
                                             <td className="px-4 py-2 text-center border-r border-gray-50">
@@ -358,7 +358,7 @@ const EmployeeList = () => {
                                             <td className="px-4 py-2 text-center relative" onClick={(e) => e.stopPropagation()}>
                                                 <button
                                                     onClick={() => setActiveActionMenu(activeActionMenu === emp._id ? null : emp._id)}
-                                                    className={`p-2 rounded-xl transition-all ${activeActionMenu === emp._id ? 'bg-erp-accent text-white shadow-lg' : 'text-gray-400 hover:text-erp-accent hover:bg-erp-accent/10'}`}
+                                                    className={`p-2 rounded-xl transition-all ${activeActionMenu === emp._id ? 'bg-gradient-primary text-white shadow-lg' : 'text-muted-foreground hover:text-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.68_0.13_205/12%)]'}`}
                                                 >
                                                     <Icon icon="mdi:dots-vertical" className="w-6 h-6" />
                                                 </button>
@@ -369,15 +369,15 @@ const EmployeeList = () => {
                                                             className="fixed inset-0 z-[60]"
                                                             onClick={() => setActiveActionMenu(null)}
                                                         />
-                                                        <div className="absolute right-full top-1/2 -translate-y-1/2 mr-2 z-[70] bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden min-w-[140px] animate-in fade-in slide-in-from-right-4 duration-200">
+                                                        <div >
                                                             <button
                                                                 onClick={() => { toggleRow(emp._id); setActiveActionMenu(null); }}
-                                                                className="w-full flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-600 hover:bg-erp-accent/10 hover:text-erp-accent/80 transition-colors"
+                                                                className="w-full flex items-center gap-3 px-4 py-3 text-xs font-bold text-muted-foreground hover:bg-[oklch(0.68_0.13_205/12%)] hover:text-[oklch(0.68_0.13_205)]/80 transition-colors"
                                                             >
                                                                 <Icon icon="mdi:eye" className="text-lg" />
                                                                 View
                                                             </button>
-                                                            <button className="w-full flex items-center gap-3 px-4 py-3 text-xs font-bold text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-y border-gray-50">
+                                                            <button className="w-full flex items-center gap-3 px-4 py-3 text-xs font-bold text-muted-foreground hover:bg-blue-50 hover:text-blue-600 transition-colors border-y border-gray-50">
                                                                 <Icon icon="mdi:pencil" className="text-lg" />
                                                                 Edit
                                                             </button>
@@ -395,12 +395,12 @@ const EmployeeList = () => {
                                         </tr>
 
                                         {expandedRows.has(emp._id) && (
-                                            <tr className="bg-gray-50/50">
+                                            <tr className="bg-transparent/50">
                                                 <td colSpan="7" className="p-0 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-300">
-                                                    <div className="p-10 border-x-4 border-erp-accent/20 bg-gradient-to-br from-white to-erp-accent/10/30">
+                                                    <div className="p-10 border-x-4 border-[oklch(0.68_0.13_205/20%)] bg-gradient-to-br from-white to-erp-accent/10/30">
                                                         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
                                                             <div className="space-y-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-erp-accent/20 pb-2">Profile Info</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2">Profile Info</h4>
                                                                 <DetailItem label="Full Name" value={emp.employeeName} />
                                                                 <DetailItem label="Username (Copy)" onClick={() => copyToClipboard(emp.username)} value={emp.username} />
                                                                 <DetailItem label="Employee Type" value={emp.EmployeeType?.name || emp.EmployeeType} />
@@ -408,14 +408,14 @@ const EmployeeList = () => {
                                                             </div>
 
                                                             <div className="space-y-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-erp-accent/20 pb-2">Contact</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2">Contact</h4>
                                                                 <DetailItem label="Email ID" value={emp.email} />
                                                                 <DetailItem label="Phone Number" value={emp.phone} />
                                                                 <DetailItem label="Account Created" value={new Date(emp.createdAt).toLocaleDateString()} />
                                                             </div>
 
                                                             <div className="space-y-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-erp-accent/20 pb-2">Work & Dep.</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2">Work & Dep.</h4>
                                                                 <DetailItem label="Department" value={emp.Department?.name || emp.Department} />
                                                                 <DetailItem label="Sub Roles" value={emp.subRoles?.map(r => r.name).join(', ') || 'None'} />
                                                                 <DetailItem label="Lab Access" value={emp.lab?.name || 'All'} />
@@ -423,26 +423,26 @@ const EmployeeList = () => {
                                                             </div>
 
                                                             <div className="space-y-6 md:col-span-1">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-erp-accent/20 pb-2">Address</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2">Address</h4>
                                                                 <DetailItem label="Registered Address" value={emp.address} />
                                                                 <DetailItem label="Country" value={emp.country} />
                                                                 <DetailItem label="Pincode" value={emp.pincode} />
                                                             </div>
 
                                                             <div className="md:col-span-4 mt-6">
-                                                                <h4 className="text-[11px] font-black text-erp-accent/80 uppercase tracking-widest border-b border-erp-accent/20 pb-2 mb-6">Staff Documents</h4>
+                                                                <h4 className="text-[11px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-widest border-b border-[oklch(0.68_0.13_205/20%)] pb-2 mb-6">Staff Documents</h4>
                                                                 <div className="flex flex-wrap gap-8">
-                                                                    <a href={emp.aadharCard} target="_blank" rel="noreferrer" className={`flex items-center gap-3 p-4 bg-white border border-erp-accent/20 rounded-2xl hover:shadow-md transition-shadow ${!emp.aadharCard && 'opacity-30 grayscale pointer-events-none'}`}>
-                                                                        <div className="w-10 h-10 rounded-full bg-erp-accent/10 flex items-center justify-center text-erp-accent">
+                                                                    <a href={emp.aadharCard} target="_blank" rel="noreferrer" className={`flex items-center gap-3 p-4 bg-white border border-[oklch(0.68_0.13_205/20%)] rounded-2xl hover:shadow-md transition-shadow ${!emp.aadharCard && 'opacity-30 grayscale pointer-events-none'}`}>
+                                                                        <div className="w-10 h-10 rounded-full bg-[oklch(0.68_0.13_205/12%)] flex items-center justify-center text-[oklch(0.68_0.13_205)]">
                                                                             <Icon icon="mdi:card-account-details-outline" className="text-xl" />
                                                                         </div>
-                                                                        <span className="text-xs font-black text-gray-500 uppercase tracking-widest">Aadhar Card</span>
+                                                                        <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Aadhar Card</span>
                                                                     </a>
-                                                                    <a href={emp.panCard} target="_blank" rel="noreferrer" className={`flex items-center gap-3 p-4 bg-white border border-erp-accent/20 rounded-2xl hover:shadow-md transition-shadow ${!emp.panCard && 'opacity-30 grayscale pointer-events-none'}`}>
-                                                                        <div className="w-10 h-10 rounded-full bg-erp-accent/10 flex items-center justify-center text-erp-accent">
+                                                                    <a href={emp.panCard} target="_blank" rel="noreferrer" className={`flex items-center gap-3 p-4 bg-white border border-[oklch(0.68_0.13_205/20%)] rounded-2xl hover:shadow-md transition-shadow ${!emp.panCard && 'opacity-30 grayscale pointer-events-none'}`}>
+                                                                        <div className="w-10 h-10 rounded-full bg-[oklch(0.68_0.13_205/12%)] flex items-center justify-center text-[oklch(0.68_0.13_205)]">
                                                                             <Icon icon="mdi:card-text-outline" className="text-xl" />
                                                                         </div>
-                                                                        <span className="text-xs font-black text-gray-500 uppercase tracking-widest">PAN Card</span>
+                                                                        <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">PAN Card</span>
                                                                     </a>
                                                                 </div>
                                                             </div>
@@ -454,7 +454,7 @@ const EmployeeList = () => {
                                     </React.Fragment>
                                 ))}
                                 {Array(emptyRowsCount).fill(0).map((_, i) => (
-                                    <tr key={`empty-${i}`} className="border-b border-gray-100 last:border-b-0 h-14">
+                                    <tr key={`empty-${i}`} className="border-b border-white/10 last:border-b-0 h-14">
                                         <td className="border-r border-gray-50 last:border-r-0"></td>
                                         <td className="border-r border-gray-50 last:border-r-0"></td>
                                         <td className="border-r border-gray-50 last:border-r-0"></td>
@@ -470,11 +470,11 @@ const EmployeeList = () => {
                 )}
 
                 {!loading && pagination.totalPages > 1 && (
-                    <div className="flex justify-center items-center gap-4 py-4 border-t border-gray-100">
+                    <div className="flex justify-center items-center gap-4 py-4 border-t border-white/10">
                         <button
                             disabled={pagination.currentPage === 1}
                             onClick={() => fetchEmployees(pagination.currentPage - 1)}
-                            className="p-2 rounded-full border border-gray-200 disabled:opacity-30 hover:bg-erp-accent/10 transition-colors"
+                            className="p-2 rounded-full border border-white/10 disabled:opacity-30 hover:bg-[oklch(0.68_0.13_205/12%)] transition-colors"
                         >
                             <Icon icon="mdi:chevron-left" className="text-xl" />
                         </button>
@@ -482,7 +482,7 @@ const EmployeeList = () => {
                         <button
                             disabled={!pagination.hasNext}
                             onClick={() => fetchEmployees(pagination.currentPage + 1)}
-                            className="p-2 rounded-full border border-gray-200 disabled:opacity-30 hover:bg-erp-accent/10 transition-colors"
+                            className="p-2 rounded-full border border-white/10 disabled:opacity-30 hover:bg-[oklch(0.68_0.13_205/12%)] transition-colors"
                         >
                             <Icon icon="mdi:chevron-right" className="text-xl" />
                         </button>
@@ -492,7 +492,7 @@ const EmployeeList = () => {
 
             {viewLoading && (
                 <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/10 backdrop-blur-[2px]">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-erp-accent"></div>
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[oklch(0.68_0.13_205)]"></div>
                 </div>
             )}
 
@@ -515,43 +515,43 @@ export default EmployeeList;
 const DetailItem = ({ label, value, status, onClick }) => (
     <div className={`space-y-1 ${onClick ? 'cursor-pointer group/item flex items-center gap-2' : ''}`} onClick={onClick}>
         <div className="flex flex-col flex-1">
-            <p className="text-[10px] uppercase tracking-wider text-gray-400 font-bold">{label}</p>
-            <p className={`text-sm font-semibold ${status ? (value === 'Active' ? 'text-green-600' : 'text-red-500') : 'text-gray-700'} ${onClick ? 'group-hover/item:text-erp-accent/80 transition-colors' : ''}`}>
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">{label}</p>
+            <p className={`text-sm font-semibold ${status ? (value === 'Active' ? 'text-green-600' : 'text-red-500') : 'text-foreground'} ${onClick ? 'group-hover/item:text-[oklch(0.68_0.13_205)]/80 transition-colors' : ''}`}>
                 {value || '---'}
             </p>
         </div>
-        {onClick && <Icon icon="mdi:content-copy" className="text-erp-accent/50 opacity-0 group-hover/item:opacity-100 transition-opacity" />}
+        {onClick && <Icon icon="mdi:content-copy" className="text-[oklch(0.68_0.13_205)]/50 opacity-0 group-hover/item:opacity-100 transition-opacity" />}
     </div>
 );
 
 const FilterSelect = ({ placeholder, value, onChange, options = [], icon }) => (
-    <div className="relative flex items-center bg-gray-50/80 rounded-full border border-gray-100 px-5 py-2.5 focus-within:border-erp-accent/50 focus-within:bg-white focus-within:shadow-md transition-all duration-300 w-full group shadow-inner">
-        {icon && <Icon icon={icon} className="text-gray-400 text-lg mr-3 group-focus-within:text-erp-accent transition-colors" />}
+    <div >
+        {icon && <Icon icon={icon} className="text-muted-foreground text-lg mr-3 group-focus-within:text-[oklch(0.68_0.13_205)] transition-colors" />}
         <select
             value={value}
             onChange={onChange}
-            className="text-xs text-gray-600 outline-none w-full bg-transparent appearance-none cursor-pointer pr-6 font-bold"
+            className="text-xs text-muted-foreground outline-none w-full bg-transparent appearance-none cursor-pointer pr-6 font-bold"
         >
             <option value="">{placeholder}</option>
             {options.map(opt => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
             ))}
         </select>
-        <div className="absolute right-5 pointer-events-none text-gray-300 group-hover:text-erp-accent transition-colors">
+        <div className="absolute right-5 pointer-events-none text-gray-300 group-hover:text-[oklch(0.68_0.13_205)] transition-colors">
             <Icon icon="mdi:chevron-down" className="text-base" />
         </div>
     </div>
 );
 
 const FilterInput = ({ placeholder, value, onChange, icon }) => (
-    <div className="relative flex items-center bg-gray-50/80 rounded-full border border-gray-100 px-5 py-2.5 focus-within:border-erp-accent/50 focus-within:bg-white focus-within:shadow-md transition-all duration-300 w-full group shadow-inner">
-        {icon && <Icon icon={icon} className="text-gray-400 text-lg mr-3 group-focus-within:text-erp-accent transition-colors" />}
+    <div >
+        {icon && <Icon icon={icon} className="text-muted-foreground text-lg mr-3 group-focus-within:text-[oklch(0.68_0.13_205)] transition-colors" />}
         <input
             type="text"
             placeholder={placeholder}
             value={value}
             onChange={onChange}
-            className="text-xs text-gray-600 outline-none w-full bg-transparent font-bold placeholder:text-gray-300 placeholder:font-medium"
+            className="text-xs text-muted-foreground outline-none w-full bg-transparent font-bold placeholder:text-gray-300 placeholder:font-medium"
         />
     </div>
 );

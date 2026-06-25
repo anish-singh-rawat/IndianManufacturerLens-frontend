@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Icon } from '@iconify/react';
+import { CheckCircle, ChevronRight } from 'lucide-react';
 import logo from '../assets/logo.png';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { PATHS } from '../routes/paths';
@@ -8,13 +8,9 @@ const Welcome = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const [message] = useState(() => {
-        if (location.state?.from === 'register') {
-            return 'User Registered Successfully!';
-        } else if (location.state?.from === 'customer-register') {
-            return 'Registration Complete!';
-        } else if (location.state?.from === 'login') {
-            return 'Login Successful!';
-        }
+        if (location.state?.from === 'register') return 'User Registered Successfully!';
+        if (location.state?.from === 'customer-register') return 'Registration Complete!';
+        if (location.state?.from === 'login') return 'Login Successful!';
         return 'Welcome Back!';
     });
 
@@ -27,61 +23,61 @@ const Welcome = () => {
                     : PATHS.ROOT;
             navigate(redirectPath);
         }, 5000);
-
         return () => clearTimeout(timer);
     }, [navigate, location]);
 
     return (
-        <div className="min-h-screen  flex items-center justify-center p-4">
-            <div className="bg-[#ffffffad] rounded-[32px] shadow-xl p-16 max-w-3xl w-full text-center flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden">
+        <div className="min-h-screen flex items-center justify-center p-4" style={{ background: 'var(--background)' }}>
+            <div className="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+                <div className="absolute top-1/4 right-1/4 h-[400px] w-[400px] rounded-full blur-[150px]"
+                    style={{ background: 'color-mix(in oklab, var(--primary-glow) 15%, transparent)' }} />
+                <div className="absolute bottom-1/4 left-1/4 h-[300px] w-[300px] rounded-full blur-[120px]"
+                    style={{ background: 'color-mix(in oklab, var(--primary) 10%, transparent)' }} />
+            </div>
+            <div className="pointer-events-none fixed inset-0 grid-bg opacity-30 -z-10" />
 
-                {/* Background decorative circles could go here */}
+            <div className="glass-strong rounded-3xl shadow-elegant p-14 max-w-2xl w-full text-center flex flex-col items-center justify-center min-h-[380px] relative overflow-hidden">
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-primary rounded-t-3xl" />
 
-                <div className=" relative z-10">
-                    <div className="flex items-center gap-2 justify-center mb-6">
-                        <img src={logo} alt="Digi-Optics" className="h-18 object-contain" />
-                    </div>
+                <div className="flex items-center gap-3 justify-center mb-6">
+                    <img src={logo} alt="Digi-Optics" className="h-10 object-contain brightness-0 invert opacity-90" />
                 </div>
 
-                <h1 className="text-2xl md:text-3xl text-gray-500 font-semibold relative z-10 mb-4">
-                    {message}
-                </h1>
+                <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-glow"
+                    style={{ background: 'color-mix(in oklab, var(--primary) 20%, transparent)', border: '1px solid color-mix(in oklab, var(--primary-glow) 40%, transparent)' }}>
+                    <CheckCircle className="w-8 h-8" style={{ color: 'var(--primary-glow)' }} />
+                </div>
 
-                <h2 className="text-xl md:text-2xl text-gray-500 font-medium relative z-10">
-                    Wishing You A <span className="text-erp-accent font-semibold">Productive</span> Day!
+                <h1 className="text-2xl md:text-3xl font-display font-bold mb-3" style={{ color: 'var(--foreground)' }}>{message}</h1>
+                <h2 className="text-lg md:text-xl font-medium" style={{ color: 'var(--muted-foreground)' }}>
+                    Wishing you a <span style={{ color: 'var(--primary-glow)', fontWeight: 600 }}>Productive</span> Day!
                 </h2>
 
                 {location.state?.from === 'customer-register' ? (
-                    <div className="mt-10 flex flex-col sm:flex-row gap-4 relative z-10">
-                        <button
-                            onClick={() => navigate(PATHS.CUSTOMER.LIST)}
-                            className="px-8 py-3 rounded-full bg-erp-accent text-white font-semibold hover:bg-erp-accent/80 transition-colors shadow-md"
-                        >
-                            View Entire Customer List
+                    <div className="mt-10 flex flex-col sm:flex-row gap-3">
+                        <button onClick={() => navigate(PATHS.CUSTOMER.LIST)}
+                            className="px-7 py-3 rounded-xl font-semibold text-sm shadow-glow transition-all hover:opacity-90"
+                            style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%)', color: 'var(--primary-foreground)' }}>
+                            View Customer List
                         </button>
-                        <button
-                            onClick={() => navigate(PATHS.ROOT)}
-                            className="px-8 py-3 rounded-full border-2 border-erp-accent text-erp-accent font-semibold hover:bg-amber-50 transition-colors"
-                        >
-                            Go Back To Home Page
+                        <button onClick={() => navigate(PATHS.ROOT)}
+                            className="px-7 py-3 rounded-xl font-semibold text-sm transition-all hover:opacity-80"
+                            style={{ border: '1px solid color-mix(in oklab, var(--primary-glow) 40%, transparent)', color: 'var(--primary-glow)' }}>
+                            Go to Home
                         </button>
                     </div>
                 ) : (
                     <button
-                        onClick={() => {
-                            const redirectPath = location.state?.from === 'register' ? PATHS.STAFF.LIST : PATHS.ROOT;
-                            navigate(redirectPath);
-                        }}
-                        className="mt-12 text-gray-400 hover:text-erp-accent transition-colors text-sm font-medium flex items-center gap-1 relative z-10"
+                        onClick={() => navigate(location.state?.from === 'register' ? PATHS.STAFF.LIST : PATHS.ROOT)}
+                        className="mt-10 inline-flex items-center gap-1 text-sm font-medium transition-colors hover:opacity-70"
+                        style={{ color: 'var(--muted-foreground)' }}
                     >
-                        Skip <Icon icon="mdi:chevron-double-right" />
+                        Skip <ChevronRight className="w-4 h-4" />
                     </button>
                 )}
-
             </div>
         </div>
     );
 };
-
 
 export default Welcome;

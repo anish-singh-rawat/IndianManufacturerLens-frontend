@@ -735,14 +735,14 @@ const OrderWizard = () => {
             })}
 
             <div className="flex flex-wrap col-span-full items-center justify-center gap-4 py-2">
-                <p className="text-sm font-black text-erp-accent uppercase tracking-widest bg-orange-50/50 px-4 py-2 rounded-xl border border-orange-100/50 inline-block">
-                    Customer Balance: <span className="text-gray-900 ml-2">₹ {selectedCustomer?.customerBalance || '0.00'}</span>
+                <p className="text-sm font-black text-[oklch(0.68_0.13_205)] uppercase tracking-widest bg-[oklch(0.68_0.13_205/12%)]/50 px-4 py-2 rounded-xl border border-[oklch(0.68_0.13_205/25%)]/50 inline-block">
+                    Customer Balance: <span className="text-foreground ml-2">₹ {selectedCustomer?.customerBalance || '0.00'}</span>
                 </p>
-                <p className="text-sm font-black text-erp-accent uppercase tracking-widest bg-orange-50/50 px-4 py-2 rounded-xl border border-orange-100/50 inline-block">
-                    Customer Credit Limit: <span className="text-gray-900 ml-2">₹ {selectedCustomer?.creditLimit || '0.00'}</span>
+                <p className="text-sm font-black text-[oklch(0.68_0.13_205)] uppercase tracking-widest bg-[oklch(0.68_0.13_205/12%)]/50 px-4 py-2 rounded-xl border border-[oklch(0.68_0.13_205/25%)]/50 inline-block">
+                    Customer Credit Limit: <span className="text-foreground ml-2">₹ {selectedCustomer?.creditLimit || '0.00'}</span>
                 </p>
-                <p className="text-sm font-black text-erp-accent uppercase tracking-widest bg-orange-50/50 px-4 py-2 rounded-xl border border-orange-100/50 inline-block">
-                    Customer Credit Used: <span className="text-gray-900 ml-2">₹ {selectedCustomer?.creditUsed || '0.00'}</span>
+                <p className="text-sm font-black text-[oklch(0.68_0.13_205)] uppercase tracking-widest bg-[oklch(0.68_0.13_205/12%)]/50 px-4 py-2 rounded-xl border border-[oklch(0.68_0.13_205/25%)]/50 inline-block">
+                    Customer Credit Used: <span className="text-foreground ml-2">₹ {selectedCustomer?.creditUsed || '0.00'}</span>
                 </p>
             </div>
 
@@ -797,10 +797,10 @@ const OrderWizard = () => {
             {/* Power Tables Row */}
             <div className="flex flex-col lg:flex-row gap-8">
                 {/* Main Power Table */}
-                <div className="flex-1 bg-gray-50/50 border border-gray-200/50 rounded-2xl overflow-hidden shadow-sm">
-                    <div className="grid grid-cols-6 bg-gray-100/80 border-b border-gray-200">
+                <div className="flex-1 bg-transparent/50 border border-white/10/50 rounded-2xl overflow-hidden shadow-sm">
+                    <div className="grid grid-cols-6 bg-transparent/80 border-b border-white/10">
                         {['SIDE', 'SPH', 'CYLD', 'AXIS', 'ADD', 'DIAMETER'].map(h => (
-                            <div key={h} className="py-2.5 text-[10px] font-black uppercase text-gray-400 tracking-wider text-center border-r border-gray-200 last:border-r-0 ">{h}</div>
+                            <div key={h} className="py-2.5 text-[10px] font-black uppercase text-muted-foreground tracking-wider text-center border-r border-white/10 last:border-r-0 ">{h}</div>
                         ))}
                     </div>
                     {['R', 'L'].map((side, sIdx) => {
@@ -809,9 +809,9 @@ const OrderWizard = () => {
                         const eyeResolve = resolutionResult?.resolved?.resolved?.find(r => r.side === side);
 
                         return (
-                            <div key={side} className={`grid grid-cols-6 border-b border-gray-100 last:border-b-0 items-center ${side === 'L' ? 'bg-orange-50/20' : ''} ${isDisabled ? 'opacity-30' : ''}`}>
+                            <div key={side} className={`grid grid-cols-6 border-b border-white/10 last:border-b-0 items-center ${side === 'L' ? 'bg-[oklch(0.68_0.13_205/12%)]/20' : ''} ${isDisabled ? 'opacity-30' : ''}`}>
                                 <div
-                                    className={`py-4 flex flex-col items-center justify-center border-r border-gray-100 gap-1 overflow-hidden transition-all duration-300 ${formik.values.powerMode === 'single' ? 'cursor-pointer hover:bg-orange-50/50' : ''}`}
+                                    className={`py-4 flex flex-col items-center justify-center border-r border-white/10 gap-1 overflow-hidden transition-all duration-300 ${formik.values.powerMode === 'single' ? 'cursor-pointer hover:bg-[oklch(0.68_0.13_205/12%)]/50' : ''}`}
                                     onClick={() => {
                                         if (formik.values.powerMode === 'single') {
                                             formik.setFieldValue('selectedSide', side);
@@ -821,15 +821,15 @@ const OrderWizard = () => {
                                     <div className="flex items-center gap-2">
                                         {formik.values.powerMode === 'single' && (
                                             <div className={`w-4 h-4 rounded-sm border transition-all flex items-center justify-center ${formik.values.selectedSide === side
-                                                ? 'bg-erp-accent border-erp-accent shadow-sm'
-                                                : 'bg-white border-gray-200'
+                                                ? 'bg-gradient-primary border-[oklch(0.68_0.13_205)] shadow-sm'
+                                                : 'bg-white border-white/10'
                                                 }`}>
                                                 {formik.values.selectedSide === side && <Icon icon="mdi:check" className="text-white text-[10px]" />}
                                             </div>
                                         )}
                                         <span className={`font-black  text-sm ${formik.values.powerMode === 'single' && formik.values.selectedSide === side
-                                            ? 'text-erp-accent'
-                                            : 'text-gray-500'
+                                            ? 'text-[oklch(0.68_0.13_205)]'
+                                            : 'text-muted-foreground'
                                             }`}>{side}</span>
                                     </div>
                                     {eyeResolve && (
@@ -838,20 +838,20 @@ const OrderWizard = () => {
                                                 {eyeResolve.blankCode}
                                             </span>
                                             {eyeResolve.baseCurve && (
-                                                <span className="text-[7px] text-erp-accent/80 font-black  tracking-tighter mb-0.5">
+                                                <span className="text-[7px] text-[oklch(0.68_0.13_205)]/80 font-black  tracking-tighter mb-0.5">
                                                     Base: {eyeResolve.baseCurve}
                                                 </span>
                                             )}
-                                            <span className="text-[7px] text-orange-600 font-extrabold uppercase tracking-tighter truncate max-w-[50px]">
+                                            <span className="text-[7px] text-[oklch(0.68_0.13_205)] font-extrabold uppercase tracking-tighter truncate max-w-[50px]">
                                                 {eyeResolve.supplier}
                                             </span>
                                         </div>
                                     )}
                                     {resolvingBase && (
                                         <div className="animate-pulse flex gap-0.5 mt-1">
-                                            <div className="w-1 h-1 bg-amber-400 rounded-full"></div>
-                                            <div className="w-1 h-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
-                                            <div className="w-1 h-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.4s]"></div>
+                                            <div className="w-1 h-1 bg-[oklch(0.68_0.13_205/12%)] rounded-full"></div>
+                                            <div className="w-1 h-1 bg-[oklch(0.68_0.13_205/12%)] rounded-full animate-bounce [animation-delay:0.2s]"></div>
+                                            <div className="w-1 h-1 bg-[oklch(0.68_0.13_205/12%)] rounded-full animate-bounce [animation-delay:0.4s]"></div>
                                         </div>
                                     )}
                                 </div>
@@ -863,7 +863,7 @@ const OrderWizard = () => {
                                             value={formik.values.powerTable[side][field]}
                                             onChange={formik.handleChange}
                                             disabled={isDisabled}
-                                            className="w-full h-10 border border-gray-200 rounded-lg bg-white text-center font-bold text-gray-700 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-erp-accent/10 transition-all disabled:cursor-not-allowed"
+                                            className="w-full h-10 border border-white/10 rounded-lg bg-white text-center font-bold text-foreground focus:outline-none focus:border-[oklch(0.68_0.13_205/20%)] focus:ring-2 focus:ring-[oklch(0.68_0.13_205/20%)] transition-all disabled:cursor-not-allowed"
                                             placeholder="0.00"
                                         />
                                     </div>
@@ -875,18 +875,18 @@ const OrderWizard = () => {
 
                 {/* Prism Table */}
                 {formik.values.hasPrism === 'yes' && (
-                    <div className="w-full lg:w-72 bg-gray-50/50 border border-gray-200/50 rounded-2xl overflow-hidden shadow-sm animate-in slide-in-from-right-4 duration-300">
-                        <div className="grid grid-cols-3 bg-gray-100/80 border-b border-gray-200">
+                    <div className="w-full lg:w-72 bg-transparent/50 border border-white/10/50 rounded-2xl overflow-hidden shadow-sm animate-in slide-in-from-right-4 duration-300">
+                        <div className="grid grid-cols-3 bg-transparent/80 border-b border-white/10">
                             {['SIDE', 'PRISM', 'BASE SEL.'].map(h => (
-                                <div key={h} className="py-2.5 text-[10px] font-black uppercase text-gray-400 tracking-wider text-center border-r border-gray-200 last:border-r-0 ">{h}</div>
+                                <div key={h} className="py-2.5 text-[10px] font-black uppercase text-muted-foreground tracking-wider text-center border-r border-white/10 last:border-r-0 ">{h}</div>
                             ))}
                         </div>
                         {['R', 'L'].map((side) => {
                             const isDisabled = formik.values.powerMode === 'single' && formik.values.selectedSide !== side;
                             return (
-                                <div key={side} className={`grid grid-cols-3 border-b border-gray-100 last:border-b-0 items-center ${isDisabled ? 'opacity-30' : ''}`}>
+                                <div key={side} className={`grid grid-cols-3 border-b border-white/10 last:border-b-0 items-center ${isDisabled ? 'opacity-30' : ''}`}>
                                     <div
-                                        className={`py-4 flex flex-col items-center justify-center border-r border-gray-100 gap-1 overflow-hidden transition-all duration-300 ${formik.values.powerMode === 'single' ? 'cursor-pointer hover:bg-orange-50/50' : ''}`}
+                                        className={`py-4 flex flex-col items-center justify-center border-r border-white/10 gap-1 overflow-hidden transition-all duration-300 ${formik.values.powerMode === 'single' ? 'cursor-pointer hover:bg-[oklch(0.68_0.13_205/12%)]/50' : ''}`}
                                         onClick={() => {
                                             if (formik.values.powerMode === 'single') {
                                                 formik.setFieldValue('selectedSide', side);
@@ -896,15 +896,15 @@ const OrderWizard = () => {
                                         <div className="flex items-center gap-2">
                                             {formik.values.powerMode === 'single' && (
                                                 <div className={`w-4 h-4 rounded-sm border transition-all flex items-center justify-center ${formik.values.selectedSide === side
-                                                    ? 'bg-erp-accent border-erp-accent shadow-sm'
-                                                    : 'bg-white border-gray-200'
+                                                    ? 'bg-gradient-primary border-[oklch(0.68_0.13_205)] shadow-sm'
+                                                    : 'bg-white border-white/10'
                                                     }`}>
                                                     {formik.values.selectedSide === side && <Icon icon="mdi:check" className="text-white text-[10px]" />}
                                                 </div>
                                             )}
                                             <span className={`font-black  text-sm ${formik.values.powerMode === 'single' && formik.values.selectedSide === side
-                                                ? 'text-erp-accent'
-                                                : 'text-gray-500'
+                                                ? 'text-[oklch(0.68_0.13_205)]'
+                                                : 'text-muted-foreground'
                                                 }`}>{side}</span>
                                         </div>
                                     </div>
@@ -915,7 +915,7 @@ const OrderWizard = () => {
                                             value={formik.values.prismTable[side].prism}
                                             onChange={formik.handleChange}
                                             disabled={isDisabled}
-                                            className="w-full h-10 border border-gray-200 rounded-lg bg-white text-center font-bold text-gray-700 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-erp-accent/10 transition-all disabled:cursor-not-allowed"
+                                            className="w-full h-10 border border-white/10 rounded-lg bg-white text-center font-bold text-foreground focus:outline-none focus:border-[oklch(0.68_0.13_205/20%)] focus:ring-2 focus:ring-[oklch(0.68_0.13_205/20%)] transition-all disabled:cursor-not-allowed"
                                             placeholder="0.00"
                                         />
                                     </div>
@@ -926,7 +926,7 @@ const OrderWizard = () => {
                                             value={formik.values.prismTable[side].base}
                                             onChange={formik.handleChange}
                                             disabled={isDisabled}
-                                            className="w-full h-10 border border-gray-200 rounded-lg bg-white text-center font-bold text-gray-700 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-erp-accent/10 transition-all disabled:cursor-not-allowed"
+                                            className="w-full h-10 border border-white/10 rounded-lg bg-white text-center font-bold text-foreground focus:outline-none focus:border-[oklch(0.68_0.13_205/20%)] focus:ring-2 focus:ring-[oklch(0.68_0.13_205/20%)] transition-all disabled:cursor-not-allowed"
                                             placeholder="Base"
                                         />
                                     </div>
@@ -1009,26 +1009,26 @@ const OrderWizard = () => {
                 })}
                 {formik.values.productName && (
                     <div className="mt-2 flex items-center gap-2">
-                        <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest"> Price:</span>
-                        <span className="text-sm font-black text-erp-accent/80">
+                        <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest"> Price:</span>
+                        <span className="text-sm font-black text-[oklch(0.68_0.13_205)]/80">
                             ₹{productNames.find(p => p.value === formik.values.productName)?.price || '0.00'}
                         </span>
                     </div>
                 )}
-                {/* <div className="col-span-full mt-4 p-6 bg-gray-50 rounded-2xl border border-gray-200 shadow-inner">
+                {/* <div className="col-span-full mt-4 p-6 bg-transparent rounded-2xl border border-white/10 shadow-inner">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div className="space-y-1">
-                            <h5 className="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center gap-2">
-                                <Icon icon="mdi:truck-delivery" className="text-orange-500" />
+                            <h5 className="text-sm font-black text-foreground uppercase tracking-widest flex items-center gap-2">
+                                <Icon icon="mdi:truck-delivery" className="text-[oklch(0.68_0.13_205)]" />
                                 Identify Suppliers & Base Type
                             </h5>
-                            <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider italic">Demo Tool: Check which supplier and base curve will be used for this selection.</p>
+                            <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider italic">Demo Tool: Check which supplier and base curve will be used for this selection.</p>
                         </div>
                         <button
                             type="button"
                             onClick={handleResolveBase}
                             disabled={resolvingBase}
-                            className="bg-erp-accent text-white px-8 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-black transition-all flex items-center gap-2 shadow-lg shadow-orange-500/10 active:scale-95 disabled:opacity-50"
+                            className="bg-gradient-primary text-white px-8 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-black transition-all flex items-center gap-2 shadow-lg shadow-orange-500/10 active:scale-95 disabled:opacity-50"
                         >
                             {resolvingBase ? <Icon icon="mdi:loading" className="animate-spin text-lg" /> : <Icon icon="mdi:account-search" className="text-lg" />}
                             Know Suppliers
@@ -1039,26 +1039,26 @@ const OrderWizard = () => {
                         <div className="mt-8 space-y-6 animate-in fade-in slide-in-from-top-6 duration-700">
                             {Array.isArray(resolutionResult.resolved?.resolved) && (
                                 <div className="space-y-3">
-                                    <h6 className="text-[10px] font-black uppercase text-gray-400 tracking-widest pl-2">Product Resolution:</h6>
+                                    <h6 className="text-[10px] font-black uppercase text-muted-foreground tracking-widest pl-2">Product Resolution:</h6>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         {resolutionResult.resolved.resolved.map((item, idx) => (
-                                            <div key={idx} className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+                                            <div key={idx} className="bg-white p-4 rounded-xl border border-white/10 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center font-black text-white italic shadow-sm">
+                                                    <div className="w-8 h-8 rounded-lg bg-[oklch(0.68_0.13_205/12%)] flex items-center justify-center font-black text-white italic shadow-sm">
                                                         {item.side}
                                                     </div>
                                                     <div>
-                                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Blank Code</p>
-                                                        <p className="text-xs font-black text-gray-800">{item.blankCode}</p>
+                                                        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Blank Code</p>
+                                                        <p className="text-xs font-black text-foreground">{item.blankCode}</p>
                                                     </div>
                                                 </div>
                                                 <div className="text-center">
-                                                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Base Curve</p>
-                                                    <p className="text-xs font-black text-erp-accent/80 ">BC {item.baseCurve}</p>
+                                                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Base Curve</p>
+                                                    <p className="text-xs font-black text-[oklch(0.68_0.13_205)]/80 ">BC {item.baseCurve}</p>
                                                 </div>
                                                 <div className="text-right">
-                                                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Supplier</p>
-                                                    <p className="text-xs font-black text-gray-900 flex items-center gap-1 justify-end">
+                                                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Supplier</p>
+                                                    <p className="text-xs font-black text-foreground flex items-center gap-1 justify-end">
                                                         <Icon icon="mdi:check-decagram" className="text-green-500 text-[10px]" />
                                                         {item.supplier}
                                                     </p>
@@ -1071,18 +1071,18 @@ const OrderWizard = () => {
 
                             {Array.isArray(resolutionResult.resolved?.suppliers) && (
                                 <div className="space-y-3">
-                                    <h6 className="text-[10px] font-black uppercase text-gray-400 tracking-widest pl-2">Supplier Priorities:</h6>
-                                    <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-                                        <div className="grid grid-cols-3 bg-gray-50 border-b border-gray-100 py-2 px-4">
-                                            <div className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Supplier Name</div>
-                                            <div className="text-[9px] font-black text-gray-400 uppercase tracking-widest text-center">Priority</div>
-                                            <div className="text-[9px] font-black text-gray-400 uppercase tracking-widest text-right">Status</div>
+                                    <h6 className="text-[10px] font-black uppercase text-muted-foreground tracking-widest pl-2">Supplier Priorities:</h6>
+                                    <div className="bg-white rounded-xl border border-white/10 shadow-sm overflow-hidden">
+                                        <div className="grid grid-cols-3 bg-transparent border-b border-white/10 py-2 px-4">
+                                            <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Supplier Name</div>
+                                            <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest text-center">Priority</div>
+                                            <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest text-right">Status</div>
                                         </div>
                                         {resolutionResult.resolved.suppliers.map((sup, sidx) => (
-                                            <div key={sidx} className="grid grid-cols-3 py-2.5 px-4 border-b border-gray-50 last:border-0 hover:bg-orange-50/10 transition-colors items-center">
-                                                <div className="text-xs font-bold text-gray-700">{sup.name}</div>
+                                            <div key={sidx} className="grid grid-cols-3 py-2.5 px-4 border-b border-gray-50 last:border-0 hover:bg-[oklch(0.68_0.13_205/12%)]/10 transition-colors items-center">
+                                                <div className="text-xs font-bold text-foreground">{sup.name}</div>
                                                 <div className="text-center">
-                                                    <span className="px-2 py-0.5 bg-gray-100 rounded-full text-[9px] font-black text-gray-500">
+                                                    <span className="px-2 py-0.5 bg-transparent rounded-full text-[9px] font-black text-muted-foreground">
                                                         Rank {sup.priority}
                                                     </span>
                                                 </div>
@@ -1114,18 +1114,18 @@ const OrderWizard = () => {
 
             {/* Centration Table */}
             <div className="space-y-4">
-                <h4 className="text-xs font-black uppercase tracking-widest text-erp-accent ">Centration Data:</h4>
-                <div className="bg-gray-50/50 border border-gray-200/50 rounded-2xl overflow-hidden shadow-sm max-w-4xl">
-                    <div className="grid grid-cols-4 bg-gray-100/80 border-b border-gray-200">
+                <h4 className="text-xs font-black uppercase tracking-widest text-[oklch(0.68_0.13_205)] ">Centration Data:</h4>
+                <div className="bg-transparent/50 border border-white/10/50 rounded-2xl overflow-hidden shadow-sm max-w-4xl">
+                    <div className="grid grid-cols-4 bg-transparent/80 border-b border-white/10">
                         {['SIDE', 'PD', 'CORRIDOR', 'FITTING HEIGHT'].map(h => (
-                            <div key={h} className="py-2.5 text-[10px] font-black uppercase text-gray-400 tracking-wider text-center border-r border-gray-200 last:border-r-0 ">{h}</div>
+                            <div key={h} className="py-2.5 text-[10px] font-black uppercase text-muted-foreground tracking-wider text-center border-r border-white/10 last:border-r-0 ">{h}</div>
                         ))}
                     </div>
                     {['R', 'L'].map((side) => {
                         const isDisabled = formik.values.powerMode === 'single' && formik.values.selectedSide !== side;
                         return (
-                            <div key={side} className={`grid grid-cols-4 border-b border-gray-100 last:border-b-0 items-center ${isDisabled ? 'opacity-30' : ''}`}>
-                                <div className="py-4 font-black text-gray-500 text-center border-r border-gray-100 ">{side}</div>
+                            <div key={side} className={`grid grid-cols-4 border-b border-white/10 last:border-b-0 items-center ${isDisabled ? 'opacity-30' : ''}`}>
+                                <div className="py-4 font-black text-muted-foreground text-center border-r border-white/10 ">{side}</div>
                                 {['pd', 'corridor', 'fittingHeight'].map(field => (
                                     <div key={field} className="p-1.5">
                                         <input
@@ -1134,7 +1134,7 @@ const OrderWizard = () => {
                                             value={formik.values.centrationData[side][field]}
                                             onChange={formik.handleChange}
                                             disabled={isDisabled}
-                                            className="w-full h-10 border border-gray-200 rounded-lg bg-white text-center font-bold text-gray-700 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-erp-accent/10 transition-all disabled:cursor-not-allowed"
+                                            className="w-full h-10 border border-white/10 rounded-lg bg-white text-center font-bold text-foreground focus:outline-none focus:border-[oklch(0.68_0.13_205/20%)] focus:ring-2 focus:ring-[oklch(0.68_0.13_205/20%)] transition-all disabled:cursor-not-allowed"
                                             placeholder="---"
                                         />
                                     </div>
@@ -1151,7 +1151,7 @@ const OrderWizard = () => {
         <div className="p-10 space-y-12 bg-white rounded-b-2xl border-t border-gray-50">
             {/* Fitting Selection */}
             <div className="space-y-6">
-                <h4 className="text-xs font-black uppercase tracking-widest text-erp-accent ">Advanced Fitting Data</h4>
+                <h4 className="text-xs font-black uppercase tracking-widest text-[oklch(0.68_0.13_205)] ">Advanced Fitting Data</h4>
                 <CustomToggle
                     label="Has Flat Fitting"
                     value={formik.values.hasFlatFitting}
@@ -1162,9 +1162,9 @@ const OrderWizard = () => {
 
                 {/* Conditional Frame Specifications */}
                 {formik.values.hasFlatFitting === 'yes' && (
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-x-12 gap-y-8 p-10  border border-orange-100 rounded-3xl">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-x-12 gap-y-8 p-10  border border-[oklch(0.68_0.13_205/25%)] rounded-3xl">
                         <div className="col-span-full">
-                            <h3 className="text-[10px] font-black text-erp-accent/80 uppercase tracking-[0.2em] mb-2 flex items-center gap-2">
+                            <h3 className="text-[10px] font-black text-[oklch(0.68_0.13_205)]/80 uppercase tracking-[0.2em] mb-2 flex items-center gap-2">
                                 {/* <Icon icon="mdi:frame-outline" className="text-lg" /> */}
                                 Frame Specifications
                             </h3>
@@ -1182,9 +1182,9 @@ const OrderWizard = () => {
                 )}
 
                 {/* Technical Centration Specs */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-8 p-10 bg-gray-50/50 border border-gray-100 rounded-3xl">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-8 p-10 bg-transparent/50 border border-white/10 rounded-3xl">
                     <div className="col-span-full">
-                        <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2 flex items-center gap-2">
+                        <h3 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-2 flex items-center gap-2">
                             {/* <Icon icon="mdi:ruler-square" className="text-lg" /> */}
                             Technical Centration & Angles
                         </h3>
@@ -1199,7 +1199,7 @@ const OrderWizard = () => {
 
             {/* Miscellaneous Data */}
             <div className="space-y-6">
-                <h4 className="text-xs font-black uppercase tracking-widest text-erp-accent ">Shipping & Others</h4>
+                <h4 className="text-xs font-black uppercase tracking-widest text-[oklch(0.68_0.13_205)] ">Shipping & Others</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-8">
                     {wrapInput(Input, { label: "Direct Customer", name: "directCustomer", placeholder: "Direct Customer" })}
                     {wrapInput(Input, { label: "Shipping Charges", name: "shippingCharges", placeholder: "Shipping Charges" })}
@@ -1210,24 +1210,24 @@ const OrderWizard = () => {
     );
 
     return (
-        <div className="min-h-screen p-6 bg-gray-50/50">
+        <div className="min-h-screen p-6 bg-transparent/50">
 
 
             <div className="max-w-6xl mx-auto">
                 <div className="flex items-center justify-between mb-8">
                     <div className="space-y-1">
-                        <h1 className="text-3xl font-black text-gray-900 uppercase tracking-tight">
+                        <h1 className="text-3xl font-black text-foreground uppercase tracking-tight">
                             {isViewMode ? 'Order Details' : isEditMode ? 'Edit Order' : 'Create New Order'}
                         </h1>
-                        <p className="text-xs font-black text-gray-400 uppercase tracking-widest flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-erp-accent"></span>
+                        <p className="text-xs font-black text-muted-foreground uppercase tracking-widest flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-gradient-primary"></span>
                             {isViewMode ? 'Viewing recorded order data' : isEditMode ? 'Modifying existing draft' : 'Configure and submit order to lab'}
                         </p>
                     </div>
                     {isReadOnly && (
                         <button
                             onClick={() => navigate(PATHS.CUSTOMER_CARE.ALL_ORDERS)}
-                            className="flex items-center gap-2 px-6 py-3 bg-white border border-gray-200 text-gray-600 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-gray-50 transition-all active:scale-95 shadow-sm"
+                            className="flex items-center gap-2 px-6 py-3 bg-white border border-white/10 text-muted-foreground rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-transparent transition-all active:scale-95 shadow-sm"
                         >
                             <Icon icon="mdi:arrow-left" className="text-lg" />
                             Back to List
@@ -1236,9 +1236,9 @@ const OrderWizard = () => {
                 </div>
 
                 {fetchingOrder ? (
-                    <div className="bg-white rounded-[2.5rem] border border-gray-100 shadow-xl p-20 flex flex-col items-center justify-center gap-6">
-                        <div className="w-16 h-16 border-4 border-erp-accent/20 border-t-erp-accent rounded-full animate-spin"></div>
-                        <p className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] animate-pulse">Safely Fetching Order Details...</p>
+                    <div className="bg-white rounded-[2.5rem] border border-white/10 shadow-xl p-20 flex flex-col items-center justify-center gap-6">
+                        <div className="w-16 h-16 border-4 border-[oklch(0.68_0.13_205/20%)] border-t-[oklch(0.68_0.13_205)] rounded-full animate-spin"></div>
+                        <p className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em] animate-pulse">Safely Fetching Order Details...</p>
                     </div>
                 ) : (
                     <FormikProvider value={formik}>
@@ -1251,8 +1251,8 @@ const OrderWizard = () => {
                                     <div
                                         key={idx}
                                         className={`bg-white rounded-2xl border transition-all duration-300 ${isActive
-                                            ? 'shadow-md border-erp-accent/20'
-                                            : 'shadow-sm border-gray-100'
+                                            ? 'shadow-md border-[oklch(0.68_0.13_205/20%)]'
+                                            : 'shadow-sm border-white/10'
                                             }`}
                                     >
                                         {/* Accordion Header */}
@@ -1269,25 +1269,25 @@ const OrderWizard = () => {
                                         >
                                             <div className="flex items-center gap-4">
                                                 <div className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 ${isActive
-                                                    ? 'bg-erp-accent text-white'
+                                                    ? 'bg-gradient-primary text-white'
                                                     : isCompleted
                                                         ? 'bg-green-500 text-white'
-                                                        : 'bg-gray-100 text-gray-400 group-hover:bg-orange-50'
+                                                        : 'bg-transparent text-muted-foreground group-hover:bg-[oklch(0.68_0.13_205/12%)]'
                                                     }`}>
                                                     {isCompleted ? <Icon icon="mdi:check" className="text-xl" /> : <span className="font-black  text-lg">{idx + 1}</span>}
                                                 </div>
                                                 <div className="text-left">
-                                                    <h3 className={`font-black uppercase tracking-widest text-sm transition-colors ${isActive ? 'text-erp-accent' : 'text-gray-700'
+                                                    <h3 className={`font-black uppercase tracking-widest text-sm transition-colors ${isActive ? 'text-[oklch(0.68_0.13_205)]' : 'text-foreground'
                                                         }`}>
                                                         {label}
                                                     </h3>
-                                                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+                                                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
                                                         {isActive ? 'Currently Editing' : isCompleted ? 'Entry Complete' : 'Pending Details'}
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${isActive ? 'bg-orange-50 rotate-180' : 'bg-gray-50'}`}>
-                                                <Icon icon="mdi:chevron-down" className={`text-xl ${isActive ? 'text-erp-accent' : 'text-gray-400'}`} />
+                                            <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${isActive ? 'bg-[oklch(0.68_0.13_205/12%)] rotate-180' : 'bg-transparent'}`}>
+                                                <Icon icon="mdi:chevron-down" className={`text-xl ${isActive ? 'text-[oklch(0.68_0.13_205)]' : 'text-muted-foreground'}`} />
                                             </div>
                                         </button>
 
@@ -1307,7 +1307,7 @@ const OrderWizard = () => {
                                                                 <button
                                                                     type="button"
                                                                     onClick={handleBack}
-                                                                    className="flex items-center px-6 py-3 bg-gray-100 text-gray-600 text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-200 transition-all"
+                                                                    className="flex items-center px-6 py-3 bg-transparent text-muted-foreground text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-200 transition-all"
                                                                 >
                                                                     <Icon icon="mdi:chevron-left" className="mr-2 text-lg" />
                                                                     Back
@@ -1316,9 +1316,9 @@ const OrderWizard = () => {
                                                             <button
                                                                 type="button"
                                                                 onClick={handleSaveDraft}
-                                                                className="flex items-center px-6 py-3 bg-white border border-gray-200 text-gray-600 text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-50 transition-all shadow-sm"
+                                                                className="flex items-center px-6 py-3 bg-white border border-white/10 text-muted-foreground text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-transparent transition-all shadow-sm"
                                                             >
-                                                                <Icon icon="mdi:content-save-outline" className="mr-2 text-lg text-gray-400" />
+                                                                <Icon icon="mdi:content-save-outline" className="mr-2 text-lg text-muted-foreground" />
                                                                 {isEditMode ? 'Update Draft' : 'Save Draft'}
                                                             </button>
                                                         </div>
@@ -1326,7 +1326,7 @@ const OrderWizard = () => {
                                                         <button
                                                             type="button"
                                                             onClick={handleNext}
-                                                            className="flex items-center px-8 py-3 bg-erp-accent text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-black transition-all active:scale-95"
+                                                            className="flex items-center px-8 py-3 bg-gradient-primary text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-black transition-all active:scale-95"
                                                         >
                                                             <span>
                                                                 {idx === steps.length - 1 ? (isEditMode ? 'Submit & Process' : 'Place Order') : 'Next Step'}
@@ -1346,7 +1346,7 @@ const OrderWizard = () => {
                                 <div className="flex justify-center gap-6 pt-10">
                                     <button
                                         type="submit"
-                                        className="flex items-center px-10 py-4 bg-erp-accent text-white text-sm font-black uppercase tracking-widest rounded-2xl hover:bg-black transition-all active:scale-95 disabled:opacity-50"
+                                        className="flex items-center px-10 py-4 bg-gradient-primary text-white text-sm font-black uppercase tracking-widest rounded-2xl hover:bg-black transition-all active:scale-95 disabled:opacity-50"
                                         disabled={formik.isSubmitting}
                                     >
                                         <Icon icon="mdi:check-circle" className="mr-2 text-xl" />
@@ -1355,9 +1355,9 @@ const OrderWizard = () => {
                                     <button
                                         type="button"
                                         onClick={handleSaveDraft}
-                                        className="flex items-center px-10 py-4 bg-white border-2 border-gray-200 text-gray-600 text-sm font-black uppercase tracking-widest rounded-2xl hover:bg-gray-50 hover:border-gray-300 transition-all active:scale-95"
+                                        className="flex items-center px-10 py-4 bg-white border-2 border-white/10 text-muted-foreground text-sm font-black uppercase tracking-widest rounded-2xl hover:bg-transparent hover:border-gray-300 transition-all active:scale-95"
                                     >
-                                        <Icon icon="mdi:content-save-outline" className="mr-2 text-xl text-gray-400" />
+                                        <Icon icon="mdi:content-save-outline" className="mr-2 text-xl text-muted-foreground" />
                                         {isEditMode ? 'Update Draft' : 'Save As Draft'}
                                     </button>
                                 </div>

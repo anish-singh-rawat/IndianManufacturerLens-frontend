@@ -16,7 +16,7 @@ export const Overview = ({ formik, configs = {}, isSalesUser }) => {
 
     return (
         <div className="space-y-6 md:space-y-8 max-h-[500px] md:max-h-[600px] overflow-y-auto pr-2 md:pr-4 custom-scrollbar">
-            <h2 className="text-xl md:text-2xl font-black text-erp-accent mb-4 md:mb-8 flex items-center gap-3">
+            <h2 className="text-xl md:text-2xl font-black text-[oklch(0.68_0.13_205)] mb-4 md:mb-8 flex items-center gap-3">
                 <Icon icon="mdi:file-find-outline" /> Review Application
             </h2>
 
@@ -33,7 +33,7 @@ export const Overview = ({ formik, configs = {}, isSalesUser }) => {
                 </div>
 
                 <div className="col-span-full border-t border-gray-50 pt-4 md:pt-6 mt-2">
-                    <h4 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.2em] mb-4">Identity Documents</h4>
+                    <h4 className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Identity Documents</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
                         {(values.gstType?.toLowerCase() !== 'un-registered' && values.gstType?.toLowerCase() !== 'unregistered') ? (
                             <DocPreview label="GST Document" src={values.gstCertificateImg} />

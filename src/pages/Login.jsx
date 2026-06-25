@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import Card from '../components/ui/Card';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
-import { Icon } from '@iconify/react';
+import { Eye, EyeOff } from 'lucide-react';
 import logo from '../assets/logo.png';
 import loginImage from '../assets/login-image.png';
 import loginMascot from '../assets/login-mascot.gif';
@@ -21,22 +20,16 @@ const Login = () => {
     const navigate = useNavigate();
 
     const validationSchema = Yup.object({
-        loginId: Yup.string()
-            .required('Email or Username is required'),
-        password: Yup.string()
-            .required('Password is required'),
+        loginId: Yup.string().required('Email or Username is required'),
+        password: Yup.string().required('Password is required'),
     });
 
     const formik = useFormik({
-        initialValues: {
-            loginId: '',
-            password: '',
-        },
-        validationSchema: validationSchema,
+        initialValues: { loginId: '', password: '' },
+        validationSchema,
         onSubmit: async (values) => {
             try {
                 const response = await loginUser({ loginId: values.loginId, password: values.password });
-                console.log('response', response)
                 if (response.success) {
                     dispatch(setCredentials({
                         user: response.data.user,
@@ -55,48 +48,57 @@ const Login = () => {
     });
 
     const getGreeting = () => {
-        const hour = new Date().getHours();
-        if (hour < 12) return 'Good Morning!';
-        if (hour < 17) return 'Good Afternoon!';
+        const h = new Date().getHours();
+        if (h < 12) return 'Good Morning!';
+        if (h < 17) return 'Good Afternoon!';
         return 'Good Evening!';
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4">
-            {/* Main Container Card */}
-            <div className=" rounded-3xl shadow-2xl overflow-hidden max-w-4xl w-full flex flex-col md:flex-row min-h-[500px]">
+        <div className="min-h-screen flex items-center justify-center p-4" style={{ background: 'var(--background)' }}>
+            {/* Backdrop orbs */}
+            <div className="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+                <div className="absolute -top-40 right-[-10%] h-[500px] w-[500px] rounded-full blur-[160px]"
+                    style={{ background: 'color-mix(in oklab, var(--primary-glow) 12%, transparent)' }} />
+                <div className="absolute bottom-[-15%] left-[-5%] h-[400px] w-[400px] rounded-full blur-[140px]"
+                    style={{ background: 'color-mix(in oklab, var(--primary) 10%, transparent)' }} />
+            </div>
+            <div className="pointer-events-none fixed inset-0 grid-bg opacity-30 -z-10" />
 
-                {/* Left Side - Image */}
-                <div className="w-full md:w-1/2 relative ">
-                    {/* Speech Bubble */}
+            <div className="glass-strong rounded-3xl shadow-elegant overflow-hidden max-w-4xl w-full flex flex-col md:flex-row min-h-[520px]">
+                {/* Left visual */}
+                <div className="w-full md:w-1/2 relative overflow-hidden">
+                    {/* Speech bubble */}
                     <div className="absolute top-[5%] left-[5%] z-20 hidden md:block animate-bounce-slow">
-                        <div className="relative bg-white border-3 border-black rounded-[2rem] p-6 shadow-[10px_10px_0px_0px_rgba(0,0,0,0.1)] min-w-[280px]">
-                            <h2 className="text-xl font-black text-center text-slate-800">{getGreeting()}</h2>
-                            <p className="text-sm font-bold text-center text-slate-600 mt-2">Hope you have a wonderful day!</p>
-                            {/* Speech Bubble Arrow */}
-                            <div className="absolute -bottom-4 left-12 w-8 h-8 bg-white border-b-3 border-r-3 border-black rotate-[45deg]"></div>
+                        <div className="relative rounded-[2rem] p-5 min-w-[240px] shadow-elegant"
+                            style={{
+                                background: 'color-mix(in oklab, var(--card) 80%, transparent)',
+                                border: '1px solid var(--border)',
+                                backdropFilter: 'blur(12px)',
+                            }}>
+                            <h2 className="text-lg font-display font-bold text-center" style={{ color: 'var(--foreground)' }}>
+                                {getGreeting()}
+                            </h2>
+                            <p className="text-sm text-center mt-1" style={{ color: 'var(--muted-foreground)' }}>
+                                Hope you have a wonderful day!
+                            </p>
+                            <div className="absolute -bottom-3 left-10 w-6 h-6 rotate-45 rounded-sm"
+                                style={{ background: 'color-mix(in oklab, var(--card) 80%, transparent)', border: '1px solid var(--border)' }} />
                         </div>
                     </div>
 
-                    <img src={loginMascot} alt="" className="absolute bottom-[-5px] h-70 w-70 right-0 z-10" />
-                    <img
-                        src={loginImage}
-                        alt="Visual Lens"
-                        className="absolute inset-0   w-full h-full rounded-3xl object-cover opacity-80"
-                    />
-                    {/* <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div> */}
+                    <img src={loginMascot} alt="" className="absolute bottom-0 h-64 right-0 z-10" />
+                    <img src={loginImage} alt="Visual Lens" className="absolute inset-0 w-full h-full object-cover opacity-60" />
+                    <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, var(--background) 0%, transparent 60%)' }} />
                 </div>
 
-                {/* Right Side - Form */}
-                <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-[#ffffffad]">
-                    <div className="flex justify-center mb-10">
-                        {/* Logo */}
-                        <div className="flex items-center gap-2">
-                            <img src={logo} alt="Digi-Optics" className="h-10 object-contain" />
-                        </div>
+                {/* Right form */}
+                <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                    <div className="flex justify-center mb-8">
+                        <img src={logo} alt="Digi-Optics" className="h-10 object-contain brightness-0 invert opacity-90" />
                     </div>
 
-                    <form onSubmit={formik.handleSubmit} className="space-y-6">
+                    <form onSubmit={formik.handleSubmit} className="space-y-5">
                         <Input
                             label="Email or Employee Name"
                             name="loginId"
@@ -106,34 +108,32 @@ const Login = () => {
                             onBlur={formik.handleBlur}
                             error={formik.touched.loginId && formik.errors.loginId ? { message: formik.errors.loginId } : null}
                         />
-
                         <Input
                             label="Password"
                             name="password"
-                            type={showPassword ? "text" : "password"}
+                            type={showPassword ? 'text' : 'password'}
                             placeholder="Enter your Password"
                             value={formik.values.password}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
                             error={formik.touched.password && formik.errors.password ? { message: formik.errors.password } : null}
                             icon={
-                                <Icon
-                                    icon={showPassword ? "mdi:eye-off-outline" : "mdi:eye-outline"}
-                                    className="text-gray-500 w-5 h-5"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                />
+                                showPassword
+                                    ? <EyeOff className="w-5 h-5 cursor-pointer" style={{ color: 'var(--muted-foreground)' }} onClick={() => setShowPassword(false)} />
+                                    : <Eye className="w-5 h-5 cursor-pointer" style={{ color: 'var(--muted-foreground)' }} onClick={() => setShowPassword(true)} />
                             }
                         />
 
-                        <Button type="submit" className="mt-4 shadow-lg max-w-[200px] mx-auto shadow-amber-500/30">
-                            Login
-                        </Button>
-                        <br />
-                        <Link to="/forgot-password" className="text-amber-500 text-left hover:underline">Forgot Password</Link>
+                        <div className="pt-2">
+                            <Button type="submit" disabled={formik.isSubmitting} className="w-full">
+                                {formik.isSubmitting ? 'Signing in…' : 'Login'}
+                            </Button>
+                        </div>
 
-                        {/* <p className="text-center text-gray-500 mt-4">
-                            Don't have an account? <a href="/register" className="text-amber-500 hover:underline">Register</a>
-                        </p> */}
+                        <Link to="/forgot-password" className="block text-sm font-medium transition-colors hover:opacity-80"
+                            style={{ color: 'var(--primary-glow)' }}>
+                            Forgot Password?
+                        </Link>
                     </form>
                 </div>
             </div>

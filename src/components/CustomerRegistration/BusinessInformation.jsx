@@ -50,9 +50,9 @@ export const BusinessInformation = ({ formik, wrapInput, configs, isReadOnlyMode
                     name: 'creditDaysRefId',
                     options: (configs.creditDays || []).map(d => ({ value: d._id, label: d.days?.toString() || '' }))
                 })}
-                {wrapInput(Input, { label: 'Final Discount (%)', name: 'finalDiscount', placeholder: 'Auto-Calculated', type: 'number', disabled: true, className: 'bg-gray-100 text-gray-500' })}
+                {wrapInput(Input, { label: 'Final Discount (%)', name: 'finalDiscount', placeholder: 'Auto-Calculated', type: 'number', disabled: true, className: 'bg-transparent text-muted-foreground' })}
                 {wrapInput(Input, { label: 'Proposed Discount (%)', name: 'proposedDiscount', placeholder: 'Enter Proposed Discount', type: 'number' })}
-                {wrapInput(Input, { label: 'Credit Limit*', name: 'creditLimit', placeholder: 'Auto-Calculated', type: 'number', disabled: true, className: 'bg-gray-100 text-gray-500' })}
+                {wrapInput(Input, { label: 'Credit Limit*', name: 'creditLimit', placeholder: 'Auto-Calculated', type: 'number', disabled: true, className: 'bg-transparent text-muted-foreground' })}
                 {wrapInput(Select, {
                     label: 'Billing Mode*',
                     name: 'billingMode',
@@ -71,17 +71,17 @@ export const BusinessInformation = ({ formik, wrapInput, configs, isReadOnlyMode
                     ]
                 })}
             </div>
-            <div className="space-y-6 pt-6 border-t border-gray-100">
+            <div className="space-y-6 pt-6 border-t border-white/10">
                 <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-bold text-gray-800 uppercase tracking-tight flex items-center gap-2">
-                        <Icon icon="mdi:checkbook" className="text-erp-accent" /> 3 Blank Cheques
+                    <h3 className="text-lg font-bold text-foreground uppercase tracking-tight flex items-center gap-2">
+                        <Icon icon="mdi:checkbook" className="text-[oklch(0.68_0.13_205)]" /> 3 Blank Cheques
                     </h3>
-                    <span className="text-xs text-gray-500 font-medium">Please provide 3 blank cheques or state the reason.</span>
+                    <span className="text-xs text-muted-foreground font-medium">Please provide 3 blank cheques or state the reason.</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {formik.values.chequeDetails.map((cheque, index) => (
-                        <div key={index} className="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-4">
+                        <div key={index} className="p-4 bg-transparent rounded-xl border border-white/10 space-y-4">
                             {wrapInput(Input, {
                                 label: `Cheque ${index + 1} Number`,
                                 name: `chequeDetails[${index}].chequeNumber`,

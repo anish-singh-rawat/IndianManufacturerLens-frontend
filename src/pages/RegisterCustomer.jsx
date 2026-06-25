@@ -972,7 +972,7 @@ export default function RegisterCustomer() {
     const customerName = formik.values.shopName || 'this customer';
 
     return (
-        <div className="min-h-screen p-6 bg-gray-50/50">
+        <div className="min-h-screen p-6 bg-transparent/50">
             {/* Refined Minimal Header */}
 
             {/* Correction Header */}
@@ -993,15 +993,15 @@ export default function RegisterCustomer() {
 
             {/* Approval Mode Banner */}
             {isApprovalMode && (
-                <div className="max-w-6xl mx-auto mb-8 bg-erp-accent/5/50 border border-erp-accent/10 rounded-2xl p-6 flex items-start gap-6 animate-in slide-in-from-top-4 duration-500 shadow-sm">
-                    <div className="w-12 h-12 rounded-2xl bg-erp-accent text-white flex items-center justify-center shrink-0 shadow-lg shadow-erp-accent/20">
+                <div className="max-w-6xl mx-auto mb-8 bg-[oklch(0.68_0.13_205/8%)] border border-[oklch(0.68_0.13_205/20%)] rounded-2xl p-6 flex items-start gap-6 animate-in slide-in-from-top-4 duration-500 shadow-sm">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-primary text-white flex items-center justify-center shrink-0 shadow-lg shadow-erp-accent/20">
                         <Icon icon="mdi:shield-check" className="text-2xl" />
                     </div>
                     <div className="flex-1">
-                        <h4 className="text-erp-accent font-black uppercase tracking-widest text-xs mb-1">
+                        <h4 className="text-[oklch(0.68_0.13_205)] font-black uppercase tracking-widest text-xs mb-1">
                             {currentStage === 'salesHead' ? 'Sales Head Approval Mode' : 'Finance Approval Mode'}
                         </h4>
-                        <p className="text-erp-accent font-bold text-sm leading-relaxed">
+                        <p className="text-[oklch(0.68_0.13_205)] font-bold text-sm leading-relaxed">
                             {currentStage === 'salesHead'
                                 ? 'You are reviewing a customer registration as Sales Head. Please verify all details and Approve or Request Redirection.'
                                 : 'You are reviewing a customer registration submitted by Sales. Please verify all details, provide the mandatory Login Details, and click Approve to finalize.'}
@@ -1010,7 +1010,7 @@ export default function RegisterCustomer() {
                     {(isFinanceUser || isSalesHead) && (activeStep === 0 || activeStep === 1 || activeStep === steps.length - 1) && (
                         <Button
                             variant="outlined"
-                            className="bg-white border-erp-accent/20 text-erp-accent hover:bg-erp-accent/10 flex gap-2 align-center justify-center"
+                            className="bg-white border-[oklch(0.68_0.13_205/20%)] text-[oklch(0.68_0.13_205)] hover:bg-[oklch(0.68_0.13_205/12%)] flex gap-2 align-center justify-center"
                             onClick={() => {
                                 dispatch(toggleVerificationMode());
                                 // We don't necessarily need to open the modal immediately, 
@@ -1024,17 +1024,17 @@ export default function RegisterCustomer() {
             )}
 
             {isReadOnlyMode && (
-                <div className="max-w-6xl mx-auto mb-8 bg-gray-50 border border-gray-100 rounded-2xl p-6 flex items-start gap-6 animate-in slide-in-from-top-4 duration-500 shadow-sm">
+                <div className="max-w-6xl mx-auto mb-8 bg-transparent border border-white/10 rounded-2xl p-6 flex items-start gap-6 animate-in slide-in-from-top-4 duration-500 shadow-sm">
                     <div className="w-12 h-12 rounded-2xl bg-gray-400 text-white flex items-center justify-center shrink-0 shadow-lg shadow-gray-400/20">
                         <Icon icon="mdi:eye" className="text-2xl" />
                     </div>
                     <div className="flex-1">
-                        <h4 className="text-gray-800 font-black uppercase tracking-widest text-xs mb-1">View Only Mode</h4>
-                        <p className="text-gray-600 font-bold text-sm leading-relaxed">
-                            This registration is currently <span className="text-erp-accent">Pending {currentStage === 'salesHead' ? 'Sales Head' : 'Finance'} Approval</span>. You can review the submitted details, but modifications are restricted at this stage.
+                        <h4 className="text-foreground font-black uppercase tracking-widest text-xs mb-1">View Only Mode</h4>
+                        <p className="text-muted-foreground font-bold text-sm leading-relaxed">
+                            This registration is currently <span className="text-[oklch(0.68_0.13_205)]">Pending {currentStage === 'salesHead' ? 'Sales Head' : 'Finance'} Approval</span>. You can review the submitted details, but modifications are restricted at this stage.
                         </p>
                     </div>
-                    <div className="px-4 py-2 bg-erp-accent/5 text-erp-accent rounded-xl text-[10px] font-black uppercase tracking-widest border border-erp-accent/10">
+                    <div className="px-4 py-2 bg-[oklch(0.68_0.13_205/8%)] text-[oklch(0.68_0.13_205)] rounded-xl text-[10px] font-black uppercase tracking-widest border border-[oklch(0.68_0.13_205/20%)]">
                         READ ONLY
                     </div>
                 </div>
@@ -1044,12 +1044,12 @@ export default function RegisterCustomer() {
             <div className="max-w-6xl mx-auto">
                 <div className="space-y-6">
                     {!configsLoaded || loadingDraftData ? (
-                        <div className="flex flex-col items-center justify-center p-20 bg-white rounded-3xl border border-gray-100 shadow-sm animate-in fade-in zoom-in duration-500">
+                        <div className="flex flex-col items-center justify-center p-20 bg-white rounded-3xl border border-white/10 shadow-sm animate-in fade-in zoom-in duration-500">
                             <div className="relative">
-                                <div className="w-16 h-16 rounded-full border-4 border-erp-accent/10 border-t-erp-accent animate-spin" />
-                                <Icon icon="mdi:account-details" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl text-erp-accent" />
+                                <div className="w-16 h-16 rounded-full border-4 border-[oklch(0.68_0.13_205/20%)] border-t-[oklch(0.68_0.13_205)] animate-spin" />
+                                <Icon icon="mdi:account-details" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl text-[oklch(0.68_0.13_205)]" />
                             </div>
-                            <p className="mt-6 text-gray-400 font-black uppercase tracking-[0.2em] text-[10px] animate-pulse">Initializing Application...</p>
+                            <p className="mt-6 text-muted-foreground font-black uppercase tracking-[0.2em] text-[10px] animate-pulse">Initializing Application...</p>
                         </div>
                     ) : (
                         <FormikProvider value={formik}>
@@ -1065,8 +1065,8 @@ export default function RegisterCustomer() {
                                         className={`bg-white rounded-2xl border transition-all duration-300 ${hasError
                                             ? 'border-red-200 bg-red-50/10 shadow-lg ring-1 ring-red-100'
                                             : isActive
-                                                ? 'shadow-2xl ring-1 ring-erp-accent/10 border-erp-accent/20'
-                                                : 'shadow-sm border-gray-100'
+                                                ? 'shadow-2xl ring-1 ring-[oklch(0.68_0.13_205/20%)] border-[oklch(0.68_0.13_205/20%)]'
+                                                : 'shadow-sm border-white/10'
                                             }`}
                                     >
                                         {/* Accordion Header */}
@@ -1085,10 +1085,10 @@ export default function RegisterCustomer() {
                                                 <div className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300 ${hasError
                                                     ? 'bg-red-500 text-white shadow-lg scale-110'
                                                     : isActive
-                                                        ? 'bg-erp-accent text-white shadow-lg rotate-12 scale-110'
+                                                        ? 'bg-gradient-primary text-white shadow-lg rotate-12 scale-110'
                                                         : isCompleted
                                                             ? 'bg-green-500 text-white'
-                                                            : 'bg-gray-100 text-gray-400 group-hover:bg-orange-50'
+                                                            : 'bg-transparent text-muted-foreground group-hover:bg-[oklch(0.68_0.13_205/12%)]'
                                                     }`}>
                                                     {hasError ? <Icon icon="mdi:alert-circle" className="text-xl" /> : (isCompleted ? <Icon icon="mdi:check" className="text-xl" /> : <span className="font-black italic text-lg">{idx + 1}</span>)}
                                                 </div>
@@ -1096,18 +1096,18 @@ export default function RegisterCustomer() {
                                                     <h3 className={`font-black uppercase tracking-widest text-sm transition-colors ${hasError
                                                         ? 'text-red-600'
                                                         : isActive
-                                                            ? 'text-erp-accent'
-                                                            : 'text-gray-700'
+                                                            ? 'text-[oklch(0.68_0.13_205)]'
+                                                            : 'text-foreground'
                                                         }`}>
                                                         {label}
                                                     </h3>
-                                                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+                                                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
                                                         {hasError ? 'Attention Required' : (isActive ? 'Currently Editing' : isCompleted ? 'Verification Complete' : 'Pending Details')}
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${isActive ? (hasError ? 'bg-red-50 rotate-180' : 'bg-orange-50 rotate-180') : 'bg-gray-50'}`}>
-                                                <Icon icon="mdi:chevron-down" className={`text-xl ${isActive ? (hasError ? 'text-red-500' : 'text-erp-accent') : 'text-gray-400'}`} />
+                                            <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${isActive ? (hasError ? 'bg-red-50 rotate-180' : 'bg-[oklch(0.68_0.13_205/12%)] rotate-180') : 'bg-transparent'}`}>
+                                                <Icon icon="mdi:chevron-down" className={`text-xl ${isActive ? (hasError ? 'text-red-500' : 'text-[oklch(0.68_0.13_205)]') : 'text-muted-foreground'}`} />
                                             </div>
                                         </button>
 
@@ -1126,9 +1126,9 @@ export default function RegisterCustomer() {
                                                                     type="button"
                                                                     onClick={handleSaveDraft}
                                                                     disabled={savingDraft || loadingDraftData}
-                                                                    className="flex items-center px-6 py-3 bg-white border border-gray-200 text-gray-600 text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-all active:scale-95 disabled:opacity-50 shadow-sm"
+                                                                    className="flex items-center px-6 py-3 bg-white border border-white/10 text-muted-foreground text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-transparent hover:border-gray-300 transition-all active:scale-95 disabled:opacity-50 shadow-sm"
                                                                 >
-                                                                    <Icon icon={draftCustomerId ? "mdi:cloud-check" : "mdi:content-save"} className="mr-2 text-base text-gray-400" />
+                                                                    <Icon icon={draftCustomerId ? "mdi:cloud-check" : "mdi:content-save"} className="mr-2 text-base text-muted-foreground" />
                                                                     {draftCustomerId ? 'Update Draft' : 'Save Draft'}
                                                                 </button>
                                                             )}
@@ -1137,7 +1137,7 @@ export default function RegisterCustomer() {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => setStep(activeStep - 1)}
-                                                                    className="flex items-center px-6 py-3 bg-gray-100 text-gray-600 text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-200 transition-all active:scale-95 shadow-sm"
+                                                                    className="flex items-center px-6 py-3 bg-transparent text-muted-foreground text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-200 transition-all active:scale-95 shadow-sm"
                                                                 >
                                                                     <Icon icon="mdi:chevron-left" className="mr-1 text-base" />
                                                                     Back
@@ -1152,7 +1152,7 @@ export default function RegisterCustomer() {
                                                                         <button
                                                                             type="button"
                                                                             onClick={() => dispatch(toggleVerificationMode())}
-                                                                            className="flex-1 sm:flex-none flex items-center justify-center px-6 py-3 bg-erp-accent/5 border border-erp-accent/20 text-erp-accent text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-erp-accent/10 transition-all shadow-sm"
+                                                                            className="flex-1 sm:flex-none flex items-center justify-center px-6 py-3 bg-[oklch(0.68_0.13_205/8%)] border border-[oklch(0.68_0.13_205/20%)] text-[oklch(0.68_0.13_205)] text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-[oklch(0.68_0.13_205/12%)] transition-all shadow-sm"
                                                                         >
                                                                             Needs Correction
                                                                         </button>
@@ -1161,7 +1161,7 @@ export default function RegisterCustomer() {
                                                                             <button
                                                                                 type="button"
                                                                                 onClick={() => dispatch(toggleVerificationMode())}
-                                                                                className="flex-1 sm:flex-none px-6 py-3 bg-gray-100 text-gray-600 text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-200 transition-all shadow-sm"
+                                                                                className="flex-1 sm:flex-none px-6 py-3 bg-transparent text-muted-foreground text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-200 transition-all shadow-sm"
                                                                             >
                                                                                 Cancel
                                                                             </button>
@@ -1189,7 +1189,7 @@ export default function RegisterCustomer() {
                                                                 type="button"
                                                                 disabled={isVerificationMode}
                                                                 onClick={handleMainAction}
-                                                                className={`flex-1 sm:flex-none flex items-center justify-center px-10 py-3 bg-erp-accent text-white text-[11px] font-black uppercase tracking-widest rounded-xl transition-all duration-300 active:scale-95 gap-2 shadow-lg shadow-erp-accent/20 ${isVerificationMode ? 'opacity-30 cursor-not-allowed grayscale' : 'hover:bg-erp-accent hover:-translate-y-0.5'}`}
+                                                                className={`flex-1 sm:flex-none flex items-center justify-center px-10 py-3 bg-gradient-primary text-white text-[11px] font-black uppercase tracking-widest rounded-xl transition-all duration-300 active:scale-95 gap-2 shadow-lg shadow-erp-accent/20 ${isVerificationMode ? 'opacity-30 cursor-not-allowed grayscale' : 'hover:bg-gradient-primary hover:-translate-y-0.5'}`}
                                                             >
                                                                 <span>
                                                                     {activeStep === steps.length - 1
