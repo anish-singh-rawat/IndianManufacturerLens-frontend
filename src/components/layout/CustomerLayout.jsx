@@ -45,7 +45,7 @@ const CustomerLayout = () => {
                 <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 px-4 py-3 md:px-6">
                     <div className="flex min-w-0 items-center gap-3">
                         <div className="rounded-xl p-2" style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%)' }}>
-                            <img src={logo} alt="DigiOptics" className="h-5 object-contain brightness-0 invert" />
+                            <img src={logo} alt="Indian Lens Wholesale" className="h-5 object-contain brightness-0 invert" />
                         </div>
                         <div className="min-w-0">
                             <div className="text-[10px] font-semibold uppercase tracking-[0.24em]" style={{ color: 'var(--primary-glow)' }}>Customer Portal</div>
@@ -98,17 +98,17 @@ const CustomerLayout = () => {
 
                         {/* Content */}
                         <div className="flex-1 overflow-y-auto px-8 py-6 text-sm leading-relaxed space-y-4 custom-scrollbar" style={{ color: 'var(--muted-foreground)' }}>
-                            <h3 className="text-base font-semibold" style={{ color: 'var(--foreground)' }}>Digi-Optics Customer Agreement</h3>
-                            <p>By accessing and using the Digi-Optics Customer Portal, you agree to be bound by the following terms and conditions.</p>
+                            <h3 className="text-base font-semibold" style={{ color: 'var(--foreground)' }}>Indian Lens Wholesale Customer Agreement</h3>
+                            <p>By accessing and using the Indian Lens Wholesale Customer Portal, you agree to be bound by the following terms and conditions.</p>
                             {[
                                 ['1. Account Responsibility', 'You are responsible for maintaining the confidentiality of your account credentials. Any activity performed under your account will be deemed as authorized by you.'],
                                 ['2. Order & Payment Terms', 'All orders placed through the portal are subject to acceptance and availability. Payment must be made within the agreed credit period.'],
                                 ['3. Pricing & Discount', 'Prices are subject to change without prior notice. Discounts are applied as per the approved customer profile.'],
                                 ['4. Returns & Warranty', 'Products may be returned only in accordance with our return policy. Damaged goods during transit must be reported within 48 hours of delivery.'],
-                                ['5. Intellectual Property', 'All content and trademarks on the Digi-Optics portal are the property of Digi-Optics and its licensors.'],
+                                ['5. Intellectual Property', 'All content and trademarks on the Indian Lens Wholesale portal are the property of Indian Lens Wholesale and its licensors.'],
                                 ['6. Data Privacy', 'We collect and process your data in accordance with applicable data protection laws. Your business information is kept confidential.'],
-                                ['7. Limitation of Liability', 'Digi-Optics shall not be liable for indirect, incidental, or consequential damages arising from the use of this portal.'],
-                                ['8. Amendments', 'Digi-Optics reserves the right to modify these terms at any time. Continued use of the portal after changes constitutes acceptance.'],
+                                ['7. Limitation of Liability', 'Indian Lens Wholesale shall not be liable for indirect, incidental, or consequential damages arising from the use of this portal.'],
+                                ['8. Amendments', 'Indian Lens Wholesale reserves the right to modify these terms at any time. Continued use of the portal after changes constitutes acceptance.'],
                             ].map(([title, body]) => (
                                 <div key={title}>
                                     <h4 className="font-semibold pt-2" style={{ color: 'var(--foreground)' }}>{title}</h4>

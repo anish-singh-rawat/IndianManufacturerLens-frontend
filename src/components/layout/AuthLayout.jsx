@@ -43,7 +43,7 @@ const AuthLayout = () => {
                     <div className="relative z-10 w-full h-full max-w-2xl">
                         <img
                             src={futuristicBg}
-                            alt="Digi Optics"
+                            alt="Indian Lens Wholesale"
                             className="w-full h-full object-cover rounded-3xl shadow-elegant skew-x-1 -rotate-2"
                             style={{ border: '1px solid var(--border)' }}
                         />
@@ -76,7 +76,7 @@ const AuthLayout = () => {
             {/* Footer */}
             <footer className="relative z-20 w-full py-5 px-12 flex justify-between items-center border-t"
                 style={{ borderColor: 'var(--border)', backdropFilter: 'blur(12px)', color: 'var(--muted-foreground)' }}>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em]">© 2026 DigiOptics Industrial. All Rights Reserved.</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em]">© 2026 Indian Lens Wholesale. All Rights Reserved.</p>
                 <div className="hidden md:flex gap-8 text-[10px] font-semibold uppercase tracking-[0.2em]">
                     <a href="#" className="transition-colors hover:text-[var(--primary-glow)]">Privacy Policy</a>
                     <a href="#" className="transition-colors hover:text-[var(--primary-glow)]">System Status</a>

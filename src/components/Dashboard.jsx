@@ -17,7 +17,7 @@ const Dashboard = () => {
         <div className="flex h-screen" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
             {/* Sidebar */}
             <nav className="w-64 flex flex-col p-5" style={{ background: 'oklch(0.18 0.038 240)', borderRight: '1px solid var(--border)' }}>
-                <div className="text-xl font-display font-bold mb-8 text-gradient-primary">DigiOptics ERP</div>
+                <div className="text-xl font-display font-bold mb-8 text-gradient-primary">Indian Lens Wholesale ERP</div>
                 <ul className="flex-grow space-y-1">
                     {['Dashboard', 'Inventory', 'Production', 'Orders'].map((item, i) => (
                         <li key={item} className="px-3 py-2.5 rounded-xl cursor-pointer text-sm transition-all"
