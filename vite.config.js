@@ -13,14 +13,13 @@ export default defineConfig({
 
   server: {
     host: "0.0.0.0",
-    port: 3006,
+    port: 5000,
+    allowedHosts: "all",
   },
 
   preview: {
     host: "0.0.0.0",
-    port: 3006,
-    allowedHosts: [
-      "digimanufacturer-frontend.digibysr.in"
-    ]
+    port: 5000,
+    allowedHosts: "all",
   }
 })
